@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\obj\Release\net48\ViolentVolcano.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\obj\Release\net48\ViolentVolcano.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\obj\Release\net48\ViolentVolcano.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\obj\Release\net48\ViolentVolcano.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\obj\Release\net48\ViolentVolcano.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\bin\Release\net48\ViolentVolcano.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\bin\Release\net48\ViolentVolcano.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\obj\Release\net48\ViolentVolcano.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ViolentVolcano\obj\Release\net48\ViolentVolcano.pdb

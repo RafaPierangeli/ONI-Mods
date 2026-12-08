@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\bin\Debug\net48\AutoSweeperPlus.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\bin\Debug\net48\AutoSweeperPlus.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\obj\Debug\net48\AutoSweeperPlus.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\obj\Debug\net48\AutoSweeperPlus.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\obj\Debug\net48\AutoSweeperPlus.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\obj\Debug\net48\AutoSweeperPlus.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\obj\Debug\net48\AutoSweeperPlus.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\obj\Debug\net48\AutoSweeperPlus.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Auto-Sweeper Better\obj\Debug\net48\AutoSweeperPlus.pdb

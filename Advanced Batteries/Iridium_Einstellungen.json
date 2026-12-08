@@ -1,0 +1,15 @@
+{
+  "LuxAb25Prozent": 1000,
+  "LuxAb33Prozent": 5000,
+  "LuxAb40Prozent": 10000,
+  "LuxAb50Prozent": 15000,
+  "LuxAb66Prozent": 25000,
+  "LuxAb80Prozent": 30000,
+  "LuxAb90Prozent": 35000,
+  "LuxAb100Prozent": 40000,
+  "Reichweite": 3.0,
+  "LichtAktiv": true,
+  "Schwebebewegung": true,
+  "SchwebesoundAktiv": true,
+  "SchwebesoundLautstaerke": 0.0875
+}

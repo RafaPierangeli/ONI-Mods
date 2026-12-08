@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\obj\Release\net48\GeneratePowerSensor.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\obj\Release\net48\GeneratePowerSensor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\obj\Release\net48\GeneratePowerSensor.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\obj\Release\net48\GeneratePowerSensor.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\obj\Release\net48\GeneratePowerSensor.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\bin\Release\net48\PowerSensor.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\bin\Release\net48\PowerSensor.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\obj\Release\net48\PowerSensor.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\GeneratePowerSensor\obj\Release\net48\PowerSensor.pdb

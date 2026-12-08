@@ -1,0 +1,3 @@
+title: "Hold Construction" 
+description: "Tell your duplicants not to finish building a structure, or to deconstruct one and keep the materials in place"
+staticID: "HoldConstruction" 

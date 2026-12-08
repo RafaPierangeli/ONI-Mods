@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\bin\Release\net48\MeteorDefenseLaser.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\bin\Release\net48\MeteorDefenseLaser.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\obj\Release\net48\MeteorDefenseLaser.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\obj\Release\net48\MeteorDefenseLaser.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\obj\Release\net48\MeteorDefenseLaser.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\obj\Release\net48\MeteorDefenseLaser.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\obj\Release\net48\MeteorDefenseLaser.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\obj\Release\net48\MeteorDefenseLaser.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MeteorDefenseLaser\obj\Release\net48\MeteorDefenseLaser.pdb

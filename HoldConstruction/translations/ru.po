@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Application: Oxygen Not IncludedPOT Version: 2.0\n"
+"X-Generator: Poedit 3.0.1\n"
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.NAME
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.NAME"
+msgid "Hold Materials"
+msgstr "Сохранять строительные материалы"
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.NAME_OFF
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.NAME_OFF"
+msgid "Drop Materials"
+msgstr "Выбросить строительные материалы"
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.TOOLTIP
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.TOOLTIP"
+msgid "Hold building materials in unfinished building after deconstruction"
+msgstr "Сохранять строительные материалы в недостроенном здании после сноса."
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.TOOLTIP_OFF
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.DECONSTRUCT_AND_HOLD.TOOLTIP_OFF"
+msgid "Recover building materials after deconstruction"
+msgstr "Восстановить строительные материалы после сноса."
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.NAME
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.NAME"
+msgid "Hold Construction"
+msgstr "Приостановить строительство"
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.NAME_OFF
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.NAME_OFF"
+msgid "Finish Construction"
+msgstr "Закончить строительство"
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.TOOLTIP
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.TOOLTIP"
+msgid "Deliver materials but do not complete construction"
+msgstr "Доставить материалы, но не закончить строительство."
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.TOOLTIP_OFF
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.ACTIONS.HOLD_CONSTRUCTION.TOOLTIP_OFF"
+msgid "Complete construction task"
+msgstr "Закончите задание на строительство."
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.CONSTRUCTIONHELD.NAME
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.CONSTRUCTIONHELD.NAME"
+msgid "Construction Held"
+msgstr "Строительство приостановлено"
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.CONSTRUCTIONHELD.TOOLTIP
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.CONSTRUCTIONHELD.TOOLTIP"
+msgid "Building will not be completed until construction is resumed"
+msgstr "Строительство не будет завершено до возобновления строительства."
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.DECONSTRUCTANDHOLD.NAME
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.DECONSTRUCTANDHOLD.NAME"
+msgid "Retaining Construction Materials"
+msgstr "Сохранение строительных материалов"
+
+#. STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.DECONSTRUCTANDHOLD.TOOLTIP
+msgctxt "STRINGS.MOD_HOLDCONSTRUCTION.STATUSITEMS.DECONSTRUCTANDHOLD.TOOLTIP"
+msgid ""
+"Construction materials will be held at the deconstruction site, ready for "
+"rebuilding"
+msgstr ""
+"Строительные материалы будут храниться на месте сноса, готовые к "
+"восстановлению."

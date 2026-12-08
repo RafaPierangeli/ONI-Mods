@@ -1,0 +1,20 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\bin\Release\netstandard2.1\DoubleBed.deps.json
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\bin\Release\netstandard2.1\DoubleBed.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\bin\Release\netstandard2.1\DoubleBed.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\obj\Release\netstandard2.1\DoubleBed.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\obj\Release\netstandard2.1\DoubleBed.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\obj\Release\netstandard2.1\DoubleBed.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\obj\Release\netstandard2.1\DoubleBed.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\obj\Release\netstandard2.1\DoubleBed.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\obj\Release\netstandard2.1\DoubleBed.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed\obj\Release\netstandard2.1\DoubleBed.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\bin\Release\netstandard2.1\DoubleBed.deps.json
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\bin\Release\netstandard2.1\DoubleBed.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\bin\Release\netstandard2.1\DoubleBed.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\obj\Release\netstandard2.1\DoubleBed.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\obj\Release\netstandard2.1\DoubleBed.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\obj\Release\netstandard2.1\DoubleBed.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\obj\Release\netstandard2.1\DoubleBed.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\obj\Release\netstandard2.1\DoubleBed.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\obj\Release\netstandard2.1\DoubleBed.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DoubleBed - v4\obj\Release\netstandard2.1\DoubleBed.pdb

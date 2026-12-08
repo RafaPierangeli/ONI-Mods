@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\obj\Release\net48\ReachSkill.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\obj\Release\net48\ReachSkill.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\obj\Release\net48\ReachSkill.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\obj\Release\net48\ReachSkill.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\obj\Release\net48\ReachSkill.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\bin\Release\net48\LongReachSkill.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\bin\Release\net48\LongReachSkill.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\obj\Release\net48\LongReachSkill.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ReachSkill\obj\Release\net48\LongReachSkill.pdb

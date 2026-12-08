@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\bin\Release\net48\WattageWireFixed.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\bin\Release\net48\WattageWireFixed.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\obj\Release\net48\WattageWireFixed.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\obj\Release\net48\WattageWireFixed.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\obj\Release\net48\WattageWireFixed.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\obj\Release\net48\WattageWireFixed.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\obj\Release\net48\WattageWireFixed.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\obj\Release\net48\WattageWireFixed.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\WattageWireFixed\obj\Release\net48\WattageWireFixed.pdb

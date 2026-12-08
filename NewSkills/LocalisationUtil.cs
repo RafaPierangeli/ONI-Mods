@@ -1,0 +1,67 @@
+using System;
+using System.IO;
+using System.Reflection;
+using HarmonyLib;
+
+namespace NewSkills
+{
+	public static class LocalisationUtil
+{
+    public static void ManualTranslationPatch(Harmony harmony, Type type)
+		{
+			LocalisationUtil.stringType = type;
+			MethodInfo original = AccessTools.Method("Localization, Assembly-CSharp:Initialize", null, null);
+			MethodInfo method = AccessTools.Method(typeof(LocalisationUtil), "Postfix", null, null);
+			harmony.Patch(original, null, new HarmonyMethod(method), null, null);
+		}
+
+    public static void Postfix()
+		{
+			if (LocalisationUtil.stringType != null)
+			{
+				LocalisationUtil.Translate(LocalisationUtil.stringType, true);
+			}
+		}
+
+
+public static void Translate(Type root, bool generateTemplate = false)
+		{
+			Localization.RegisterForTranslation(root);
+			if (generateTemplate)
+			{
+				string text = Path.Combine(ModPath, "translations");
+				Directory.CreateDirectory(text);
+				Localization.GenerateStringsTemplate(root.Namespace, Assembly.GetExecutingAssembly(), Path.Combine(text, "translation_template.pot"), null);
+			}
+			OverLoadStrings();
+			LocString.CreateLocStringKeys(root, null);
+		}
+
+		private static void OverLoadStrings()
+		{
+			Localization.Locale locale = Localization.GetLocale();
+			string text = (locale != null) ? locale.Code : null;
+			if (text.IsNullOrWhiteSpace())
+			{
+				return;
+			}
+			string path = Path.Combine(ModPath, "translations", Localization.GetLocale().Code + ".po");
+			if (File.Exists(path))
+			{
+				Localization.OverloadStrings(Localization.LoadStringsFile(path, false));
+				Debug.Log("Found translation file for " + text + ".");
+			}
+		}
+
+        public static string ModPath
+		{
+			get
+			{
+				return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+			}
+		}
+
+        private static Type stringType;
+
+}
+}

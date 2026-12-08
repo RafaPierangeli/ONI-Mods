@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\bin\Release\net48\Hammock.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\bin\Release\net48\Hammock.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\obj\Release\net48\Hammock.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\obj\Release\net48\Hammock.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\obj\Release\net48\Hammock.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\obj\Release\net48\Hammock.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\obj\Release\net48\Hammock.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\obj\Release\net48\Hammock.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\Hammock\obj\Release\net48\Hammock.pdb

@@ -1,0 +1,197 @@
+# Erweiterte Batterien – eigene Modtexte, V0.2.2
+msgid ""
+msgstr ""
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_NAME"
+msgid "Composite Battery"
+msgstr "Kompozitní baterie"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_STORY"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "Zásobník energie tvořený propojenými akumulačními moduly s automatickým řízením generátorů."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_RESEARCH"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "Zásobník energie tvořený propojenými akumulačními moduly s automatickým řízením generátorů."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_NAME"
+msgid "Industrial Battery"
+msgstr "Průmyslová baterie"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_STORY"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "Mohutné akumulační cívky uchovávají zásoby energie pro největší zařízení kolonie. Duplikanti, kteří tuto baterii navrhli, shrnuli všechny výpočty energetických potřeb do jediného slova: „VÍC!“"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_RESEARCH"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "Mohutné akumulační cívky uchovávají zásoby energie pro největší zařízení kolonie. Duplikanti, kteří tuto baterii navrhli, shrnuli všechny výpočty energetických potřeb do jediného slova: „VÍC!“"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_NAME"
+msgid "Iridium Battery"
+msgstr "Iridiová baterie"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_STORY"
+msgid "After countless experiments, our colony’s leading researchers discovered that only the rare metal iridium could be transformed into a densely packed crystal lattice. The process rearranges its atoms through electromagnetic resonance and precisely calibrated compression. This new structure can store enormous amounts of energy, glowing ever more brightly from within as the charge builds up. Three magnetic rings stabilize the structure and control the resulting antigravity effects. The Duplicant in charge of our research department calls it a scientific breakthrough and the crowning achievement of Duplicant engineering."
+msgstr "Po nesčetných pokusech přední vědci naší kolonie zjistili, že iridium je jediný kov, jehož atomy lze přeskupit do krystalické struktury s mimořádně vysokou hustotou. K přeměně tohoto vzácného kovu využívají elektromagnetickou rezonanci a přesně řízené stlačení. Nová struktura umožňuje uchovávat obrovské množství energie a s rostoucím nabitím stále jasněji září zevnitř. Tři magnetické prstence stabilizují strukturu a regulují vznikající antigravitační jevy. Duplikant v čele našeho výzkumného oddělení označuje tento úspěch za vědecký průlom a vrchol duplikantského inženýrství."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_RESEARCH"
+msgid "Resonance and compression transform iridium into a densely packed crystal that can store energy. Three magnetic rings control its antigravity effects—a triumph of Duplicant engineering."
+msgstr "Pomocí rezonance a stlačení lze iridium přetvořit v akumulační krystal s mimořádně vysokou hustotou. Tři magnetické prstence regulují jeho antigravitační jevy — triumf duplikantského inženýrství."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DESCRIPTION"
+msgid "Description:"
+msgstr "Popis:"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.HIGH_PERFORMANCE_METALS"
+msgid "high-performance metals"
+msgstr "vysoce výkonné kovy"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.GLASSLIKE_MATERIALS"
+msgid "glass-like materials"
+msgstr "sklovité materiály"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST"
+msgid "Material costs"
+msgstr "Náklady na materiál"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY"
+msgid "Energy capacity"
+msgstr "Energetická kapacita"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CHEAP"
+msgid "Cheap"
+msgstr "Levné"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_NORMAL"
+msgid "Normal – recommended"
+msgstr "Normální – doporučeno"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_EXPENSIVE"
+msgid "Expensive"
+msgstr "Drahé"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_MINUS"
+msgid "−25%"
+msgstr "−25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_PLUS"
+msgid "+25%"
+msgstr "+25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST_TOOLTIP"
+msgid "Choose fixed material costs for new construction. Normal preserves the recommended balance. Changes apply after restarting the game. Existing batteries retain their original material refunds."
+msgstr "Vyberte pevné náklady na materiál pro nové stavby. Normální nastavení zachovává doporučené vyvážení. Změny platí po restartování hry. Stávající baterie si zachovají původní množství vracených materiálů."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY_TOOLTIP"
+msgid "Storage capacity relative to the recommended value. Applies to existing and new batteries after restarting the game. Reducing capacity discards any excess stored energy."
+msgstr "Kapacita úložiště vzhledem k doporučené hodnotě. Platí pro stávající i nové baterie po restartování hry. Snížení kapacity odstraní přebytečnou uloženou energii."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL"
+msgid "Manual configuration"
+msgstr "Ruční konfigurace"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL_HELP"
+msgid "Open the folder containing the settings file."
+msgstr "Otevřít složku se souborem nastavení."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET"
+msgid "Restore defaults"
+msgstr "Obnovit výchozí hodnoty"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET_HELP"
+msgid "Restore all settings to their recommended defaults."
+msgstr "Obnovit doporučené výchozí hodnoty všech nastavení."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_OPTIONS"
+msgid "Options"
+msgstr "Nastavení"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_TITLE"
+msgid "Options for {0}"
+msgstr "Nastavení: {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_SAVE_HELP"
+msgid "Save settings. Volume changes apply immediately; material costs and energy capacity require a game restart."
+msgstr "Uložit nastavení. Hlasitost se změní okamžitě; náklady na materiál a energetická kapacita vyžadují restart hry."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_CANCEL_HELP"
+msgid "Close without saving changes."
+msgstr "Zavřít bez uložení změn."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_MESSAGE"
+msgid "Restart Oxygen Not Included to apply the changed settings?"
+msgstr "Restartovat Oxygen Not Included a použít změněná nastavení?"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_NOW"
+msgid "Restart now"
+msgstr "Restartovat nyní"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_LATER"
+msgid "Later"
+msgstr "Později"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_VERSION_HELP"
+msgid "The currently installed version of this mod."
+msgstr "Aktuálně nainstalovaná verze tohoto modu."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MOD_VERSION"
+msgid "Mod version: {0}"
+msgstr "Verze modu: {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_ASSEMBLY_VERSION"
+msgid "Assembly version: {0}"
+msgstr "Verze programu: {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE"
+msgid "Mod homepage"
+msgstr "Stránka modu"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE_HELP"
+msgid "Open this mod’s homepage."
+msgstr "Otevřít stránku tohoto modu."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_NEXT"
+msgid "Next"
+msgstr "Další"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_PREVIOUS"
+msgid "Previous"
+msgstr "Předchozí"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_OCHRE"
+msgid "Ochre Frame"
+msgstr "Okrový rám"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_PETROL"
+msgid "Petrol Frame"
+msgstr "Petrolejový rám"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_CLASSIC"
+msgid "Classic Colors"
+msgstr "Klasické barvy"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_AUDIO"
+msgid "Audio"
+msgstr "Zvuk"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_COMPOSITE"
+msgid "Composite Battery volume"
+msgstr "Hlasitost kompozitní baterie"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_INDUSTRIAL"
+msgid "Industrial Battery volume"
+msgstr "Hlasitost průmyslové baterie"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_IRIDIUM"
+msgid "Iridium Battery volume"
+msgstr "Hlasitost iridiové baterie"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_OFF"
+msgid "0% (Off)"
+msgstr "0% (Vypnuto)"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_STANDARD"
+msgid "100% (Default)"
+msgstr "100% (Výchozí)"

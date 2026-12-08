@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\bin\Release\net48\MiniPumpsUpgraded.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\bin\Release\net48\MiniPumpsUpgraded.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\obj\Release\net48\MiniPumpsUpgraded.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\obj\Release\net48\MiniPumpsUpgraded.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\obj\Release\net48\MiniPumpsUpgraded.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\obj\Release\net48\MiniPumpsUpgraded.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\obj\Release\net48\MiniPumpsUpgraded.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\obj\Release\net48\MiniPumpsUpgraded.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MiniPumpsUpgraded\obj\Release\net48\MiniPumpsUpgraded.pdb

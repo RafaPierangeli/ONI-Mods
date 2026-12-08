@@ -1,0 +1,5 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\net48\DecorDeath.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\net48\DecorDeath.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\net48\DecorDeath.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\net48\DecorDeath.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\net48\DecorDeath.csproj.CoreCompileInputs.cache

@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\bin\Release\net48\CritterProofDoors.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\bin\Release\net48\CritterProofDoors.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\obj\Release\net48\CritterProofDoors.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\obj\Release\net48\CritterProofDoors.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\obj\Release\net48\CritterProofDoors.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\obj\Release\net48\CritterProofDoors.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\obj\Release\net48\CritterProofDoors.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\obj\Release\net48\CritterProofDoors.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\CritterProofDoors\obj\Release\net48\CritterProofDoors.pdb

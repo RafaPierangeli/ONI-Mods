@@ -1,0 +1,197 @@
+# Erweiterte Batterien – eigene Modtexte, V0.2.2
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_NAME"
+msgid "Composite Battery"
+msgstr "复合蓄电池"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_STORY"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "由多个相互连接的储能模块构成，可自动控制发电机。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_RESEARCH"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "由多个相互连接的储能模块构成，可自动控制发电机。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_NAME"
+msgid "Industrial Battery"
+msgstr "工业蓄电池"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_STORY"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "庞大的储能线圈为殖民地规模最大的设施积蓄能量。设计这款电池的复制人计算用电需求后，得出的结论只有两个字：“更多！”"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_RESEARCH"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "庞大的储能线圈为殖民地规模最大的设施积蓄能量。设计这款电池的复制人计算用电需求后，得出的结论只有两个字：“更多！”"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_NAME"
+msgid "Iridium Battery"
+msgstr "铱蓄电池"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_STORY"
+msgid "After countless experiments, our colony’s leading researchers discovered that only the rare metal iridium could be transformed into a densely packed crystal lattice. The process rearranges its atoms through electromagnetic resonance and precisely calibrated compression. This new structure can store enormous amounts of energy, glowing ever more brightly from within as the charge builds up. Three magnetic rings stabilize the structure and control the resulting antigravity effects. The Duplicant in charge of our research department calls it a scientific breakthrough and the crowning achievement of Duplicant engineering."
+msgstr "经过无数次试验，我们殖民地的顶尖研究人员发现，只有稀有金属铱能通过原子重排，形成高度致密的晶体结构。研究人员利用电磁共振和精密调控的压缩，实现了这种转变。新结构能够储存巨量能量，电量越高，内部的光芒就越明亮。三个磁环稳定着晶体结构，并控制由此产生的反重力效应。研究部门的首席复制人将这项成果誉为科学上的突破，以及复制人工程技术的巅峰之作。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_RESEARCH"
+msgid "Resonance and compression transform iridium into a densely packed crystal that can store energy. Three magnetic rings control its antigravity effects—a triumph of Duplicant engineering."
+msgstr "利用共振与压缩，可将铱转化为高度致密的储能晶体。三个磁环控制其反重力效应——这是复制人工程技术的胜利。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DESCRIPTION"
+msgid "Description:"
+msgstr "描述："
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.HIGH_PERFORMANCE_METALS"
+msgid "high-performance metals"
+msgstr "高性能金属"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.GLASSLIKE_MATERIALS"
+msgid "glass-like materials"
+msgstr "玻璃质材料"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST"
+msgid "Material costs"
+msgstr "材料成本"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY"
+msgid "Energy capacity"
+msgstr "储能容量"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CHEAP"
+msgid "Cheap"
+msgstr "低成本"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_NORMAL"
+msgid "Normal – recommended"
+msgstr "标准 – 推荐"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_EXPENSIVE"
+msgid "Expensive"
+msgstr "高成本"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_MINUS"
+msgid "−25%"
+msgstr "−25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_PLUS"
+msgid "+25%"
+msgstr "+25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST_TOOLTIP"
+msgid "Choose fixed material costs for new construction. Normal preserves the recommended balance. Changes apply after restarting the game. Existing batteries retain their original material refunds."
+msgstr "为新建电池选择固定的材料用量。标准选项保留推荐的平衡。更改将在重启游戏后生效。现有电池仍按建造时的数量返还材料。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY_TOOLTIP"
+msgid "Storage capacity relative to the recommended value. Applies to existing and new batteries after restarting the game. Reducing capacity discards any excess stored energy."
+msgstr "相对于推荐值的储能容量。重启游戏后对现有和新建电池生效。降低容量时，超过新上限的储存电量将会丢失。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL"
+msgid "Manual configuration"
+msgstr "手动配置"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL_HELP"
+msgid "Open the folder containing the settings file."
+msgstr "打开包含设置文件的文件夹。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET"
+msgid "Restore defaults"
+msgstr "恢复默认设置"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET_HELP"
+msgid "Restore all settings to their recommended defaults."
+msgstr "将所有设置恢复为推荐的默认值。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_OPTIONS"
+msgid "Options"
+msgstr "设置"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_TITLE"
+msgid "Options for {0}"
+msgstr "{0} 的设置"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_SAVE_HELP"
+msgid "Save settings. Volume changes apply immediately; material costs and energy capacity require a game restart."
+msgstr "保存设置。音量更改立即生效；材料成本和储能容量更改需要重启游戏。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_CANCEL_HELP"
+msgid "Close without saving changes."
+msgstr "关闭对话框，不保存更改。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_MESSAGE"
+msgid "Restart Oxygen Not Included to apply the changed settings?"
+msgstr "是否重启 Oxygen Not Included 以应用更改后的设置？"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_NOW"
+msgid "Restart now"
+msgstr "立即重启"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_LATER"
+msgid "Later"
+msgstr "稍后"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_VERSION_HELP"
+msgid "The currently installed version of this mod."
+msgstr "当前安装的模组版本。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MOD_VERSION"
+msgid "Mod version: {0}"
+msgstr "模组版本：{0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_ASSEMBLY_VERSION"
+msgid "Assembly version: {0}"
+msgstr "程序版本：{0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE"
+msgid "Mod homepage"
+msgstr "模组主页"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE_HELP"
+msgid "Open this mod’s homepage."
+msgstr "打开此模组的主页。"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_NEXT"
+msgid "Next"
+msgstr "下一个"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_PREVIOUS"
+msgid "Previous"
+msgstr "上一个"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_OCHRE"
+msgid "Ochre Frame"
+msgstr "赭黄色框架"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_PETROL"
+msgid "Petrol Frame"
+msgstr "深青色框架"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_CLASSIC"
+msgid "Classic Colors"
+msgstr "经典配色"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_AUDIO"
+msgid "Audio"
+msgstr "音频"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_COMPOSITE"
+msgid "Composite Battery volume"
+msgstr "复合蓄电池音量"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_INDUSTRIAL"
+msgid "Industrial Battery volume"
+msgstr "工业蓄电池音量"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_IRIDIUM"
+msgid "Iridium Battery volume"
+msgstr "铱蓄电池音量"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_OFF"
+msgid "0% (Off)"
+msgstr "0% (关闭)"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_STANDARD"
+msgid "100% (Default)"
+msgstr "100% (默认)"

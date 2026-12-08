@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\bin\Release\net48\ElectrolyzerV2.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\bin\Release\net48\ElectrolyzerV2.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\obj\Release\net48\ElectrolyzerV2.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\obj\Release\net48\ElectrolyzerV2.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\obj\Release\net48\ElectrolyzerV2.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\obj\Release\net48\ElectrolyzerV2.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\obj\Release\net48\ElectrolyzerV2.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\obj\Release\net48\ElectrolyzerV2.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ElectrolyzerV2\obj\Release\net48\ElectrolyzerV2.pdb

@@ -1,0 +1,10 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\bin\Release\netstandard2.1\DecorDeath.deps.json
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\bin\Release\netstandard2.1\DecorDeath.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\bin\Release\netstandard2.1\DecorDeath.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\netstandard2.1\DecorDeath.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\netstandard2.1\DecorDeath.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\netstandard2.1\DecorDeath.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\netstandard2.1\DecorDeath.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\netstandard2.1\DecorDeath.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\netstandard2.1\DecorDeath.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\DecorDeath\obj\Release\netstandard2.1\DecorDeath.pdb

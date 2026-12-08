@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\bin\Release\net48\EnergyBuildings.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\bin\Release\net48\EnergyBuildings.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\obj\Release\net48\EnergyBuildings.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\obj\Release\net48\EnergyBuildings.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\obj\Release\net48\EnergyBuildings.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\obj\Release\net48\EnergyBuildings.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\obj\Release\net48\EnergyBuildings.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\obj\Release\net48\EnergyBuildings.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\EnergyBuildings\obj\Release\net48\EnergyBuildings.pdb

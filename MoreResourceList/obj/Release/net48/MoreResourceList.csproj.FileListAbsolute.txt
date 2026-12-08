@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\bin\Release\net48\MoreResourceList.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\bin\Release\net48\MoreResourceList.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\obj\Release\net48\MoreResourceList.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\obj\Release\net48\MoreResourceList.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\obj\Release\net48\MoreResourceList.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\obj\Release\net48\MoreResourceList.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\obj\Release\net48\MoreResourceList.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\obj\Release\net48\MoreResourceList.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\MoreResourceList\obj\Release\net48\MoreResourceList.pdb

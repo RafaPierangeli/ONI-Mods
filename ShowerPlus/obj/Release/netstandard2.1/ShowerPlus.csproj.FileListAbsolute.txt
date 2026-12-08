@@ -1,0 +1,10 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\bin\Release\netstandard2.1\ShowerPlus.deps.json
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\bin\Release\netstandard2.1\ShowerPlus.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\bin\Release\netstandard2.1\ShowerPlus.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\obj\Release\netstandard2.1\ShowerPlus.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\obj\Release\netstandard2.1\ShowerPlus.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\obj\Release\netstandard2.1\ShowerPlus.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\obj\Release\netstandard2.1\ShowerPlus.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\obj\Release\netstandard2.1\ShowerPlus.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\obj\Release\netstandard2.1\ShowerPlus.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\ShowerPlus\obj\Release\netstandard2.1\ShowerPlus.pdb

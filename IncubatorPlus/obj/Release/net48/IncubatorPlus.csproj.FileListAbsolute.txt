@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\bin\Release\net48\IncubatorPlus.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\bin\Release\net48\IncubatorPlus.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\obj\Release\net48\IncubatorPlus.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\obj\Release\net48\IncubatorPlus.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\obj\Release\net48\IncubatorPlus.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\obj\Release\net48\IncubatorPlus.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\obj\Release\net48\IncubatorPlus.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\obj\Release\net48\IncubatorPlus.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\IncubatorPlus\obj\Release\net48\IncubatorPlus.pdb

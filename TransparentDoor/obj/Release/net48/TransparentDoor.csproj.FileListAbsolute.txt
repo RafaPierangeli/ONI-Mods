@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\bin\Release\net48\TransparentDoor.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\bin\Release\net48\TransparentDoor.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\obj\Release\net48\TransparentDoor.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\obj\Release\net48\TransparentDoor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\obj\Release\net48\TransparentDoor.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\obj\Release\net48\TransparentDoor.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\obj\Release\net48\TransparentDoor.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\obj\Release\net48\TransparentDoor.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\TransparentDoor\obj\Release\net48\TransparentDoor.pdb

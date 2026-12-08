@@ -1,0 +1,9 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\bin\Release\net48\VacillatorRechargeRecipie.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\bin\Release\net48\VacillatorRechargeRecipie.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\obj\Release\net48\VacillatorRechargeRecipie.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\obj\Release\net48\VacillatorRechargeRecipie.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\obj\Release\net48\VacillatorRechargeRecipie.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\obj\Release\net48\VacillatorRechargeRecipie.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\obj\Release\net48\VacillatorRechargeRecipie.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\obj\Release\net48\VacillatorRechargeRecipie.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\VacillatorRechargeRecipie\obj\Release\net48\VacillatorRechargeRecipie.pdb

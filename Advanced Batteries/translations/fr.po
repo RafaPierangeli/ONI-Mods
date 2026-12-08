@@ -1,0 +1,197 @@
+# Erweiterte Batterien – eigene Modtexte, V0.2.2
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_NAME"
+msgid "Composite Battery"
+msgstr "Batterie composite"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_STORY"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "Un accumulateur constitué de modules de stockage reliés entre eux, avec commande automatique des générateurs."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_RESEARCH"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "Un accumulateur constitué de modules de stockage reliés entre eux, avec commande automatique des générateurs."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_NAME"
+msgid "Industrial Battery"
+msgstr "Batterie industrielle"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_STORY"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "D’imposantes bobines de stockage constituent des réserves d’énergie pour les plus grandes installations de la colonie. Les Duplicants qui ont conçu cette batterie ont résumé leur estimation des besoins en énergie en un seul mot : « PLUS ! »"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_RESEARCH"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "D’imposantes bobines de stockage constituent des réserves d’énergie pour les plus grandes installations de la colonie. Les Duplicants qui ont conçu cette batterie ont résumé leur estimation des besoins en énergie en un seul mot : « PLUS ! »"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_NAME"
+msgid "Iridium Battery"
+msgstr "Batterie à iridium"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_STORY"
+msgid "After countless experiments, our colony’s leading researchers discovered that only the rare metal iridium could be transformed into a densely packed crystal lattice. The process rearranges its atoms through electromagnetic resonance and precisely calibrated compression. This new structure can store enormous amounts of energy, glowing ever more brightly from within as the charge builds up. Three magnetic rings stabilize the structure and control the resulting antigravity effects. The Duplicant in charge of our research department calls it a scientific breakthrough and the crowning achievement of Duplicant engineering."
+msgstr "Après d’innombrables essais, les meilleurs chercheurs de notre colonie ont découvert que l’iridium était le seul métal dont les atomes pouvaient être réorganisés en une structure cristalline extrêmement dense. Cette transformation du métal rare fait appel à la résonance électromagnétique et à une compression soigneusement calibrée. La nouvelle structure peut stocker d’énormes quantités d’énergie et brille de plus en plus intensément de l’intérieur à mesure que la charge augmente. Trois anneaux magnétiques stabilisent la structure et maîtrisent les effets antigravitationnels qui en résultent. Le Duplicant à la tête de notre département de recherche salue cette prouesse comme une percée scientifique et le couronnement de l’ingénierie des Duplicants."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_RESEARCH"
+msgid "Resonance and compression transform iridium into a densely packed crystal that can store energy. Three magnetic rings control its antigravity effects—a triumph of Duplicant engineering."
+msgstr "La résonance et la compression permettent de transformer l’iridium en un cristal extrêmement dense, capable de stocker de l’énergie. Trois anneaux magnétiques maîtrisent ses effets antigravitationnels : un triomphe de l’ingénierie des Duplicants."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DESCRIPTION"
+msgid "Description:"
+msgstr "Description :"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.HIGH_PERFORMANCE_METALS"
+msgid "high-performance metals"
+msgstr "métaux à hautes performances"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.GLASSLIKE_MATERIALS"
+msgid "glass-like materials"
+msgstr "matériaux de type vitreux"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST"
+msgid "Material costs"
+msgstr "Coût des matériaux"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY"
+msgid "Energy capacity"
+msgstr "Capacité énergétique"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CHEAP"
+msgid "Cheap"
+msgstr "Économique"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_NORMAL"
+msgid "Normal – recommended"
+msgstr "Normal – recommandé"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_EXPENSIVE"
+msgid "Expensive"
+msgstr "Coûteux"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_MINUS"
+msgid "−25%"
+msgstr "−25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_PLUS"
+msgid "+25%"
+msgstr "+25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST_TOOLTIP"
+msgid "Choose fixed material costs for new construction. Normal preserves the recommended balance. Changes apply after restarting the game. Existing batteries retain their original material refunds."
+msgstr "Choisir des coûts fixes en matériaux pour les nouvelles constructions. Normal conserve l’équilibrage recommandé. Les changements prennent effet après le redémarrage du jeu. Les batteries existantes conservent leurs restitutions de matériaux d’origine."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY_TOOLTIP"
+msgid "Storage capacity relative to the recommended value. Applies to existing and new batteries after restarting the game. Reducing capacity discards any excess stored energy."
+msgstr "Capacité de stockage par rapport à la valeur recommandée. S’applique aux batteries existantes et nouvelles après le redémarrage du jeu. Réduire la capacité supprime l’énergie stockée excédentaire."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL"
+msgid "Manual configuration"
+msgstr "Configuration manuelle"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL_HELP"
+msgid "Open the folder containing the settings file."
+msgstr "Ouvrir le dossier contenant le fichier de configuration."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET"
+msgid "Restore defaults"
+msgstr "Rétablir les valeurs par défaut"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET_HELP"
+msgid "Restore all settings to their recommended defaults."
+msgstr "Rétablir les valeurs par défaut recommandées de tous les réglages."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_OPTIONS"
+msgid "Options"
+msgstr "Options"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_TITLE"
+msgid "Options for {0}"
+msgstr "Options de {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_SAVE_HELP"
+msgid "Save settings. Volume changes apply immediately; material costs and energy capacity require a game restart."
+msgstr "Enregistrer les réglages. Le volume change immédiatement ; les coûts en matériaux et la capacité énergétique nécessitent un redémarrage du jeu."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_CANCEL_HELP"
+msgid "Close without saving changes."
+msgstr "Fermer sans enregistrer les changements."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_MESSAGE"
+msgid "Restart Oxygen Not Included to apply the changed settings?"
+msgstr "Redémarrer Oxygen Not Included pour appliquer les réglages modifiés ?"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_NOW"
+msgid "Restart now"
+msgstr "Redémarrer maintenant"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_LATER"
+msgid "Later"
+msgstr "Plus tard"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_VERSION_HELP"
+msgid "The currently installed version of this mod."
+msgstr "La version de ce mod actuellement installée."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MOD_VERSION"
+msgid "Mod version: {0}"
+msgstr "Version du mod : {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_ASSEMBLY_VERSION"
+msgid "Assembly version: {0}"
+msgstr "Version du programme : {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE"
+msgid "Mod homepage"
+msgstr "Page du mod"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE_HELP"
+msgid "Open this mod’s homepage."
+msgstr "Ouvrir la page de ce mod."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_NEXT"
+msgid "Next"
+msgstr "Suivant"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_PREVIOUS"
+msgid "Previous"
+msgstr "Précédent"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_OCHRE"
+msgid "Ochre Frame"
+msgstr "Cadre ocre"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_PETROL"
+msgid "Petrol Frame"
+msgstr "Cadre bleu pétrole"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_CLASSIC"
+msgid "Classic Colors"
+msgstr "Couleurs classiques"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_AUDIO"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_COMPOSITE"
+msgid "Composite Battery volume"
+msgstr "Volume de la batterie composite"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_INDUSTRIAL"
+msgid "Industrial Battery volume"
+msgstr "Volume de la batterie industrielle"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_IRIDIUM"
+msgid "Iridium Battery volume"
+msgstr "Volume de la batterie à iridium"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_OFF"
+msgid "0% (Off)"
+msgstr "0% (Muet)"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_STANDARD"
+msgid "100% (Default)"
+msgstr "100% (Par défaut)"

@@ -1,0 +1,197 @@
+# Erweiterte Batterien – eigene Modtexte, V0.2.2
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_NAME"
+msgid "Composite Battery"
+msgstr "Композитная батарея"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_STORY"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "Накопитель энергии из соединённых аккумуляторных модулей с автоматическим управлением генераторами."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_RESEARCH"
+msgid "An energy storage unit built from interconnected battery modules, with automatic generator control."
+msgstr "Накопитель энергии из соединённых аккумуляторных модулей с автоматическим управлением генераторами."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_NAME"
+msgid "Industrial Battery"
+msgstr "Промышленная батарея"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_STORY"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "Массивные накопительные катушки хранят запасы энергии для крупнейших установок колонии. Дубликанты, разработавшие эту батарею, свели все расчёты потребности в энергии к одному слову: «БОЛЬШЕ!»"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.INDUSTRIAL_RESEARCH"
+msgid "Massive storage coils hold energy reserves for the colony’s largest facilities. Developed by Duplicants whose calculations of the colony’s power needs came down to a single word: “MORE!”"
+msgstr "Массивные накопительные катушки хранят запасы энергии для крупнейших установок колонии. Дубликанты, разработавшие эту батарею, свели все расчёты потребности в энергии к одному слову: «БОЛЬШЕ!»"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_NAME"
+msgid "Iridium Battery"
+msgstr "Иридиевая батарея"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_STORY"
+msgid "After countless experiments, our colony’s leading researchers discovered that only the rare metal iridium could be transformed into a densely packed crystal lattice. The process rearranges its atoms through electromagnetic resonance and precisely calibrated compression. This new structure can store enormous amounts of energy, glowing ever more brightly from within as the charge builds up. Three magnetic rings stabilize the structure and control the resulting antigravity effects. The Duplicant in charge of our research department calls it a scientific breakthrough and the crowning achievement of Duplicant engineering."
+msgstr "После бесчисленных опытов ведущие исследователи нашей колонии обнаружили, что только иридий можно преобразовать в кристаллическую структуру чрезвычайно высокой плотности. Атомы этого редкого металла перестраиваются под действием электромагнитного резонанса и точно контролируемого сжатия. Новая структура позволяет накапливать огромные количества энергии и всё ярче светится изнутри по мере роста заряда. Три магнитных кольца стабилизируют структуру и контролируют возникающие антигравитационные эффекты. Дубликант, возглавляющий наш исследовательский отдел, называет это достижение научным прорывом и вершиной инженерного искусства Дубликантов."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.IRIDIUM_RESEARCH"
+msgid "Resonance and compression transform iridium into a densely packed crystal that can store energy. Three magnetic rings control its antigravity effects—a triumph of Duplicant engineering."
+msgstr "Резонанс и сжатие позволяют превратить иридий в кристалл чрезвычайно высокой плотности, способный накапливать энергию. Три магнитных кольца контролируют его антигравитационные эффекты — триумф инженерного искусства Дубликантов."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DESCRIPTION"
+msgid "Description:"
+msgstr "Описание:"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.HIGH_PERFORMANCE_METALS"
+msgid "high-performance metals"
+msgstr "металлы с высокими характеристиками"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.GLASSLIKE_MATERIALS"
+msgid "glass-like materials"
+msgstr "стеклоподобные материалы"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST"
+msgid "Material costs"
+msgstr "Стоимость материалов"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY"
+msgid "Energy capacity"
+msgstr "Энергоёмкость"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CHEAP"
+msgid "Cheap"
+msgstr "Дёшево"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_NORMAL"
+msgid "Normal – recommended"
+msgstr "Обычно – рекомендуется"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_EXPENSIVE"
+msgid "Expensive"
+msgstr "Дорого"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_MINUS"
+msgid "−25%"
+msgstr "−25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_PLUS"
+msgid "+25%"
+msgstr "+25%"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_COST_TOOLTIP"
+msgid "Choose fixed material costs for new construction. Normal preserves the recommended balance. Changes apply after restarting the game. Existing batteries retain their original material refunds."
+msgstr "Выберите фиксированную стоимость материалов для новых построек. Обычный вариант сохраняет рекомендуемый баланс. Изменения вступают в силу после перезапуска игры. Существующие батареи сохраняют исходное количество возвращаемых материалов."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_CAPACITY_TOOLTIP"
+msgid "Storage capacity relative to the recommended value. Applies to existing and new batteries after restarting the game. Reducing capacity discards any excess stored energy."
+msgstr "Ёмкость относительно рекомендуемого значения. Применяется к существующим и новым батареям после перезапуска игры. При уменьшении ёмкости избыток накопленной энергии теряется."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL"
+msgid "Manual configuration"
+msgstr "Ручная настройка"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MANUAL_HELP"
+msgid "Open the folder containing the settings file."
+msgstr "Открыть папку с файлом настроек."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET"
+msgid "Restore defaults"
+msgstr "Восстановить значения по умолчанию"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESET_HELP"
+msgid "Restore all settings to their recommended defaults."
+msgstr "Восстановить рекомендуемые значения по умолчанию для всех настроек."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_OPTIONS"
+msgid "Options"
+msgstr "Настройки"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_TITLE"
+msgid "Options for {0}"
+msgstr "Настройки: {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_SAVE_HELP"
+msgid "Save settings. Volume changes apply immediately; material costs and energy capacity require a game restart."
+msgstr "Сохранить настройки. Громкость изменяется сразу; стоимость материалов и ёмкость требуют перезапуска игры."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_CANCEL_HELP"
+msgid "Close without saving changes."
+msgstr "Закрыть без сохранения изменений."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_MESSAGE"
+msgid "Restart Oxygen Not Included to apply the changed settings?"
+msgstr "Перезапустить Oxygen Not Included, чтобы применить изменённые настройки?"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_NOW"
+msgid "Restart now"
+msgstr "Перезапустить сейчас"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_RESTART_LATER"
+msgid "Later"
+msgstr "Позже"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_VERSION_HELP"
+msgid "The currently installed version of this mod."
+msgstr "Текущая установленная версия этого мода."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_MOD_VERSION"
+msgid "Mod version: {0}"
+msgstr "Версия мода: {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_ASSEMBLY_VERSION"
+msgid "Assembly version: {0}"
+msgstr "Версия программы: {0}"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE"
+msgid "Mod homepage"
+msgstr "Страница мода"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_HOMEPAGE_HELP"
+msgid "Open this mod’s homepage."
+msgstr "Открыть страницу этого мода."
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_NEXT"
+msgid "Next"
+msgstr "Далее"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.DIALOG_PREVIOUS"
+msgid "Previous"
+msgstr "Назад"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_OCHRE"
+msgid "Ochre Frame"
+msgstr "Охристая рама"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_PETROL"
+msgid "Petrol Frame"
+msgstr "Рама цвета морской волны"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.COMPOSITE_DESIGN_CLASSIC"
+msgid "Classic Colors"
+msgstr "Классические цвета"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_AUDIO"
+msgid "Audio"
+msgstr "Звук"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_COMPOSITE"
+msgid "Composite Battery volume"
+msgstr "Громкость композитной батареи"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_INDUSTRIAL"
+msgid "Industrial Battery volume"
+msgstr "Громкость промышленной батареи"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_IRIDIUM"
+msgid "Iridium Battery volume"
+msgstr "Громкость иридиевой батареи"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_OFF"
+msgid "0% (Off)"
+msgstr "0% (Выкл.)"
+
+msgctxt "STRINGS.ERWEITERTEBATTERIEN.OPTIONS_VOLUME_STANDARD"
+msgid "100% (Default)"
+msgstr "100% (По умолчанию)"

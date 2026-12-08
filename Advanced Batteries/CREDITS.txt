@@ -1,0 +1,49 @@
+Advanced Batteries
+Third-party Credits and Licenses
+
+PLib
+
+Thank you to Peter Han for PLib, which provides the foundation for the mod's options dialog.
+
+Project: https://github.com/peterhaneve/ONIMods
+License: MIT
+The full copyright and permission notice is included in licenses/PLib_LICENSE.txt.
+
+
+Sound Effects - Sources and Acknowledgements
+
+The sound effects for the Industrial Battery and the Iridium Battery were assembled and shaped specifically for this mod. They incorporate the following recordings from Freesound.org:
+
+Industrial Battery
+
+jensfelger - "Jacob's ladder 2.wav"
+https://freesound.org/people/jensfelger/sounds/367455/
+
+Iridium Battery
+
+steffcaffrey - "Singing Bowl singing"
+https://freesound.org/people/steffcaffrey/sounds/449950/
+
+IENBA - "Magic Object Floating"
+https://freesound.org/people/IENBA/sounds/758005/
+
+newlocknew - "MUSCChim_Atonal Crystal Chime Texture 1_EM"
+https://freesound.org/people/newlocknew/sounds/772279/
+
+opticaillusions - "Shimmering Object 2.wav"
+https://freesound.org/people/opticaillusions/sounds/521883/
+
+All original recordings listed above were published under Creative Commons CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The recordings were cut, processed, partly supplemented with synthesized elements, and combined into new sound effects for the mod.
+
+Heartfelt thanks to all the artists who make their recordings freely available! Their sounds bring the batteries' atmosphere to life.
+
+
+Oxygen Not Included
+
+Advanced Batteries is an unofficial community mod and is not a release by Klei Entertainment. Oxygen Not Included and its original game content belong to Klei Entertainment.
+
+https://www.klei.com/games/oxygen-not-included
+https://support.klei.com/hc/en-us/articles/360029880791-Player-Creation-Guidelines

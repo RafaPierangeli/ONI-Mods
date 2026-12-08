@@ -1,0 +1,10 @@
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\bin\Release\netstandard2.1\BlowDryer.deps.json
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\bin\Release\netstandard2.1\BlowDryer.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\bin\Release\netstandard2.1\BlowDryer.pdb
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\obj\Release\netstandard2.1\BlowDryer.csproj.AssemblyReference.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\obj\Release\netstandard2.1\BlowDryer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\obj\Release\netstandard2.1\BlowDryer.AssemblyInfoInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\obj\Release\netstandard2.1\BlowDryer.AssemblyInfo.cs
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\obj\Release\netstandard2.1\BlowDryer.csproj.CoreCompileInputs.cache
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\obj\Release\netstandard2.1\BlowDryer.dll
+C:\Users\rafae\Codigos Mods Oxygen Not Included\BlowDryer\obj\Release\netstandard2.1\BlowDryer.pdb

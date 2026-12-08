@@ -10,10 +10,7 @@ namespace StarMapExpanded
         public const bool Diagnostics = true;
         private const float DiagInterval = 10f;
 
-        /// <summary>
-        /// Variacoes internas de periodo, em segundos por volta (6 celulas).
-        /// Escolhidas para que 3600/T seja inteiro na maioria.
-        /// </summary>
+        /// <summary>Variações internas de período, em segundos por volta (6 células).</summary>
         private static readonly float[] SpeedTable =
         {
             100f, 150f, 200f, 240f, 300f, 400f, 450f, 600f, 900f
@@ -23,17 +20,13 @@ namespace StarMapExpanded
         private const float MinSecondsPerOrbit = 30f;
         private const float MaxSecondsPerOrbit = 3600f;
 
-        /// <summary>Estado por planeta (chave = WorldContainer.id).</summary>
         private static readonly Dictionary<int, PlanetOrbit> Planets =
             new Dictionary<int, PlanetOrbit>();
-
         private static readonly ConditionalWeakTable<Clustercraft, OrbitState> States =
             new ConditionalWeakTable<Clustercraft, OrbitState>();
-
         private static readonly HashSet<string> LoggedPlanets = new HashSet<string>();
 
         // ==================================================================
-
         public static void Tick(Clustercraft craft, float dt)
         {
             if (craft.IsNullOrDestroyed()) return;
@@ -46,6 +39,7 @@ namespace StarMapExpanded
 
             ClusterGrid grid = ClusterGrid.Instance;
             if (grid == null) return;
+
             GameClock clock = GameClock.Instance;
             if (clock == null) return;
 
@@ -62,34 +56,99 @@ namespace StarMapExpanded
                 if (st.Selector == null) return;
             }
 
-                        // Portao 1: so orbita quando parado no destino.
+            // Portão 1: só orbita quando parado no destino.
             if (craft.Location != st.Selector.GetDestination())
             {
-                // Limpa o vínculo: ao estacionar, ele se liga ao planeta que estiver ao lado,
-                // não ao que o adotou antes de partir.
+
                 st.WorldId = -1;
                 Diag(st, craft, "em viagem / com ordem", dt);
                 return;
             }
 
-            // Portao 2: precisa de planeta numa vizinha.
+            // Portão 2: precisa de planeta numa vizinha VINCULADO.
             ClusterGridEntity planet = ResolvePlanet(grid, craft.Location, st.WorldId);
             if (planet == null)
             {
-                Diag(st, craft, "sem planeta adjacente", dt);
-                return;
+                // Não achou o vinculado: se está parado há tempo sem vínculo, adota o vizinho.
+                if (st.WorldId >= 0) { st.WorldId = -1; return; }
+
+                planet = ResolvePlanet(grid, craft.Location, -1);
+                if (planet == null)
+                {
+                    Diag(st, craft, "sem planeta adjacente", dt);
+                    return;
+                }
             }
 
             WorldContainer world = planet.GetComponent<WorldContainer>();
-            st.WorldId = world.id;
             if (world == null) return;
+            st.WorldId = world.id;
 
             ProcessPlanet(grid, clock, planet, world.id, st, dt);
         }
 
-        // ==================================================================
+        public static void OnPlanetMoved(ClusterGrid grid, AxialI oldCenter, AxialI newCenter, int worldId)
+        {
+            if (grid == null) return;
 
-        /// <summary>Uma chamada por segundo e por planeta; os demais foguetes do mesmo planeta sao deduplicados.</summary>
+            AxialI offset = newCenter - oldCenter;
+
+            foreach (Clustercraft c in Components.Clustercrafts)
+            {
+                if (c == null) continue;
+                if (c.Status != Clustercraft.CraftStatus.InFlight) continue;
+
+                ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
+                if (sel == null) continue;
+
+                AxialI loc = c.Location;
+                AxialI want = sel.GetDestination();
+                bool parked = (loc == want);
+
+                // ---------- O planeta andou por cima ----------
+                // Vale para parqueado E em trânsito: ficar dentro do asteroide quebra o
+                // assert de Sim200ms e esvazia o path. Tirar de lá não encurta viagem
+                // nenhuma — é um desvio de 1 célula.
+                if (loc == newCenter)
+                {
+                    AxialI free = RingCellNear(grid, newCenter, loc);
+                    if (free == AxialI.INVALID) continue;
+
+                    if (Diagnostics)
+                    {
+                        UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[ORB] "
+                            + c.Name + " evacuado de " + Fmt(loc) + " para " + Fmt(free));
+                    }
+
+                    c.Location = free;
+                    c.positionDirty = true;
+
+                    // Parqueado continua parqueado na célula nova; em trânsito mantém o
+                    // destino original — a viagem segue.
+                    if (parked) sel.SetDestination(free);
+
+                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
+                    continue;
+                }
+
+                if (!parked) continue;                          // em trânsito: não tocar
+                if (AxialUtil.GetDistance(loc, oldCenter) != 1) continue;
+
+                // ---------- Translação do anel ----------
+                AxialI target = loc + offset;
+
+                if (!IsRingCell(grid, target))
+                    target = RingCellNear(grid, newCenter, loc);
+
+                if (target == AxialI.INVALID || target == loc) continue;
+
+                c.Location = target;
+                c.positionDirty = true;
+                sel.SetDestination(target);
+                ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
+            }
+        }
+        // ==================================================================
         private static void ProcessPlanet(ClusterGrid grid, GameClock clock, ClusterGridEntity planet,
                                           int worldId, OrbitState st, float dt)
         {
@@ -105,7 +164,6 @@ namespace StarMapExpanded
 
             double t = clock.GetTime();
 
-            // Outro foguete ja processou este planeta neste mesmo segundo.
             if (t == po.LastTime) return;
             po.LastTime = t;
 
@@ -114,7 +172,6 @@ namespace StarMapExpanded
 
             int step = (int)Math.Floor(t / perCell);
 
-            // Primeiro tick deste planeta: registra a fase sem mover ninguem.
             if (po.LastStep == int.MinValue)
             {
                 po.LastStep = step;
@@ -126,9 +183,9 @@ namespace StarMapExpanded
                 Diag(st, po, "acumulando", dt);
                 return;
             }
+
             po.LastStep = step;
 
-            // ---- Passo de orbita: cada foguete avanca 1 celula, offset preservado ----
             foreach (Clustercraft c in Components.Clustercrafts)
             {
                 if (c == null) continue;
@@ -136,18 +193,16 @@ namespace StarMapExpanded
 
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel == null) continue;
-
-                if (c.Location != sel.GetDestination()) continue;                 // viajando
-                if (AxialUtil.GetDistance(c.Location, po.Center) != 1) continue;   // fora do anel
+                if (c.Location != sel.GetDestination()) continue;              // viajando
+                if (AxialUtil.GetDistance(c.Location, po.Center) != 1) continue; // fora do anel
 
                 int idx = po.Ring.IndexOf(c.Location);
                 if (idx < 0) continue;
 
                 int next = NextValid(grid, po, idx);
-                if (next < 0) continue;   // bloqueado: fica parado e tenta no proximo passo
+                if (next < 0) continue;   // bloqueado: tenta no próximo passo
 
                 AxialI target = po.Ring[next];
-
                 c.Location = target;
                 c.positionDirty = true;
                 sel.SetDestination(target);
@@ -155,7 +210,6 @@ namespace StarMapExpanded
         }
 
         // ==================================================================
-
         private static void Configure(PlanetOrbit po, ClusterGridEntity planet)
         {
             po.Center = planet.Location;
@@ -170,7 +224,7 @@ namespace StarMapExpanded
             po.SecondsPerOrbit = period;
             po.Direction = direction;
             po.ConfigVersion = ModSettings.Version;
-            po.LastStep = int.MinValue;   // reancora a fase ao mudar de celula ou config
+            po.LastStep = int.MinValue;
 
             if (Diagnostics && key != null)
             {
@@ -186,7 +240,6 @@ namespace StarMapExpanded
             }
         }
 
-        /// <summary>Proxima celula valida a partir de idx, andando no sentido do planeta.</summary>
         private static int NextValid(ClusterGrid grid, PlanetOrbit po, int idx)
         {
             int n = po.Ring.Count;
@@ -198,14 +251,9 @@ namespace StarMapExpanded
             if (!grid.IsValidCell(cell)) return -1;
             if (!grid.IsCellVisible(cell)) return -1;
             if (GetAsteroidAt(grid, cell) != null) return -1;
-
             return next;
         }
 
-        /// <summary>
-        /// Periodo e sentido do planeta.
-        /// Precedencia: hash do worldName -> valor uniforme do config -> override pontual.
-        /// </summary>
         private static void ResolveParams(ClusterGridEntity planet, out float period, out int direction, out string key)
         {
             period = DefaultSecondsPerOrbit;
@@ -241,17 +289,14 @@ namespace StarMapExpanded
             period = Mathf.Clamp(period, MinSecondsPerOrbit, MaxSecondsPerOrbit);
         }
 
-        /// <summary>"expansion1::worlds/X" -> "X".</summary>
+        /// <summary>"expansion1::worlds/X" → "X".</summary>
         internal static string NormalizeWorldName(string worldName)
         {
             if (string.IsNullOrEmpty(worldName)) return null;
-
             int slash = worldName.LastIndexOf('/');
             string s = (slash >= 0) ? worldName.Substring(slash + 1) : worldName;
-
             int colon = s.IndexOf("::", StringComparison.Ordinal);
             if (colon >= 0) s = s.Substring(colon + 2);
-
             return s.Length > 0 ? s : null;
         }
 
@@ -267,16 +312,16 @@ namespace StarMapExpanded
             return h;
         }
 
-                /// <summary>
+        /// <summary>
         /// Planeta ao qual este foguete pertence.
         ///
         /// Se preferredWorldId >= 0, devolve APENAS esse planeta ou null. Nunca cai em
-        /// "outro asteroide vizinho": era esse o fallback que sequestrava um foguete
-        /// estacionado esperando pousar em B quando o planeta A (de onde ele tinha saído)
-        /// encostava nele. ProcessPlanet então o girava no anel de A e reescrevia o destino
-        /// dele para uma célula de A — a viagem para B era cancelada sem nenhum erro.
+        /// "outro asteroide vizinho": era esse fallback que sequestrava um foguete parqueado
+        /// esperando pousar em B quando o planeta A (de onde ele tinha saído) encostava nele.
+        /// ProcessPlanet então o girava no anel de A e reescrevia o destino dele para uma
+        /// célula de A — a viagem para B era cancelada sem nenhum erro no log.
         ///
-        /// Com preferredWorldId < 0 (consulta externa, TryGetOrbitInfo) o fallback vale.
+        /// Com preferredWorldId < 0 o fallback vale (adoção inicial).
         /// </summary>
         private static ClusterGridEntity ResolvePlanet(ClusterGrid grid, AxialI cell, int preferredWorldId)
         {
@@ -296,7 +341,7 @@ namespace StarMapExpanded
                 {
                     WorldContainer w = e.GetComponent<WorldContainer>();
                     if (w != null && w.id == preferredWorldId) return e;
-                    continue;                       // vinculado a outro: ignora
+                    continue;
                 }
 
                 if (first == null) first = e;
@@ -317,7 +362,7 @@ namespace StarMapExpanded
             return null;
         }
 
-        /// <summary>Anel de raio 1: center + cada direcao. Indice crescente = horario.</summary>
+        /// <summary>Anel de raio 1: center + cada direção. Índice crescente = horário.</summary>
         private static void BuildRing(AxialI center, List<AxialI> ring)
         {
             ring.Clear();
@@ -327,9 +372,38 @@ namespace StarMapExpanded
         }
 
         // ==================================================================
+        /// <summary>Célula utilizável do anel: válida e sem asteroide. Foguetes podem empilhar.</summary>
+        internal static bool IsRingCell(ClusterGrid grid, AxialI cell)
+        {
+            if (grid == null) return false;
+            if (!grid.IsValidCell(cell)) return false;
+            if (grid.GetAsteroidAtCell(cell) != null) return false;
+            return true;
+        }
+
+        /// <summary>Célula do anel de 'center' válida e sem asteroide, mais próxima de 'from'.</summary>
+        internal static AxialI RingCellNear(ClusterGrid grid, AxialI center, AxialI from)
+        {
+            if (grid == null) return AxialI.INVALID;
+
+            AxialI best = AxialI.INVALID;
+            int bestD = int.MaxValue;
+
+            List<AxialI> dirs = AxialI.DIRECTIONS;
+            for (int i = 0; i < dirs.Count; i++)
+            {
+                AxialI n = center + dirs[i];
+                if (!IsRingCell(grid, n)) continue;
+
+                int d = AxialUtil.GetDistance(n, from);
+                if (d < bestD) { bestD = d; best = n; }
+            }
+            return best;
+        }
+
+        // ==================================================================
         // API de consulta (hover / card)
         // ==================================================================
-
         public static void GetPlanetParams(ClusterGridEntity planet, out float period, out int direction)
         {
             period = DefaultSecondsPerOrbit;
@@ -353,7 +427,6 @@ namespace StarMapExpanded
             ResolveParams(planet, out period, out direction, out key);
         }
 
-        /// <summary>Segundos ate a proxima rotacao do planeta. Derivado do relogio, sem acumulador.</summary>
         public static float SecondsToNextStep(ClusterGridEntity planet)
         {
             GameClock clock = GameClock.Instance;
@@ -403,7 +476,6 @@ namespace StarMapExpanded
         }
 
         // ==================================================================
-
         private static void Diag(OrbitState st, Clustercraft craft, string verdict, float dt)
         {
             if (!Diagnostics) return;

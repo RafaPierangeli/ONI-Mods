@@ -6,15 +6,7 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Desenha o trajeto do planeta quando ele esta selecionado.
-    ///
-    /// Chamado por um Postfix em ClusterMapVisualizer.RefreshPathDrawing. O metodo do
-    /// jogo sai cedo para asteroides (GetComponent&lt;ClusterTraveler&gt;() == null), entao
-    /// o campo mapPath fica livre para nos.
-    ///
-    /// Prepare() desativa o patch inteiro se algum campo sumir numa atualizacao do jogo,
-    /// em vez de quebrar em runtime com FieldInfo nulo.
+
     /// </summary>
     [HarmonyPatch(typeof(ClusterMapVisualizer), "RefreshPathDrawing")]
     internal static class ClusterMapVisualizer_RefreshPathDrawing_Patch

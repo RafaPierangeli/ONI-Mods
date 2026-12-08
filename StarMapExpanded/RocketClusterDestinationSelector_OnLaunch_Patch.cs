@@ -4,17 +4,7 @@ using HarmonyLib;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Recalcula o caminho no instante do lançamento.
-    ///
-    /// OnLaunch é disparado dentro de CraftModuleInterface.DoLaunch, que Clustercraft.Launch
-    /// chama ANTES de BurnFuelForTravel + AdvancePathOneStep. É a última janela antes de o
-    /// passo ser consumido.
-    ///
-    /// Cobre os casos em que a origem mudou sem passar pelo nosso SyncDockedCrafts: save
-    /// carregado com planeta já deslocado, outro mod reposicionando, ou o planeta andando
-    /// entre o Sync e o lançamento.
-    /// </summary>
+
     [HarmonyPatch(typeof(RocketClusterDestinationSelector), "OnLaunch")]
     internal static class RocketClusterDestinationSelector_OnLaunch_Patch
     {

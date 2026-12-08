@@ -2,16 +2,7 @@ using HarmonyLib;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Rede de segurança do interceptor intracósmico.
-    ///
-    /// ClusterMapLongRangeMissile.FindInterceptPoint percorre target.CurrentPath com
-    /// foreach, sem checar null — e CurrentPath pode ser null quando o destino do alvo
-    /// não tem asteroide visível. Era exatamente esse o crash.
-    ///
-    /// Devolver target.Location é o mesmo fallback que o método já usa quando o alvo não
-    /// tem ClusterTraveler: mire no que se vê, em vez de derrubar a partida.
-    /// </summary>
+
     [HarmonyPatch(typeof(ClusterMapLongRangeMissile.StatesInstance), "FindInterceptPoint")]
     internal static class LongRangeMissile_FindInterceptPoint_Patch
     {

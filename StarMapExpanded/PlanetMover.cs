@@ -39,8 +39,8 @@ namespace StarMapExpanded
             MeteorNavigator.Audit(grid, cm);
 
             // Rede de segurança: devolve rota a quem ficou com o caminho vazio e ainda tem
-            // destino pendente. Sem isto, um caminho esvaziado pelo InvalidateThrough nunca
-            // se refaz — o objeto fica parado, silencioso, "em viagem" para sempre.
+            // destino pendente. Sem isto, um caminho esvaziado nunca se refaz — o objeto fica
+            // parado, silencioso, "em viagem" para sempre.
             ClusterPathTools.ReviveAll(grid);
 
             ModOptions cfg = ModSettings.Current;
@@ -172,7 +172,7 @@ namespace StarMapExpanded
                     m.Cooldown = 1;
                     if (OrbitMotor.Diagnostics)
                     {
-                        UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[PLANET] cedeu world="
+                        UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[PLANET] cedeu world="
                             + worldId + " passo " + back + "/" + len + " -> " + Fmt(backCell));
                     }
                     return;
@@ -235,9 +235,6 @@ namespace StarMapExpanded
                 }
             }
 
-            // ---- Geometria desejada pela configuracao ----
-            // 'ov' inicializado: com curto-circuito em '&&' o compilador nao sabe
-            // que os 'out' foram atribuidos e acusa "unassigned local variable".
             PlanetMotionOverride ov = null;
             bool hasOv = false;
             if (cfg != null && cfg.PlanetMotions != null)
@@ -501,20 +498,7 @@ namespace StarMapExpanded
             return false;
         }
 
-        // ==================================================================
-        /// <summary>
-        /// Um passo do planeta, com todos os dependentes de célula tratados.
-        ///
-        /// INVARIANTE: nenhum objeto pode terminar com Location numa célula que contém
-        /// asteroide, EXCETO um foguete em órbita aguardando plataforma — e mesmo ele fica
-        /// ADJACENTE, nunca dentro.
-        ///
-        /// Por que a célula do planeta não pode ser destino de um foguete: GetPath marca o
-        /// destino como asteroide (flag2 em Sim200ms), e com path.Count == 1 o vanilla faz
-        /// AdvancePathOneStep imediato (quickTravelToAsteroidIfInOrbit). O foguete entra na
-        /// célula sem esperar. Somado a HasAsteroidDestination() == true, dispara Land().
-        /// Destino de foguete em órbita é SEMPRE a própria célula.
-        /// </summary>
+
         private static void Commit(ClusterGrid grid, AsteroidGridEntity planet, AxialI dest)
         {
             AxialI oldCenter = planet.Location;
@@ -522,9 +506,23 @@ namespace StarMapExpanded
             WorldContainer pw = planet.GetComponent<WorldContainer>();
             int worldId = (pw != null) ? pw.id : -1;
 
-            List<Clustercraft> movers = null;
-            List<AxialI> moverTargets = null;
-            List<bool> moverSetDest = null;
+            SyncDockedCrafts(grid, dest, worldId);
+
+            planet.Location = dest;
+            planet.positionDirty = true;
+
+            RetargetWorldDestinations(grid, oldCenter, dest);
+
+            ClusterPathTools.InvalidateThrough(grid, dest);
+
+            OrbitMotor.OnPlanetMoved(grid, oldCenter, dest, worldId);
+
+            MeteorNavigator.Scan(grid, ClusterManager.Instance, worldId);
+        }
+
+        private static void RetargetWorldDestinations(ClusterGrid grid, AxialI oldCenter, AxialI dest)
+        {
+            AxialI offset = dest - oldCenter;
 
             foreach (Clustercraft c in Components.Clustercrafts)
             {
@@ -534,204 +532,47 @@ namespace StarMapExpanded
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel == null) continue;
 
-                AxialI loc = c.Location;
-                AxialI selDest = sel.GetDestination();
-                int dOld = AxialUtil.GetDistance(loc, oldCenter);
-                int dNew = AxialUtil.GetDistance(loc, dest);
+                AxialI d = sel.GetDestination();
 
-                bool wantsPlanet = (selDest == oldCenter);
-
-                // ---------- A) destino É este planeta ----------
-                if (wantsPlanet)
+                // (a) mirava a célula do planeta → célula nova.
+                if (d == oldCenter)
                 {
-                    // A1) Planeta veio por cima: expulsar para vizinho livre.
-                    if (dNew == 0)
-                    {
-                        AxialI free = FindFreeNeighbor(grid, dest, loc);
-                        if (free != AxialI.INVALID)
-                            Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, true);
-                        continue;
-                    }
-
-                    // A2) Já está na órbita nova: para na PRÓPRIA célula e aguarda
-                    //     plataforma. Destino = célula do planeta ativaria
-                    //     quickTravelToAsteroidIfInOrbit e arrastaria o foguete para dentro.
-                    if (dNew == 1)
-                    {
-                        Stage(ref movers, ref moverTargets, ref moverSetDest, c, loc, true);
-                        continue;
-                    }
-
-                    // A3) Estava na órbita antiga: anda junto, preservando o offset.
-                    if (dOld <= 1)
-                    {
-                        AxialI target = dest + (loc - oldCenter);
-                        if (grid.IsValidCell(target) && grid.GetAsteroidAtCell(target) == null)
-                        {
-                            Stage(ref movers, ref moverTargets, ref moverSetDest, c, target, true);
-                            continue;
-                        }
-                        AxialI free = FindFreeNeighbor(grid, dest, loc);
-                        if (free != AxialI.INVALID)
-                        {
-                            Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, true);
-                            continue;
-                        }
-                    }
-
-                    // A4) Em trânsito: só retargeta. Ao chegar a 1 célula, o próximo Commit
-                    //     o estaciona no ramo A2.
                     sel.SetDestination(dest);
-                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
+                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
                     continue;
                 }
 
-                // ---------- D) Planeta veio por cima de quem NÃO o mirava ----------
-                // O foguete segue para OUTRO destino (planeta ou célula). Este planeta
-                // passou na célula dele. Tirar de dentro SEM tocar no destino: a viagem
-                // continua. Sem isto, ele fica dentro do asteroide e o InvalidateThrough
-                // esvazia a rota — a viagem é cancelada em silêncio.
-                if (dNew == 0)
+                // (c) mirava uma célula VAZIA que o planeta acabou de ocupar.
+                //     Decisão de projeto: vai direto para o anel do planeta — parado na
+                //     célula, ficaria desenhado dentro do asteroide até o próximo passo.
+                if (d == dest && c.Location != d)
                 {
-                    AxialI free = FindFreeNeighbor(grid, dest, loc);
-                    if (free != AxialI.INVALID)
-                        Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, false);
-                    else if (OrbitMotor.Diagnostics)
-                    {
-                        UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                            + "[PLANET] sem vizinho livre para " + c.Name
-                            + " em " + Fmt(dest) + "; continua dentro do asteroide.");
-                    }
-                    continue;
-                }
+                    AxialI ring = OrbitMotor.RingCellNear(grid, dest, c.Location);
+                    if (ring == AxialI.INVALID) continue;
 
-                // ---------- C) destino era célula VAZIA que o planeta ocupou ----------
-                // Se ficar apontado para cá, HasAsteroidDestination() vira true e o vanilla
-                // dispara Land() num planeta que não era o destino.
-                if (selDest == dest)
-                {
-                    AxialI free = FindFreeNeighbor(grid, dest, loc);
-                    if (free != AxialI.INVALID)
+                    sel.SetDestination(ring);
+                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
+
+                    if (OrbitMotor.Diagnostics)
                     {
-                        Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, true);
+                        UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[PLANET] " + c.Name
+                            + " ia para célula vazia " + Fmt(dest) + "; agora vai para o anel.");
                     }
                     continue;
                 }
 
-                // ---------- B) passagem: preserva a posição relativa ----------
-                if (dOld != 1) continue;
-                if (loc != selDest) continue;
-
-                int idx = DirectionIndex(loc - oldCenter);
-                if (idx < 0) continue;
-
-                AxialI step = dest + AxialI.DIRECTIONS[idx];
-
-                // continue, NÃO return: um foguete que não cabe não pode abortar o Commit,
-                // impedir o planeta de andar e deixar o m.Index dessincronizado.
-                if (!grid.IsValidCell(step)) continue;
-
-                if (grid.GetAsteroidAtCell(step) != null)
+                // (b) mirava uma célula do anel antigo → célula correspondente do novo anel.
+                if (AxialUtil.GetDistance(d, oldCenter) == 1)
                 {
-                    AxialI free = FindFreeNeighbor(grid, dest, loc);
-                    if (free == AxialI.INVALID) continue;
-                    step = free;
-                }
+                    AxialI t = d + offset;
+                    if (!OrbitMotor.IsRingCell(grid, t)) continue;
 
-                Stage(ref movers, ref moverTargets, ref moverSetDest, c, step, true);
-            }
-
-            planet.Location = dest;
-            planet.positionDirty = true;
-
-            // ANTES dos movers: quem atravessa a célula NOVA precisa recalcular, senão
-            // avança para dentro do planeta ("Somehow this clustercraft pathed through...").
-            // Rodando antes, o recomputo dos movers é o último a escrever no caminho.
-            ClusterPathTools.InvalidateThrough(grid, dest);
-
-            // Pousados: identidade pelo pad, não pela célula.
-            SyncDockedCrafts(grid, dest, worldId);
-
-            // Mover Location ANTES de SetDestination: escrever Location dispara
-            // ClusterLocationChangedEvent; com m_destination na célula antiga o
-            // RocketClusterDestinationSelector não dispara ClusterDestinationReached nem
-            // SetUpReturnTrip, e um foguete com Repeat inverteria destino/origem a cada
-            // passo do planeta.
-            if (movers != null)
-            {
-                for (int i = 0; i < movers.Count; i++)
-                {
-                    Clustercraft c = movers[i];
-                    if (c == null) continue;
-
-                    AxialI to = moverTargets[i];
-                    if (c.Location != to)
-                    {
-                        c.Location = to;
-                        c.positionDirty = true;
-                    }
-
-                    if (moverSetDest[i])
-                    {
-                        ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
-                        // Destino = a própria célula nova: parado, IsAtDestination() true,
-                        // "Waiting to land" sem entrar no planeta.
-                        if (sel != null) sel.SetDestination(to);
-                    }
-
-                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
+                    sel.SetDestination(t);
+                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
                 }
             }
-
-            MeteorNavigator.Scan(grid, ClusterManager.Instance, worldId);
         }
 
-        private static void Stage(ref List<Clustercraft> crafts, ref List<AxialI> targets,
-                                  ref List<bool> setDest, Clustercraft c, AxialI to, bool alsoSetDest)
-        {
-            if (crafts == null)
-            {
-                crafts = new List<Clustercraft>(4);
-                targets = new List<AxialI>(4);
-                setDest = new List<bool>(4);
-            }
-            crafts.Add(c);
-            targets.Add(to);
-            setDest.Add(alsoSetDest);
-        }
-
-        /// <summary>
-        /// Vizinho válido mais próximo de 'from', sem asteroide. Serve para tirar um objeto
-        /// de dentro do planeta sem jogá-lo para longe.
-        /// </summary>
-        private static AxialI FindFreeNeighbor(ClusterGrid grid, AxialI center, AxialI from)
-        {
-            if (grid == null) return AxialI.INVALID;
-
-            AxialI best = AxialI.INVALID;
-            int bestD = int.MaxValue;
-
-            List<AxialI> dirs = AxialI.DIRECTIONS;
-            for (int i = 0; i < dirs.Count; i++)
-            {
-                AxialI n = center + dirs[i];
-                if (!grid.IsValidCell(n)) continue;
-                if (grid.GetAsteroidAtCell(n) != null) continue;
-
-                int d = AxialUtil.GetDistance(n, from);
-                if (d < bestD) { bestD = d; best = n; }
-            }
-            return best;
-        }
-
-        /// <summary>
-        /// Sincroniza foguetes POUSADOS com a célula atual do planeta em que estão.
-        ///
-        /// A identidade vem do CurrentPad: GetMyWorldId() é estável com o planeta se movendo,
-        /// a célula não é. Comparar Location com a célula antiga deixava órfão qualquer
-        /// foguete defasado em 1 célula — e ele nunca mais era sincronizado, ficando
-        /// "pousado e inacessível", com IsAtDestination() false e toda a UI mentindo.
-        /// </summary>
         private static void SyncDockedCrafts(ClusterGrid grid, AxialI dest, int worldId)
         {
             if (worldId < 0) return;
@@ -749,8 +590,7 @@ namespace StarMapExpanded
                 if (OrbitMotor.Diagnostics)
                 {
                     UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[SYNC] "
-                        + c.Name + " defasado: " + ClusterPathTools.Fmt(c.Location)
-                        + " -> " + ClusterPathTools.Fmt(dest));
+                        + c.Name + " defasado: " + Fmt(c.Location) + " -> " + Fmt(dest));
                 }
 
                 AxialI wasIn = c.Location;
@@ -760,21 +600,11 @@ namespace StarMapExpanded
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel != null)
                 {
-                    // Em repouso = destino na célula anterior do foguete. Destino escolhido
-                    // em outro lugar NÃO é sobrescrito.
                     if (sel.GetDestination() == wasIn) sel.SetDestination(dest);
                 }
 
                 ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
             }
-        }
-
-        private static int DirectionIndex(AxialI delta)
-        {
-            List<AxialI> dirs = AxialI.DIRECTIONS;
-            for (int i = 0; i < dirs.Count; i++)
-                if (dirs[i] == delta) return i;
-            return -1;
         }
 
         // ==================================================================

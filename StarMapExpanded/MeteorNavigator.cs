@@ -3,36 +3,11 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Navegação da chuva de meteoros sob planetas em movimento.
-    ///
-    /// REGRA: se a chuva tem prazo e o alvo está alcançável, realinhar a rota.
-    /// Se o planeta veio por cima, ou o prazo venceu, REARMAR com prazo curto — e deixar
-    /// ela voar até o planeta pelo caminho vanilla.
-    ///
-    /// POR QUE NUNCA FORÇAR A CHEGADA: ClusterMapMeteorShower.DestinationReached(smi) faz
-    /// smi.DestinationReached() + Util.KDestroyGameObject. Se a state machine ainda está em
-    /// 'traveling', o callback de entrada de 'arrived' nunca rodou, OnDestinationReached
-    /// não é disparado e o bombardeio não acontece: a chuva desaparece sem cair.
-    /// Era exatamente esse o "não iniciou e ele sumiu".
-    ///
-    /// POR QUE GetSMI E NÃO GetComponent: StateMachine.Instance não é componente solto no
-    /// GameObject. O jogo inteiro acessa por GetSMI — inclusive ClusterGrid e bigClusterGrid.
-    /// GetComponent devolve null sempre, e era por isso que nenhum [METEOR] aparecia.
-    ///
-    /// POR QUE Setup PRECISA DE GUARDAS: é vanilla e não valida nada —
-    ///   World_Destination.GetComponent<>() sem null-check        -> NRE
-    ///   CurrentPath.Count sem null-check                        -> NRE
-    ///   GetPath(start == end) devolve lista VAZIA -> count 0    -> Speed 0, congela
-    ///   Speed = count / restante, com restante <= 0             -> infinito/negativo
-    /// </summary>
+
     internal static class MeteorNavigator
     {
         /// <summary>Tempo de voo dado ao rearmar uma chuva, em segundos de jogo.</summary>
         private const double RearmSeconds = 30.0;
-
-        /// <summary>Cooldown por chuva, em segundos reais. Sem ele, o rearme se repetiria a
-        /// cada segundo e ArrivalTime ficaria eternamente em now+30, nunca chegando.</summary>
         private const float RearmCooldown = 45f;
 
         private static float nextAudit = -1f;
@@ -51,11 +26,6 @@ namespace StarMapExpanded
             rearmAt.Clear();
         }
 
-        /// <summary>
-        /// Auditoria periódica (1 Hz). Independente de EnablePlanetMotion: um save com
-        /// movimento desligado ainda pode trazer chuva congelada, e o caminho null dela
-        /// derruba o interceptor intracósmico.
-        /// </summary>
         public static void Audit(ClusterGrid grid, ClusterManager cm)
         {
             if (grid == null || cm == null) return;
@@ -134,27 +104,32 @@ namespace StarMapExpanded
             return seen;
         }
 
-        private static void Resolve(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
+               private static void Resolve(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
                                     AxialI dest, double now)
         {
             if (smi == null) return;
 
-            AxialI self = smi.ClusterGridPosition();
+            ClusterGridEntity ent = smi.GetComponent<ClusterGridEntity>();
+            if (ent == null) return;
+
+            AxialI self = ent.Location;
             double remaining = (double)smi.ArrivalTime - now;
 
-            // ---- 1) Planeta veio por cima: self == dest ----
-            // IsAtDestination() true -> OnClusterDestinationChanged limpa o path e zera
-            // m_movePotential -> Sim200ms retorna cedo -> Location nunca muda ->
-            // ClusterLocationChanged nunca dispara -> a state machine nunca vai para
-            // 'arrived' e o bombardeio não acontece. A chuva fica imóvel para sempre.
+            ClusterDestinationSelector sel = smi.GetComponent<ClusterDestinationSelector>();
+            if (sel == null) return;
+
             if (self == dest)
             {
                 if (!CanRearm(smi)) return;
-                KickOut(grid, smi, dest, now);
+
+                if (NavigationEvents.FireArrival(sel))
+                {
+                    Log("planeta na célula -> chegada forçada", smi, dest, remaining);
+                }
                 return;
             }
 
-            // ---- 2) Prazo vencido: Speed negativa, nunca alcança 600 ----
+            // ---- 2) Prazo vencido longe do planeta: Speed negativa, nunca alcança 600 ----
             if (remaining <= 0.0)
             {
                 if (!CanRearm(smi)) return;
@@ -163,13 +138,9 @@ namespace StarMapExpanded
                 return;
             }
 
-            // ---- 3) Prazo curto demais para redistribuir a velocidade ----
             if (remaining <= 1.0) return;
 
-            ClusterDestinationSelector sel = smi.GetComponent<ClusterDestinationSelector>();
-            if (sel == null) return;
-
-            // Destino já correto, mas o caminho ficou vazio: nada faria ele andar.
+            // Destino correto mas caminho vazio: nada faria ele andar.
             if (sel.GetDestination() == dest)
             {
                 ClusterTraveler t = smi.GetComponent<ClusterTraveler>();
@@ -206,7 +177,6 @@ namespace StarMapExpanded
 
             Log("rota realinhada", smi, dest, remaining);
         }
-
         /// <summary>
         /// Tira a chuva de dentro do planeta e dá prazo curto. A chegada pelo MOVIMENTO REAL
         /// é o único caminho que dispara ClusterLocationChanged -> arrived -> bombardeio.
@@ -254,8 +224,6 @@ namespace StarMapExpanded
                 return;
             }
 
-            // Setup não valida o path. Se veio vazio, Speed = 0 e a chuva congela:
-            // registra para o diagnóstico não mentir.
             List<AxialI> p = smi.GetComponent<ClusterTraveler>().CurrentPath;
             if ((p == null || p.Count == 0) && OrbitMotor.Diagnostics)
             {

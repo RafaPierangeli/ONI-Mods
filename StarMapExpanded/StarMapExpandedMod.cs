@@ -21,7 +21,6 @@ namespace StarMapExpanded
                 ModSettings.Init();
 
                 base.OnLoad(harmony);
-                //StarMapTick.Install();
 
                 ModOptions cfg = ModSettings.Current;
                 UnityEngine.Debug.Log(LOG_PREFIX + "carregado."

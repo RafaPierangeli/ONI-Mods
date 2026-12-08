@@ -3,13 +3,7 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Host de tick do mod. Objeto criado em runtime, nao serializado:
-    /// remover o mod nao deixa residuo no save.
-    ///
-    /// Gate pelo GameClock: Update roda todo frame, mas so processa quando o
-    /// segundo de jogo muda. Pausado, o relogio nao anda e nada acontece.
-    /// </summary>
+
     internal sealed class StarMapTick : MonoBehaviour
     {
         private static bool installed;

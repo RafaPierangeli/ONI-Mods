@@ -8,15 +8,7 @@ using SysDateTime = System.DateTime;   // ONI tem DateTime : KScreen no namespac
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Cache do config com releitura automatica.
-    ///
-    /// O CAMINHO VEM DO PLIB, nao de Assembly.Location. O atributo
-    /// [ConfigFile(..., true)] liga UseSharedConfigLocation, e o PLib passa a usar
-    /// <mods>/config/<AssemblyName>/config.json em vez da pasta do mod. Apontar para
-    /// a pasta do mod lia um arquivo que o PLib nao usa: as edicoes manuais eram
-    /// ignoradas e o watcher de timestamp nunca disparava.
-    /// </summary>
+
     internal static class ModSettings
     {
         private static string configPath;

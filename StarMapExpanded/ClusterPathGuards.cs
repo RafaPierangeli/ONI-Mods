@@ -3,12 +3,7 @@ using HarmonyLib;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// RevalidatePath nunca deixa m_cachedPath null.
-    /// O vanilla escreve null ali quando GetPath falha, e três consumidores leem sem checar.
-    /// Com lista vazia, .Count e foreach funcionam e o pior caso vira "sem rota", que é
-    /// exatamente o significado que o null tentava dar.
-    /// </summary>
+    
     [HarmonyPatch(typeof(ClusterTraveler), "RevalidatePath")]
     internal static class ClusterTraveler_RevalidatePath_Patch
     {
@@ -18,14 +13,6 @@ namespace StarMapExpanded
         }
     }
 
-    /// <summary>
-    /// AdvancePathOneStep faz CurrentPath[0] sem checar null nem Count, e Clustercraft.Launch
-    /// chama sem tratar retorno. Devolver false é o contrato do próprio método quando o
-    /// passo é bloqueado.
-    ///
-    /// Sem restrição a Clustercraft: pacotes e mísseis usam o mesmo método, e o recomputo
-    /// com clearOnFail pode esvaziar o caminho de qualquer um.
-    /// </summary>
     [HarmonyPatch(typeof(ClusterTraveler), "AdvancePathOneStep")]
     internal static class ClusterTraveler_AdvancePathOneStep_Patch
     {

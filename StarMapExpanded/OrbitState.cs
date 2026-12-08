@@ -2,10 +2,7 @@ using System.Collections.Generic;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Estado de orbita de um PLANETA. Todos os foguetes nele compartilham o ritmo.
-    /// Nada aqui precisa ir para o save: a fase vem do GameClock.
-    /// </summary>
+
     internal sealed class PlanetOrbit
     {
         public int WorldId;

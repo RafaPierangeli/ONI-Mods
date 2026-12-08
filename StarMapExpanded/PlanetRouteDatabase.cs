@@ -33,20 +33,6 @@ namespace StarMapExpanded
         public bool Valid { get { return Cells != null && Cells.Count >= 3; } }
     }
 
-    /// <summary>
-    /// Guarda a rota pronta de cada planeta no save.
-    ///
-    /// INSTALACAO: o componente e adicionado em SaveGame.OnPrefabInit (ver
-    /// SaveGame_RouteDatabase_Patch). Esse e o unico momento em que o serializador
-    /// inclui componentes adicionados em runtime. AddOrGet dentro de um tick NAO
-    /// entra no save — falha silenciosa, o dado simplesmente nao existe na proxima
-    /// carga. Foi o erro que nos custou varias rodadas.
-    ///
-    /// ARMAZENAMENTO: uma unica string [Serialize]. KSerialization trata string
-    /// nativamente; listas e tipos aninhados tem mais superficie para falhar.
-    ///
-    /// CHAVE = nome do world + ordinal entre mundos do mesmo tipo.
-    /// </summary>
     [SerializationConfig(MemberSerialization.OptIn)]
     public sealed class PlanetRouteDatabase : KMonoBehaviour
     {
@@ -157,70 +143,6 @@ namespace StarMapExpanded
             }
         }
 
-        // /// <summary>schema;pattern;direction;birthIndex;phase;seconds;r,q;r,q;...</summary>
-        // private static string Encode(RouteData d)
-        // {
-        //     StringBuilder sb = new StringBuilder();
-        //     sb.Append(d.Schema).Append(';');
-        //     sb.Append(d.Pattern).Append(';');
-        //     sb.Append(d.Direction).Append(';');
-        //     sb.Append(d.BirthIndex).Append(';');
-        //     sb.Append(d.Phase.ToString("R", CultureInfo.InvariantCulture)).Append(';');
-        //     sb.Append(d.SecondsPerStep.ToString("R", CultureInfo.InvariantCulture)).Append(';');
-
-        //     for (int i = 0; i < d.Cells.Count; i++)
-        //     {
-        //         if (i > 0) sb.Append(';');
-        //         sb.Append(d.Cells[i].R.ToString(CultureInfo.InvariantCulture));
-        //         sb.Append(',');
-        //         sb.Append(d.Cells[i].Q.ToString(CultureInfo.InvariantCulture));
-        //     }
-        //     return sb.ToString();
-        // }
-
-        // private static RouteData Decode(string key, string payload)
-        // {
-        //     if (string.IsNullOrEmpty(payload)) return null;
-
-        //     string[] p = payload.Split(';');
-        //     if (p.Length < 7) return null;
-
-        //     RouteData d = new RouteData();
-        //     int iv;
-        //     float fv;
-
-        //     if (!int.TryParse(p[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out iv)) return null;
-        //     d.Schema = iv;
-        //     if (!int.TryParse(p[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out iv)) return null;
-        //     d.Pattern = iv;
-        //     if (!int.TryParse(p[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out iv)) return null;
-        //     d.Direction = iv;
-        //     if (!int.TryParse(p[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out iv)) return null;
-        //     d.BirthIndex = iv;
-        //     if (!float.TryParse(p[4], NumberStyles.Float, CultureInfo.InvariantCulture, out fv)) return null;
-        //     d.Phase = fv;
-        //     if (!float.TryParse(p[5], NumberStyles.Float, CultureInfo.InvariantCulture, out fv)) return null;
-        //     d.SecondsPerStep = fv;
-
-        //     d.Cells = new List<AxialI>(p.Length - 6);
-
-        //     for (int i = 6; i < p.Length; i++)
-        //     {
-        //         string[] pq = p[i].Split(',');
-        //         if (pq.Length != 2) return null;
-
-        //         int r, q;
-        //         if (!int.TryParse(pq[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out r)) return null;
-        //         if (!int.TryParse(pq[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out q)) return null;
-
-        //         AxialI a = new AxialI();
-        //         a.r = r;
-        //         a.q = q;
-        //         d.Cells.Add(a);
-        //     }
-
-        //     return d;
-        // }
                 /// <summary>schema;pattern;direction;birthIndex;axis;phase;seconds;r,q;r,q;...</summary>
         private static string Encode(RouteData d)
         {

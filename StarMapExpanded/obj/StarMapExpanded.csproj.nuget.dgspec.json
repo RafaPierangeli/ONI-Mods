@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\StarMapExpanded\\StarMapExpanded.csproj": {}
+    "C:\\Users\\rafae\\ONI-Mods\\StarMapExpanded\\StarMapExpanded.csproj": {}
   },
   "projects": {
-    "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\StarMapExpanded\\StarMapExpanded.csproj": {
+    "C:\\Users\\rafae\\ONI-Mods\\StarMapExpanded\\StarMapExpanded.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\StarMapExpanded\\StarMapExpanded.csproj",
+        "projectUniqueName": "C:\\Users\\rafae\\ONI-Mods\\StarMapExpanded\\StarMapExpanded.csproj",
         "projectName": "StarMapExpanded",
-        "projectPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\StarMapExpanded\\StarMapExpanded.csproj",
+        "projectPath": "C:\\Users\\rafae\\ONI-Mods\\StarMapExpanded\\StarMapExpanded.csproj",
         "packagesPath": "C:\\Users\\rafae\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\StarMapExpanded\\obj\\",
+        "outputPath": "C:\\Users\\rafae\\ONI-Mods\\StarMapExpanded\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\rafae\\AppData\\Roaming\\NuGet\\NuGet.Config",

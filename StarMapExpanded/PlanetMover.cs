@@ -6,11 +6,8 @@ namespace StarMapExpanded
 {
     internal static class PlanetMover
     {
-
         public const int RouteVersion = 3;
-
         public const int MinPlanetSeparation = 3;
-
         private const int Amplitude = 2;
 
         private static readonly int[] StepTable =
@@ -20,21 +17,14 @@ namespace StarMapExpanded
 
         private static readonly Dictionary<int, PlanetMotion> Motions =
             new Dictionary<int, PlanetMotion>();
-
         private static readonly List<WorldContainer> Sorted = new List<WorldContainer>(16);
-
         private static readonly Comparison<WorldContainer> ById =
             (a, b) => a.id.CompareTo(b.id);
 
         private static bool rerolledThisSession;
-
         private static bool warnedNoDb;
 
-        private static int meteorChecksLeft = 3;
-        private static float nextMeteorCheck = -1f;
-
         // ==================================================================
-
         public static void Tick()
         {
             ModSettings.MaybeReload();
@@ -44,10 +34,14 @@ namespace StarMapExpanded
             GameClock clock = GameClock.Instance;
             if (grid == null || cm == null || clock == null) return;
 
-            // Independente de EnablePlanetMotion: um save com movimento desligado ainda
-            // pode carregar chuvas com destino obsoleto, e o caminho null delas derruba
-            // o interceptor intracósmico.
-            VerifyMeteorsAfterLoad(grid, cm);
+            // Independente de EnablePlanetMotion: um save com movimento desligado ainda pode
+            // trazer chuva congelada, e o caminho null dela derruba o interceptor intracósmico.
+            MeteorNavigator.Audit(grid, cm);
+
+            // Rede de segurança: devolve rota a quem ficou com o caminho vazio e ainda tem
+            // destino pendente. Sem isto, um caminho esvaziado pelo InvalidateThrough nunca
+            // se refaz — o objeto fica parado, silencioso, "em viagem" para sempre.
+            ClusterPathTools.ReviveAll(grid);
 
             ModOptions cfg = ModSettings.Current;
             if (cfg == null || !cfg.EnablePlanetMotion) return;
@@ -64,13 +58,11 @@ namespace StarMapExpanded
             Sorted.Sort(ById);
 
             double now = clock.GetTime();
-
             for (int i = 0; i < Sorted.Count; i++)
             {
                 WorldContainer world = Sorted[i];
                 AsteroidGridEntity planet = world.GetComponent<AsteroidGridEntity>();
                 if (planet == null) continue;
-
                 try { StepPlanet(grid, world, planet, now); }
                 catch (Exception e)
                 {
@@ -79,136 +71,9 @@ namespace StarMapExpanded
                 }
             }
             Sorted.Clear();
-            VerifyMeteorsAfterLoad(grid, cm);
-        }
-
-                // ==================================================================
-        // Chuvas de meteoros
-        // ==================================================================
-
-        /// <summary>Chamar quando um save termina de carregar (SaveGame.OnPrefabInit).</summary>
-        public static void OnSaveLoaded()
-        {
-            meteorChecksLeft = 3;
-            nextMeteorCheck = -1f;
-        }
-
-        /// <summary>Correção pós-carga: o cluster ainda está spawnando no primeiro tick.</summary>
-        private static void VerifyMeteorsAfterLoad(ClusterGrid grid, ClusterManager cm)
-        {
-            if (meteorChecksLeft <= 0) return;
-
-            float now = Time.unscaledTime;
-            if (nextMeteorCheck > 0f && now < nextMeteorCheck) return;
-            nextMeteorCheck = now + 2f;
-            meteorChecksLeft--;
-
-            ScanMeteors(grid, cm, -1);
-        }
-
-        /// <summary>
-        /// Reaponta chuvas para a célula atual do planeta alvo.
-        ///
-        /// Setup(worldID, arrivalTime) é o ÚNICO ponto que converte World_Destination.Location
-        /// em célula. E StartSM só chama Setup quando DestinationWorldID &lt; 0 — como ele é
-        /// [Serialize], no reload chega preenchido e Setup nunca roda: o m_destination fica na
-        /// célula de quando a chuva nasceu, que o planeta já abandonou.
-        ///
-        /// Célula vazia + requireAsteroidDestination = true (prefab da chuva) = GetPath null =
-        /// crash em FindInterceptPoint. Por isso o retarget não é cosmético.
-        ///
-        /// onlyWorldId &lt; 0 = todos os mundos.
-        /// </summary>
-        private static void ScanMeteors(ClusterGrid grid, ClusterManager cm, int onlyWorldId)
-        {
-            if (grid == null || cm == null) return;
-
-            GameClock clock = GameClock.Instance;
-            if (clock == null) return;
-
-            double now = clock.GetTime();
-            List<ClusterGridEntity> all = grid.GetEntitiesInRange(AxialI.ZERO, int.MaxValue);
-            if (all == null) return;
-
-            for (int i = 0; i < all.Count; i++)
-            {
-                ClusterGridEntity e = all[i];
-                if (e == null || !e.isSpawned) continue;
-
-                ClusterMapMeteorShower.Instance smi =
-                    e.GetComponent<ClusterMapMeteorShower.Instance>();
-                if (smi == null) continue;
-
-                int wid = smi.DestinationWorldID;
-                if (wid < 0) continue;
-                if (onlyWorldId >= 0 && wid != onlyWorldId) continue;
-
-                WorldContainer w = cm.GetWorld(wid);
-                if (w == null) continue;
-
-                AsteroidGridEntity planet = w.GetComponent<AsteroidGridEntity>();
-                if (planet == null) continue;
-
-                RetargetMeteor(grid, smi, planet.Location, now);
-            }
-        }
-
-        /// <summary>
-        /// Devolve true se reconfigurou. Todas as guardas existem porque Setup é vanilla e
-        /// não valida nada:
-        ///   World_Destination.GetComponent&lt;&gt;() sem checar null      -> NRE
-        ///   CurrentPath.Count sem checar null                         -> NRE
-        ///   GetPath(start == end) devolve lista VAZIA -> count 0      -> Speed 0, congela
-        ///   Speed = count / restante, com restante &lt;= 0              -> infinito/negativo
-        /// </summary>
-        private static bool RetargetMeteor(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
-                                           AxialI dest, double now)
-        {
-            if (smi == null || grid == null) return false;
-
-            double remaining = smi.ArrivalTime - now;
-            if (remaining <= 1.0) return false;
-
-            ClusterDestinationSelector sel = smi.GetComponent<ClusterDestinationSelector>();
-            if (sel == null) return false;
-            if (sel.GetDestination() == dest) return false;
-
-            // Já está na célula do planeta: SetDestination(dest) geraria GetPath(dest, dest),
-            // que devolve lista VAZIA. Setup faz count = 0 e Speed = 0 — a chuva congela.
-            // Era esse o "planeta passa por dentro e a chuva trava".
-            if (smi.ClusterGridPosition() == dest) return false;
-
-            // Sem asteroide VISÍVEL na célula, GetPath devolve null e Setup estoura em .Count.
-            // Planeta só anda para célula revelada, então isto é cinto de segurança.
-            if (grid.GetVisibleEntityOfLayerAtCell(dest, EntityLayer.Asteroid) == null) return false;
-
-            ClusterTraveler trav = smi.GetComponent<ClusterTraveler>();
-            if (trav == null) return false;
-            ClusterPathTools.EnsureNotNull(trav);
-
-            try
-            {
-                smi.Setup(smi.DestinationWorldID, smi.ArrivalTime);
-            }
-            catch (System.Exception ex)
-            {
-                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                    + "[METEOR] nao consegui re-apontar world=" + smi.DestinationWorldID
-                    + ": " + ex.Message);
-                return false;
-            }
-
-            if (OrbitMotor.Diagnostics)
-            {
-                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[METEOR] re-alvo world="
-                    + smi.DestinationWorldID + " -> " + Fmt(dest)
-                    + " (faltam " + remaining.ToString("0") + "s)");
-            }
-            return true;
         }
 
         // ==================================================================
-
         internal static string KeyFor(WorldContainer world)
         {
             if (world == null) return null;
@@ -220,18 +85,15 @@ namespace StarMapExpanded
             if (cm == null) return baseName + "|0";
 
             int ordinal = 0;
-
             for (int i = 0; i < cm.WorldContainers.Count; i++)
             {
                 WorldContainer w = cm.WorldContainers[i];
                 if (w == null || w.IsModuleInterior) continue;
                 if (w.id == world.id) continue;
                 if (w.id > world.id) continue;
-
                 if (OrbitMotor.NormalizeWorldName(w.worldName) == baseName)
                     ordinal++;
             }
-
             return baseName + "|" + ordinal;
         }
 
@@ -290,7 +152,6 @@ namespace StarMapExpanded
                 Commit(grid, planet, desired);
                 m.Index = next;
                 m.Cooldown = 0;
-
                 if (OrbitMotor.Diagnostics)
                 {
                     UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[PLANET] moveu world="
@@ -303,14 +164,12 @@ namespace StarMapExpanded
             {
                 int back = Wrap(m.Index - dir, len);
                 AxialI backCell = m.Route[back];
-
                 if (backCell != planet.Location
                     && CanPlanetBeAt(grid, planet.Location, backCell, worldId))
                 {
                     Commit(grid, planet, backCell);
                     m.Index = back;
                     m.Cooldown = 1;
-
                     if (OrbitMotor.Diagnostics)
                     {
                         UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[PLANET] cedeu world="
@@ -324,7 +183,6 @@ namespace StarMapExpanded
         }
 
         // ==================================================================
-
         private static void BuildMotion(PlanetMotion m, WorldContainer world, AsteroidGridEntity planet)
         {
             string key = KeyFor(world);
@@ -338,7 +196,6 @@ namespace StarMapExpanded
                 rerolledThisSession = true;
                 PlanetRouteDatabase tmp = PlanetRouteDatabase.Get();
                 if (tmp != null) tmp.Clear();
-
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                     + "ForceRerollRoutes ligado: rotas do save apagadas, sorteando de novo.");
             }
@@ -364,10 +221,8 @@ namespace StarMapExpanded
             if (!schemaOk)
             {
                 AxialI birth = exists ? d.Birth : planet.Location;
-
                 d = Capture(h, birth);
                 db.Set(key, d);
-
                 if (OrbitMotor.Diagnostics)
                 {
                     UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[ROUTE] "
@@ -385,13 +240,11 @@ namespace StarMapExpanded
             // que os 'out' foram atribuidos e acusa "unassigned local variable".
             PlanetMotionOverride ov = null;
             bool hasOv = false;
-
             if (cfg != null && cfg.PlanetMotions != null)
                 hasOv = cfg.PlanetMotions.TryGetValue(key, out ov) && ov != null;
 
             int wantPattern = d.Pattern;
             int wantAxis = d.Axis;
-
             if (hasOv)
             {
                 if (ov.Pattern >= 0) wantPattern = ov.Pattern == 1 ? 1 : 0;
@@ -404,7 +257,6 @@ namespace StarMapExpanded
             {
                 d = Regenerate(d, wantPattern, wantAxis);
                 db.Set(key, d);
-
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[ROUTE] geometria alterada '"
                     + key + "' nascimento=" + Fmt(d.Birth)
                     + " padrao=" + (d.Pattern == 1 ? "anel" : "ping-pong")
@@ -431,7 +283,6 @@ namespace StarMapExpanded
                 if (cfg.PlanetUseUniformSpeed) secs = cfg.PlanetStepSeconds;
                 if (cfg.PlanetUseUniformDirection)
                     direction = (cfg.PlanetUniformDirection == OrbitDirection.CounterClockwise) ? -1 : 1;
-
                 if (hasOv)
                 {
                     if (ov.SecondsPerStep > 0f) secs = ov.SecondsPerStep;
@@ -473,6 +324,7 @@ namespace StarMapExpanded
                     + " dir=" + (m.Direction > 0 ? "horario" : "anti-horario"));
             }
         }
+
         private static RouteData Capture(uint h, AxialI birth)
         {
             RouteData d = new RouteData();
@@ -484,6 +336,7 @@ namespace StarMapExpanded
 
             int axis = (int)((h >> 8) % 6u);
             d.Axis = axis;
+
             List<AxialI> dirs = AxialI.DIRECTIONS;
 
             if (d.Pattern == 1)
@@ -491,7 +344,6 @@ namespace StarMapExpanded
                 AxialI center = birth + dirs[axis];
                 for (int i = 0; i < 6; i++)
                     d.Cells.Add(center + dirs[(axis + i) % 6]);
-
                 // o anel gerado contem o nascimento em (axis+3)%6
                 d.BirthIndex = 3;
             }
@@ -502,7 +354,6 @@ namespace StarMapExpanded
                 for (int i = Amplitude - 1; i >= 1; i--) d.Cells.Add(birth + Scaled(a, i));
                 d.BirthIndex = 0;
             }
-
             return d;
         }
 
@@ -535,7 +386,6 @@ namespace StarMapExpanded
                 for (int i = Amplitude - 1; i >= 1; i--) d.Cells.Add(birth + Scaled(a, i));
                 d.BirthIndex = 0;
             }
-
             return d;
         }
 
@@ -571,7 +421,6 @@ namespace StarMapExpanded
         {
             int best = 0;
             int bestDist = int.MaxValue;
-
             for (int i = 0; i < m.Route.Count; i++)
             {
                 int d = AxialUtil.GetDistance(planet.Location, m.Route[i]);
@@ -585,13 +434,11 @@ namespace StarMapExpanded
             {
                 UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[PLANET] migrou world="
                     + worldId + " de " + Fmt(planet.Location) + " para " + Fmt(target));
-
                 Commit(grid, planet, target);
             }
         }
 
         // ==================================================================
-
         private static bool CanPlanetBeAt(ClusterGrid grid, AxialI from, AxialI center, int selfWorldId)
         {
             if (!grid.IsValidCell(center)) return false;
@@ -611,18 +458,15 @@ namespace StarMapExpanded
             {
                 WorldContainer w = cm.WorldContainers[i];
                 if (w == null || w.IsModuleInterior || w.id == selfWorldId) continue;
-
                 AsteroidGridEntity other = w.GetComponent<AsteroidGridEntity>();
                 if (other == null) continue;
                 if (!grid.IsValidCell(other.Location)) continue;
 
                 int oldDist = AxialUtil.GetDistance(from, other.Location);
                 int minAllowed = Math.Min(MinPlanetSeparation, oldDist);
-
                 if (AxialUtil.GetDistance(center, other.Location) < minAllowed)
                     return false;
             }
-
             return true;
         }
 
@@ -633,14 +477,12 @@ namespace StarMapExpanded
             {
                 WorldContainer w = cm.WorldContainers[i];
                 if (w == null || w.IsModuleInterior || w.id == selfWorldId) continue;
-
                 AsteroidGridEntity other = w.GetComponent<AsteroidGridEntity>();
                 if (other == null) continue;
                 if (!grid.IsValidCell(other.Location)) continue;
 
                 int oldDist = AxialUtil.GetDistance(from, other.Location);
                 int minAllowed = Math.Min(MinPlanetSeparation, oldDist);
-
                 if (AxialUtil.GetDistance(center, other.Location) < minAllowed)
                     return true;
             }
@@ -660,18 +502,29 @@ namespace StarMapExpanded
         }
 
         // ==================================================================
-
-                private static void Commit(ClusterGrid grid, AsteroidGridEntity planet, AxialI dest)
+        /// <summary>
+        /// Um passo do planeta, com todos os dependentes de célula tratados.
+        ///
+        /// INVARIANTE: nenhum objeto pode terminar com Location numa célula que contém
+        /// asteroide, EXCETO um foguete em órbita aguardando plataforma — e mesmo ele fica
+        /// ADJACENTE, nunca dentro.
+        ///
+        /// Por que a célula do planeta não pode ser destino de um foguete: GetPath marca o
+        /// destino como asteroide (flag2 em Sim200ms), e com path.Count == 1 o vanilla faz
+        /// AdvancePathOneStep imediato (quickTravelToAsteroidIfInOrbit). O foguete entra na
+        /// célula sem esperar. Somado a HasAsteroidDestination() == true, dispara Land().
+        /// Destino de foguete em órbita é SEMPRE a própria célula.
+        /// </summary>
+        private static void Commit(ClusterGrid grid, AsteroidGridEntity planet, AxialI dest)
         {
             AxialI oldCenter = planet.Location;
 
-            WorldContainer planetWorld = planet.GetComponent<WorldContainer>();
-            int worldId = (planetWorld != null) ? planetWorld.id : -1;
+            WorldContainer pw = planet.GetComponent<WorldContainer>();
+            int worldId = (pw != null) ? pw.id : -1;
 
-            List<Clustercraft> crafts = null;
-            List<ClusterDestinationSelector> selectors = null;
-            List<AxialI> targets = null;
-            List<ClusterDestinationSelector> retarget = null;
+            List<Clustercraft> movers = null;
+            List<AxialI> moverTargets = null;
+            List<bool> moverSetDest = null;
 
             foreach (Clustercraft c in Components.Clustercrafts)
             {
@@ -681,105 +534,223 @@ namespace StarMapExpanded
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel == null) continue;
 
-                if (sel.GetDestination() == oldCenter)
+                AxialI loc = c.Location;
+                AxialI selDest = sel.GetDestination();
+                int dOld = AxialUtil.GetDistance(loc, oldCenter);
+                int dNew = AxialUtil.GetDistance(loc, dest);
+
+                bool wantsPlanet = (selDest == oldCenter);
+
+                // ---------- A) destino É este planeta ----------
+                if (wantsPlanet)
                 {
-                    if (retarget == null) retarget = new List<ClusterDestinationSelector>(2);
-                    retarget.Add(sel);
+                    // A1) Planeta veio por cima: expulsar para vizinho livre.
+                    if (dNew == 0)
+                    {
+                        AxialI free = FindFreeNeighbor(grid, dest, loc);
+                        if (free != AxialI.INVALID)
+                            Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, true);
+                        continue;
+                    }
+
+                    // A2) Já está na órbita nova: para na PRÓPRIA célula e aguarda
+                    //     plataforma. Destino = célula do planeta ativaria
+                    //     quickTravelToAsteroidIfInOrbit e arrastaria o foguete para dentro.
+                    if (dNew == 1)
+                    {
+                        Stage(ref movers, ref moverTargets, ref moverSetDest, c, loc, true);
+                        continue;
+                    }
+
+                    // A3) Estava na órbita antiga: anda junto, preservando o offset.
+                    if (dOld <= 1)
+                    {
+                        AxialI target = dest + (loc - oldCenter);
+                        if (grid.IsValidCell(target) && grid.GetAsteroidAtCell(target) == null)
+                        {
+                            Stage(ref movers, ref moverTargets, ref moverSetDest, c, target, true);
+                            continue;
+                        }
+                        AxialI free = FindFreeNeighbor(grid, dest, loc);
+                        if (free != AxialI.INVALID)
+                        {
+                            Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, true);
+                            continue;
+                        }
+                    }
+
+                    // A4) Em trânsito: só retargeta. Ao chegar a 1 célula, o próximo Commit
+                    //     o estaciona no ramo A2.
+                    sel.SetDestination(dest);
+                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
                     continue;
                 }
 
-                if (AxialUtil.GetDistance(c.Location, oldCenter) != 1) continue;
-                if (c.Location != sel.GetDestination()) continue;
+                // ---------- D) Planeta veio por cima de quem NÃO o mirava ----------
+                // O foguete segue para OUTRO destino (planeta ou célula). Este planeta
+                // passou na célula dele. Tirar de dentro SEM tocar no destino: a viagem
+                // continua. Sem isto, ele fica dentro do asteroide e o InvalidateThrough
+                // esvazia a rota — a viagem é cancelada em silêncio.
+                if (dNew == 0)
+                {
+                    AxialI free = FindFreeNeighbor(grid, dest, loc);
+                    if (free != AxialI.INVALID)
+                        Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, false);
+                    else if (OrbitMotor.Diagnostics)
+                    {
+                        UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+                            + "[PLANET] sem vizinho livre para " + c.Name
+                            + " em " + Fmt(dest) + "; continua dentro do asteroide.");
+                    }
+                    continue;
+                }
 
-                int idx = DirectionIndex(c.Location - oldCenter);
+                // ---------- C) destino era célula VAZIA que o planeta ocupou ----------
+                // Se ficar apontado para cá, HasAsteroidDestination() vira true e o vanilla
+                // dispara Land() num planeta que não era o destino.
+                if (selDest == dest)
+                {
+                    AxialI free = FindFreeNeighbor(grid, dest, loc);
+                    if (free != AxialI.INVALID)
+                    {
+                        Stage(ref movers, ref moverTargets, ref moverSetDest, c, free, true);
+                    }
+                    continue;
+                }
+
+                // ---------- B) passagem: preserva a posição relativa ----------
+                if (dOld != 1) continue;
+                if (loc != selDest) continue;
+
+                int idx = DirectionIndex(loc - oldCenter);
                 if (idx < 0) continue;
 
-                AxialI target = dest + AxialI.DIRECTIONS[idx];
+                AxialI step = dest + AxialI.DIRECTIONS[idx];
 
-                // continue, NAO return: um foguete que não cabe não pode abortar o Commit,
+                // continue, NÃO return: um foguete que não cabe não pode abortar o Commit,
                 // impedir o planeta de andar e deixar o m.Index dessincronizado.
-                if (!grid.IsValidCell(target)) continue;
+                if (!grid.IsValidCell(step)) continue;
 
-                if (crafts == null)
+                if (grid.GetAsteroidAtCell(step) != null)
                 {
-                    crafts = new List<Clustercraft>(4);
-                    selectors = new List<ClusterDestinationSelector>(4);
-                    targets = new List<AxialI>(4);
+                    AxialI free = FindFreeNeighbor(grid, dest, loc);
+                    if (free == AxialI.INVALID) continue;
+                    step = free;
                 }
-                crafts.Add(c);
-                selectors.Add(sel);
-                targets.Add(target);
+
+                Stage(ref movers, ref moverTargets, ref moverSetDest, c, step, true);
             }
 
             planet.Location = dest;
             planet.positionDirty = true;
 
-            SyncDockedCrafts(grid, oldCenter, dest, worldId);
-            ScanMeteors(grid, ClusterManager.Instance, worldId);
+            // ANTES dos movers: quem atravessa a célula NOVA precisa recalcular, senão
+            // avança para dentro do planeta ("Somehow this clustercraft pathed through...").
+            // Rodando antes, o recomputo dos movers é o último a escrever no caminho.
+            ClusterPathTools.InvalidateThrough(grid, dest);
 
-            if (crafts != null)
+            // Pousados: identidade pelo pad, não pela célula.
+            SyncDockedCrafts(grid, dest, worldId);
+
+            // Mover Location ANTES de SetDestination: escrever Location dispara
+            // ClusterLocationChangedEvent; com m_destination na célula antiga o
+            // RocketClusterDestinationSelector não dispara ClusterDestinationReached nem
+            // SetUpReturnTrip, e um foguete com Repeat inverteria destino/origem a cada
+            // passo do planeta.
+            if (movers != null)
             {
-                for (int i = 0; i < crafts.Count; i++)
+                for (int i = 0; i < movers.Count; i++)
                 {
-                    Clustercraft c = crafts[i];
+                    Clustercraft c = movers[i];
                     if (c == null) continue;
-                    c.Location = targets[i];
-                    c.positionDirty = true;
-                    selectors[i].SetDestination(targets[i]);
+
+                    AxialI to = moverTargets[i];
+                    if (c.Location != to)
+                    {
+                        c.Location = to;
+                        c.positionDirty = true;
+                    }
+
+                    if (moverSetDest[i])
+                    {
+                        ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
+                        // Destino = a própria célula nova: parado, IsAtDestination() true,
+                        // "Waiting to land" sem entrar no planeta.
+                        if (sel != null) sel.SetDestination(to);
+                    }
+
+                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
                 }
             }
 
-            if (retarget != null)
-            {
-                for (int i = 0; i < retarget.Count; i++)
-                    if (retarget[i] != null) retarget[i].SetDestination(dest);
-            }
+            MeteorNavigator.Scan(grid, ClusterManager.Instance, worldId);
         }
-        
-                /// <summary>
+
+        private static void Stage(ref List<Clustercraft> crafts, ref List<AxialI> targets,
+                                  ref List<bool> setDest, Clustercraft c, AxialI to, bool alsoSetDest)
+        {
+            if (crafts == null)
+            {
+                crafts = new List<Clustercraft>(4);
+                targets = new List<AxialI>(4);
+                setDest = new List<bool>(4);
+            }
+            crafts.Add(c);
+            targets.Add(to);
+            setDest.Add(alsoSetDest);
+        }
+
+        /// <summary>
+        /// Vizinho válido mais próximo de 'from', sem asteroide. Serve para tirar um objeto
+        /// de dentro do planeta sem jogá-lo para longe.
+        /// </summary>
+        private static AxialI FindFreeNeighbor(ClusterGrid grid, AxialI center, AxialI from)
+        {
+            if (grid == null) return AxialI.INVALID;
+
+            AxialI best = AxialI.INVALID;
+            int bestD = int.MaxValue;
+
+            List<AxialI> dirs = AxialI.DIRECTIONS;
+            for (int i = 0; i < dirs.Count; i++)
+            {
+                AxialI n = center + dirs[i];
+                if (!grid.IsValidCell(n)) continue;
+                if (grid.GetAsteroidAtCell(n) != null) continue;
+
+                int d = AxialUtil.GetDistance(n, from);
+                if (d < bestD) { bestD = d; best = n; }
+            }
+            return best;
+        }
+
+        /// <summary>
         /// Sincroniza foguetes POUSADOS com a célula atual do planeta em que estão.
         ///
-        /// A identidade vem do CurrentPad, não da célula: GetMyWorldId() é estável com o
-        /// planeta se movendo, a célula não é. Comparar Location == oldCenter deixava órfão
-        /// qualquer foguete defasado em 1 célula (pousou durante um passo, ou passou por
-        /// Landing enquanto o planeta andava) — e ele nunca mais era sincronizado.
-        ///
-        /// ORDEM: Location antes de SetDestination. Escrever Location dispara
-        /// ClusterLocationChangedEvent; com m_destination ainda em oldCenter o
-        /// RocketClusterDestinationSelector não dispara ClusterDestinationReached nem
-        /// SetUpReturnTrip. Invertendo, um foguete com Repeat trocaria destino e origem a
-        /// cada passo do planeta.
-        ///
-        /// IsAtDestination() == (GetMyWorldLocation() == m_destination). Com m_destination
-        /// na célula antiga, ClusterTraveler.IsTraveling() fica true para um foguete pousado:
-        /// path, ETA e origem da UI passam a mentir.
+        /// A identidade vem do CurrentPad: GetMyWorldId() é estável com o planeta se movendo,
+        /// a célula não é. Comparar Location com a célula antiga deixava órfão qualquer
+        /// foguete defasado em 1 célula — e ele nunca mais era sincronizado, ficando
+        /// "pousado e inacessível", com IsAtDestination() false e toda a UI mentindo.
         /// </summary>
-        private static void SyncDockedCrafts(ClusterGrid grid, AxialI oldCenter, AxialI dest, int worldId)
+        private static void SyncDockedCrafts(ClusterGrid grid, AxialI dest, int worldId)
         {
+            if (worldId < 0) return;
+
             foreach (Clustercraft c in Components.Clustercrafts)
             {
                 if (c == null) continue;
                 if (c.Status != Clustercraft.CraftStatus.Grounded) continue;
 
-                bool belongs;
-                if (worldId >= 0)
-                {
-                    LaunchPad pad = c.ModuleInterface != null ? c.ModuleInterface.CurrentPad : null;
-                    belongs = (pad != null) ? (pad.GetMyWorldId() == worldId)
-                                            : (c.Location == oldCenter);
-                }
-                else
-                {
-                    belongs = (c.Location == oldCenter);
-                }
+                LaunchPad pad = c.ModuleInterface != null ? c.ModuleInterface.CurrentPad : null;
+                if (pad == null || pad.GetMyWorldId() != worldId) continue;
 
-                if (!belongs) continue;
                 if (c.Location == dest) continue;
 
                 if (OrbitMotor.Diagnostics)
                 {
                     UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[SYNC] "
-                        + c.Name + " defasado: " + Fmt(c.Location) + " -> " + Fmt(dest));
+                        + c.Name + " defasado: " + ClusterPathTools.Fmt(c.Location)
+                        + " -> " + ClusterPathTools.Fmt(dest));
                 }
 
                 AxialI wasIn = c.Location;
@@ -789,14 +760,12 @@ namespace StarMapExpanded
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel != null)
                 {
-                    // Em repouso = destino na célula antiga do planeta ou na posição
-                    // anterior do foguete. Destino escolhido em outro lugar NÃO é sobrescrito.
-                    AxialI cur = sel.GetDestination();
-                    if (cur == oldCenter || cur == wasIn)
-                        sel.SetDestination(dest);
+                    // Em repouso = destino na célula anterior do foguete. Destino escolhido
+                    // em outro lugar NÃO é sobrescrito.
+                    if (sel.GetDestination() == wasIn) sel.SetDestination(dest);
                 }
 
-                ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>());
+                ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
             }
         }
 
@@ -809,7 +778,6 @@ namespace StarMapExpanded
         }
 
         // ==================================================================
-
         public static bool TryGetStatus(AsteroidGridEntity planet, out PlanetMotionStatus st)
         {
             st = default(PlanetMotionStatus);
@@ -868,7 +836,6 @@ namespace StarMapExpanded
             {
                 int start = IndexOfCell(m.Route, planet.Location);
                 if (start < 0) start = m.Index;
-
                 int dir = m.Direction >= 0 ? 1 : -1;
                 for (int i = 1; i <= len; i++)
                     route.Add(m.Route[Wrap(start + dir * i, len)]);
@@ -885,7 +852,6 @@ namespace StarMapExpanded
                 for (int i = cur + 1; i < spine.Count; i++) route.Add(spine[i]);
                 for (int i = 0; i < cur; i++) route.Add(spine[i]);
             }
-
             return route.Count > 0;
         }
 

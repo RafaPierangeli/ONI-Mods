@@ -62,9 +62,12 @@ namespace StarMapExpanded
                 if (st.Selector == null) return;
             }
 
-            // Portao 1: so orbita quando parado no destino.
+                        // Portao 1: so orbita quando parado no destino.
             if (craft.Location != st.Selector.GetDestination())
             {
+                // Limpa o vínculo: ao estacionar, ele se liga ao planeta que estiver ao lado,
+                // não ao que o adotou antes de partir.
+                st.WorldId = -1;
                 Diag(st, craft, "em viagem / com ordem", dt);
                 return;
             }
@@ -264,9 +267,16 @@ namespace StarMapExpanded
             return h;
         }
 
-        /// <summary>
-        /// Planeta ao qual este foguete pertence. Mantem o vinculo anterior enquanto
-        /// ele ainda estiver adjacente, para nao oscilar entre dois planetas vizinhos.
+                /// <summary>
+        /// Planeta ao qual este foguete pertence.
+        ///
+        /// Se preferredWorldId >= 0, devolve APENAS esse planeta ou null. Nunca cai em
+        /// "outro asteroide vizinho": era esse o fallback que sequestrava um foguete
+        /// estacionado esperando pousar em B quando o planeta A (de onde ele tinha saído)
+        /// encostava nele. ProcessPlanet então o girava no anel de A e reescrevia o destino
+        /// dele para uma célula de A — a viagem para B era cancelada sem nenhum erro.
+        ///
+        /// Com preferredWorldId < 0 (consulta externa, TryGetOrbitInfo) o fallback vale.
         /// </summary>
         private static ClusterGridEntity ResolvePlanet(ClusterGrid grid, AxialI cell, int preferredWorldId)
         {
@@ -286,10 +296,13 @@ namespace StarMapExpanded
                 {
                     WorldContainer w = e.GetComponent<WorldContainer>();
                     if (w != null && w.id == preferredWorldId) return e;
+                    continue;                       // vinculado a outro: ignora
                 }
+
                 if (first == null) first = e;
             }
-            return first;
+
+            return (preferredWorldId >= 0) ? null : first;
         }
 
         private static ClusterGridEntity GetAsteroidAt(ClusterGrid grid, AxialI cell)

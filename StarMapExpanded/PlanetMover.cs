@@ -38,13 +38,19 @@ namespace StarMapExpanded
         public static void Tick()
         {
             ModSettings.MaybeReload();
-            ModOptions cfg = ModSettings.Current;
-            if (cfg == null || !cfg.EnablePlanetMotion) return;
 
             ClusterGrid grid = ClusterGrid.Instance;
             ClusterManager cm = ClusterManager.Instance;
             GameClock clock = GameClock.Instance;
             if (grid == null || cm == null || clock == null) return;
+
+            // Independente de EnablePlanetMotion: um save com movimento desligado ainda
+            // pode carregar chuvas com destino obsoleto, e o caminho null delas derruba
+            // o interceptor intracósmico.
+            VerifyMeteorsAfterLoad(grid, cm);
+
+            ModOptions cfg = ModSettings.Current;
+            if (cfg == null || !cfg.EnablePlanetMotion) return;
 
             Sorted.Clear();
             for (int i = 0; i < cm.WorldContainers.Count; i++)
@@ -76,6 +82,10 @@ namespace StarMapExpanded
             VerifyMeteorsAfterLoad(grid, cm);
         }
 
+                // ==================================================================
+        // Chuvas de meteoros
+        // ==================================================================
+
         /// <summary>Chamar quando um save termina de carregar (SaveGame.OnPrefabInit).</summary>
         public static void OnSaveLoaded()
         {
@@ -83,13 +93,7 @@ namespace StarMapExpanded
             nextMeteorCheck = -1f;
         }
 
-        /// <summary>
-        /// Corrige chuvas que vieram de um save com o destino obsoleto.
-        ///
-        /// Roda em poucas passadas depois do load, porque as entidades do cluster ainda
-        /// estao sendo spawnadas no primeiro tick. Depois disso, quem mantem a chuva
-        /// alinhada e o Commit (a cada passo de planeta).
-        /// </summary>
+        /// <summary>Correção pós-carga: o cluster ainda está spawnando no primeiro tick.</summary>
         private static void VerifyMeteorsAfterLoad(ClusterGrid grid, ClusterManager cm)
         {
             if (meteorChecksLeft <= 0) return;
@@ -99,10 +103,30 @@ namespace StarMapExpanded
             nextMeteorCheck = now + 2f;
             meteorChecksLeft--;
 
+            ScanMeteors(grid, cm, -1);
+        }
+
+        /// <summary>
+        /// Reaponta chuvas para a célula atual do planeta alvo.
+        ///
+        /// Setup(worldID, arrivalTime) é o ÚNICO ponto que converte World_Destination.Location
+        /// em célula. E StartSM só chama Setup quando DestinationWorldID &lt; 0 — como ele é
+        /// [Serialize], no reload chega preenchido e Setup nunca roda: o m_destination fica na
+        /// célula de quando a chuva nasceu, que o planeta já abandonou.
+        ///
+        /// Célula vazia + requireAsteroidDestination = true (prefab da chuva) = GetPath null =
+        /// crash em FindInterceptPoint. Por isso o retarget não é cosmético.
+        ///
+        /// onlyWorldId &lt; 0 = todos os mundos.
+        /// </summary>
+        private static void ScanMeteors(ClusterGrid grid, ClusterManager cm, int onlyWorldId)
+        {
+            if (grid == null || cm == null) return;
+
             GameClock clock = GameClock.Instance;
             if (clock == null) return;
-            double t = clock.GetTime();
 
+            double now = clock.GetTime();
             List<ClusterGridEntity> all = grid.GetEntitiesInRange(AxialI.ZERO, int.MaxValue);
             if (all == null) return;
 
@@ -114,16 +138,73 @@ namespace StarMapExpanded
                 ClusterMapMeteorShower.Instance smi =
                     e.GetComponent<ClusterMapMeteorShower.Instance>();
                 if (smi == null) continue;
-                if (smi.DestinationWorldID < 0) continue;
 
-                WorldContainer w = cm.GetWorld(smi.DestinationWorldID);
+                int wid = smi.DestinationWorldID;
+                if (wid < 0) continue;
+                if (onlyWorldId >= 0 && wid != onlyWorldId) continue;
+
+                WorldContainer w = cm.GetWorld(wid);
                 if (w == null) continue;
 
-                AsteroidGridEntity p = w.GetComponent<AsteroidGridEntity>();
-                if (p == null) continue;
+                AsteroidGridEntity planet = w.GetComponent<AsteroidGridEntity>();
+                if (planet == null) continue;
 
-                RetargetMeteor(smi, p.Location, t);
+                RetargetMeteor(grid, smi, planet.Location, now);
             }
+        }
+
+        /// <summary>
+        /// Devolve true se reconfigurou. Todas as guardas existem porque Setup é vanilla e
+        /// não valida nada:
+        ///   World_Destination.GetComponent&lt;&gt;() sem checar null      -> NRE
+        ///   CurrentPath.Count sem checar null                         -> NRE
+        ///   GetPath(start == end) devolve lista VAZIA -> count 0      -> Speed 0, congela
+        ///   Speed = count / restante, com restante &lt;= 0              -> infinito/negativo
+        /// </summary>
+        private static bool RetargetMeteor(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
+                                           AxialI dest, double now)
+        {
+            if (smi == null || grid == null) return false;
+
+            double remaining = smi.ArrivalTime - now;
+            if (remaining <= 1.0) return false;
+
+            ClusterDestinationSelector sel = smi.GetComponent<ClusterDestinationSelector>();
+            if (sel == null) return false;
+            if (sel.GetDestination() == dest) return false;
+
+            // Já está na célula do planeta: SetDestination(dest) geraria GetPath(dest, dest),
+            // que devolve lista VAZIA. Setup faz count = 0 e Speed = 0 — a chuva congela.
+            // Era esse o "planeta passa por dentro e a chuva trava".
+            if (smi.ClusterGridPosition() == dest) return false;
+
+            // Sem asteroide VISÍVEL na célula, GetPath devolve null e Setup estoura em .Count.
+            // Planeta só anda para célula revelada, então isto é cinto de segurança.
+            if (grid.GetVisibleEntityOfLayerAtCell(dest, EntityLayer.Asteroid) == null) return false;
+
+            ClusterTraveler trav = smi.GetComponent<ClusterTraveler>();
+            if (trav == null) return false;
+            ClusterPathTools.EnsureNotNull(trav);
+
+            try
+            {
+                smi.Setup(smi.DestinationWorldID, smi.ArrivalTime);
+            }
+            catch (System.Exception ex)
+            {
+                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+                    + "[METEOR] nao consegui re-apontar world=" + smi.DestinationWorldID
+                    + ": " + ex.Message);
+                return false;
+            }
+
+            if (OrbitMotor.Diagnostics)
+            {
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[METEOR] re-alvo world="
+                    + smi.DestinationWorldID + " -> " + Fmt(dest)
+                    + " (faltam " + remaining.ToString("0") + "s)");
+            }
+            return true;
         }
 
         // ==================================================================
@@ -172,6 +253,12 @@ namespace StarMapExpanded
             if (!m.Ready || m.Route == null || m.Route.Count < 3) return;
 
             int len = m.Route.Count;
+
+            if (m.Index < 0 || m.Index >= len)
+            {
+                m.Index = IndexOfCell(m.Route, planet.Location);
+                if (m.Index < 0) m.Index = 0;
+            }
 
             long step = (long)Math.Floor(now / m.SecondsPerStep + m.Phase);
             if (step == m.LastStep) return;
@@ -574,9 +661,12 @@ namespace StarMapExpanded
 
         // ==================================================================
 
-        private static void Commit(ClusterGrid grid, AsteroidGridEntity planet, AxialI dest)
+                private static void Commit(ClusterGrid grid, AsteroidGridEntity planet, AxialI dest)
         {
             AxialI oldCenter = planet.Location;
+
+            WorldContainer planetWorld = planet.GetComponent<WorldContainer>();
+            int worldId = (planetWorld != null) ? planetWorld.id : -1;
 
             List<Clustercraft> crafts = null;
             List<ClusterDestinationSelector> selectors = null;
@@ -606,8 +696,8 @@ namespace StarMapExpanded
 
                 AxialI target = dest + AxialI.DIRECTIONS[idx];
 
-                // NAO abortar o Commit inteiro: um foguete que nao cabe nao pode
-                // impedir o planeta de andar E deixar o indice dessincronizado.
+                // continue, NAO return: um foguete que não cabe não pode abortar o Commit,
+                // impedir o planeta de andar e deixar o m.Index dessincronizado.
                 if (!grid.IsValidCell(target)) continue;
 
                 if (crafts == null)
@@ -624,12 +714,8 @@ namespace StarMapExpanded
             planet.Location = dest;
             planet.positionDirty = true;
 
-            int worldId = -1;
-            WorldContainer planetWorld = planet.GetComponent<WorldContainer>();
-            if (planetWorld != null) worldId = planetWorld.id;
-
             SyncDockedCrafts(grid, oldCenter, dest, worldId);
-            ReshadowMeteors(grid, worldId, dest);
+            ScanMeteors(grid, ClusterManager.Instance, worldId);
 
             if (crafts != null)
             {
@@ -637,7 +723,6 @@ namespace StarMapExpanded
                 {
                     Clustercraft c = crafts[i];
                     if (c == null) continue;
-
                     c.Location = targets[i];
                     c.positionDirty = true;
                     selectors[i].SetDestination(targets[i]);
@@ -650,26 +735,24 @@ namespace StarMapExpanded
                     if (retarget[i] != null) retarget[i].SetDestination(dest);
             }
         }
+        
                 /// <summary>
         /// Sincroniza foguetes POUSADOS com a célula atual do planeta em que estão.
         ///
-        /// A versao anterior comparava c.Location == oldCenter (exato). Um foguete defasado
-        /// em 1 celula — por ter pousado durante um passo, ou por estar em Landing quando o
-        /// planeta andou — nunca mais era sincronizado e ficava orfao ate pousar de novo.
-        ///
-        /// Agora a identidade vem do CurrentPad: e a plataforma sob o modulo inferior, logo
-        /// e o planeta onde o foguete realmente esta. GetMyWorldId() e estavel com o planeta
-        /// se movendo; a celula nao e.
+        /// A identidade vem do CurrentPad, não da célula: GetMyWorldId() é estável com o
+        /// planeta se movendo, a célula não é. Comparar Location == oldCenter deixava órfão
+        /// qualquer foguete defasado em 1 célula (pousou durante um passo, ou passou por
+        /// Landing enquanto o planeta andava) — e ele nunca mais era sincronizado.
         ///
         /// ORDEM: Location antes de SetDestination. Escrever Location dispara
-        /// ClusterLocationChangedEvent; se m_destination ainda aponta para oldCenter o
-        /// RocketClusterDestinationSelector nao dispara ClusterDestinationReached nem
+        /// ClusterLocationChangedEvent; com m_destination ainda em oldCenter o
+        /// RocketClusterDestinationSelector não dispara ClusterDestinationReached nem
         /// SetUpReturnTrip. Invertendo, um foguete com Repeat trocaria destino e origem a
         /// cada passo do planeta.
         ///
         /// IsAtDestination() == (GetMyWorldLocation() == m_destination). Com m_destination
-        /// na celula antiga, ClusterTraveler.IsTraveling() fica true para um foguete
-        /// pousado: path, ETA e origem da UI passam a mentir.
+        /// na célula antiga, ClusterTraveler.IsTraveling() fica true para um foguete pousado:
+        /// path, ETA e origem da UI passam a mentir.
         /// </summary>
         private static void SyncDockedCrafts(ClusterGrid grid, AxialI oldCenter, AxialI dest, int worldId)
         {
@@ -699,80 +782,21 @@ namespace StarMapExpanded
                         + c.Name + " defasado: " + Fmt(c.Location) + " -> " + Fmt(dest));
                 }
 
+                AxialI wasIn = c.Location;
                 c.Location = dest;
                 c.positionDirty = true;
 
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel != null)
                 {
-                    // "Em repouso" = destino na propria celula ou na celula antiga do
-                    // planeta. Destino escolhido em outro lugar NAO e sobrescrito.
+                    // Em repouso = destino na célula antiga do planeta ou na posição
+                    // anterior do foguete. Destino escolhido em outro lugar NÃO é sobrescrito.
                     AxialI cur = sel.GetDestination();
-                    if (cur == oldCenter || cur == c.Location || cur == dest)
+                    if (cur == oldCenter || cur == wasIn)
                         sel.SetDestination(dest);
                 }
 
-                ClusterPathTools.InvalidateAndRecompute(c.GetComponent<ClusterTraveler>());
-            }
-        }
-
-                /// <summary>
-        /// Re-resolve o alvo das chuvas de meteoros que miram este mundo.
-        ///
-        /// ClusterMapMeteorShower.Setup(worldID, arrivalTime) e o UNICO ponto que converte
-        /// World_Destination.Location em celula. E StartSM so chama Setup quando
-        /// DestinationWorldID &lt; 0 — como ele e [Serialize], no reload nunca roda, e o
-        /// m_destination gravado continua na celula de quando a chuva foi criada.
-        ///
-        /// Setup tambem reajusta Speed para manter o arrivalTime, entao o ETA nao muda.
-        /// Guarda contra arrivalTime ja vencido (num &lt;= 0 geraria Speed negativa/infinita).
-        /// </summary>
-        private static void ReshadowMeteors(ClusterGrid grid, int worldId, AxialI dest)
-        {
-            if (worldId < 0) return;
-
-            GameClock clock = GameClock.Instance;
-            if (clock == null) return;
-
-            double now = clock.GetTime();
-
-            List<ClusterGridEntity> all = grid.GetEntitiesInRange(AxialI.ZERO, int.MaxValue);
-            if (all == null) return;
-
-            for (int i = 0; i < all.Count; i++)
-            {
-                ClusterGridEntity e = all[i];
-                if (e == null) continue;
-
-                ClusterMapMeteorShower.Instance smi =
-                    e.GetComponent<ClusterMapMeteorShower.Instance>();
-                if (smi == null) continue;
-                if (smi.DestinationWorldID != worldId) continue;
-                //if (smi.worldId != smi.worldId) { /* no-op */ }
-
-                RetargetMeteor(smi, dest, now);
-            }
-        }
-
-                /// <summary>Reaponta uma chuva para a celula atual do planeta alvo.</summary>
-        private static void RetargetMeteor(ClusterMapMeteorShower.Instance smi, AxialI dest, double now)
-        {
-            if (smi == null) return;
-
-            double remaining = smi.ArrivalTime - now;
-            if (remaining <= 1.0) return;                // prestes a cair: nao reagendar
-
-            ClusterDestinationSelector sel = smi.GetComponent<ClusterDestinationSelector>();
-            if (sel == null) return;
-            if (sel.GetDestination() == dest) return;    // ja esta certo
-
-            smi.Setup(smi.DestinationWorldID, smi.ArrivalTime);
-
-            if (OrbitMotor.Diagnostics)
-            {
-                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[METEOR] re-alvo world="
-                    + smi.DestinationWorldID + " -> " + Fmt(dest)
-                    + " (faltam " + remaining.ToString("0") + "s)");
+                ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>());
             }
         }
 

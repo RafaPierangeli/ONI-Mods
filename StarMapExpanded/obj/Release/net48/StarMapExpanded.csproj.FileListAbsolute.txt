@@ -7,3 +7,13 @@ C:\Users\rafae\Codigos Mods Oxygen Not Included\StarMapExpanded\obj\Release\net4
 C:\Users\rafae\Codigos Mods Oxygen Not Included\StarMapExpanded\obj\Release\net48\StarMapExpanded.csproj.CoreCompileInputs.cache
 C:\Users\rafae\Codigos Mods Oxygen Not Included\StarMapExpanded\obj\Release\net48\StarMapExpanded.dll
 C:\Users\rafae\Codigos Mods Oxygen Not Included\StarMapExpanded\obj\Release\net48\StarMapExpanded.pdb
+C:\Users\rafae\ONI-Mods\StarMapExpanded\bin\Release\net48\StarMapExpanded.dll
+C:\Users\rafae\ONI-Mods\StarMapExpanded\bin\Release\net48\StarMapExpanded.pdb
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.csproj.AssemblyReference.cache
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.AssemblyInfoInputs.cache
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.AssemblyInfo.cs
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.csproj.CoreCompileInputs.cache
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.sourcelink.json
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.dll
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\net48\StarMapExpanded.pdb

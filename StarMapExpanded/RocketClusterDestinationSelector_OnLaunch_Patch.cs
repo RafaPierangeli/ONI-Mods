@@ -27,7 +27,7 @@ namespace StarMapExpanded
                 ClusterTraveler trav = __instance.GetComponent<ClusterTraveler>();
                 if (trav == null) return;
 
-                List<AxialI> path = ClusterPathTools.InvalidateAndRecompute(trav);
+                                List<AxialI> path = ClusterPathTools.Recompute(trav);
 
                 if (OrbitMotor.Diagnostics)
                 {

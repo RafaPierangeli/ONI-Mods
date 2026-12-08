@@ -520,10 +520,23 @@ namespace StarMapExpanded
             MeteorNavigator.Scan(grid, ClusterManager.Instance, worldId);
         }
 
+                /// <summary>
+        /// Só dois casos: destino na célula do planeta, e destino numa célula vazia que o
+        /// planeta acabou de ocupar.
+        ///
+        /// NÃO existe ramo para "destino numa célula do anel". Um foguete PARQUEADO no anel
+        /// tem GetDestination() == Location, e essa célula está a distância 1 do centro do
+        /// planeta — então qualquer teste "está no anel?" o captura e reescreve o destino.
+        /// Feito isso, OrbitMotor.OnPlanetMoved lê parked = (Location == GetDestination()),
+        /// obtém false e NÃO translada: o foguete fica na posição antiga apontando para a
+        /// nova e voa de volta, perdendo o giro da órbita.
+        ///
+        /// A translação dos parqueados é responsabilidade exclusiva de
+        /// OrbitMotor.OnPlanetMoved, que preserva o offset e cai em RingCellNear quando a
+        /// célula correspondente está ocupada.
+        /// </summary>
         private static void RetargetWorldDestinations(ClusterGrid grid, AxialI oldCenter, AxialI dest)
         {
-            AxialI offset = dest - oldCenter;
-
             foreach (Clustercraft c in Components.Clustercrafts)
             {
                 if (c == null) continue;
@@ -543,8 +556,8 @@ namespace StarMapExpanded
                 }
 
                 // (c) mirava uma célula VAZIA que o planeta acabou de ocupar.
-                //     Decisão de projeto: vai direto para o anel do planeta — parado na
-                //     célula, ficaria desenhado dentro do asteroide até o próximo passo.
+                // Sem isto, HasAsteroidDestination() vira true e o vanilla dispara Land()
+                // num planeta que não era o destino. c.Location != d exclui o parqueado.
                 if (d == dest && c.Location != d)
                 {
                     AxialI ring = OrbitMotor.RingCellNear(grid, dest, c.Location);
@@ -558,21 +571,9 @@ namespace StarMapExpanded
                         UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[PLANET] " + c.Name
                             + " ia para célula vazia " + Fmt(dest) + "; agora vai para o anel.");
                     }
-                    continue;
-                }
-
-                // (b) mirava uma célula do anel antigo → célula correspondente do novo anel.
-                if (AxialUtil.GetDistance(d, oldCenter) == 1)
-                {
-                    AxialI t = d + offset;
-                    if (!OrbitMotor.IsRingCell(grid, t)) continue;
-
-                    sel.SetDestination(t);
-                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
                 }
             }
         }
-
         private static void SyncDockedCrafts(ClusterGrid grid, AxialI dest, int worldId)
         {
             if (worldId < 0) return;

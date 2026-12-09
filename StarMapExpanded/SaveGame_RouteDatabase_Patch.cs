@@ -15,6 +15,7 @@ namespace StarMapExpanded
             {
                 __instance.gameObject.AddOrGet<PlanetRouteDatabase>();
                 MeteorNavigator.OnSaveLoaded();
+                PayloadNavigator.OnSaveLoaded();
 
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                     + "banco de rotas instalado no save.");

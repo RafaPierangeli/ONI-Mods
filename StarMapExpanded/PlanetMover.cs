@@ -37,6 +37,7 @@ namespace StarMapExpanded
             // Independente de EnablePlanetMotion: um save com movimento desligado ainda pode
             // trazer chuva congelada, e o caminho null dela derruba o interceptor intracósmico.
             MeteorNavigator.Audit(grid, cm);
+            PayloadNavigator.Audit(grid, cm);
 
             // Rede de segurança: devolve rota a quem ficou com o caminho vazio e ainda tem
             // destino pendente. Sem isto, um caminho esvaziado nunca se refaz — o objeto fica
@@ -512,6 +513,7 @@ namespace StarMapExpanded
             planet.positionDirty = true;
 
             RetargetWorldDestinations(grid, oldCenter, dest);
+            PayloadNavigator.OnPlanetMoved(grid, oldCenter, dest, worldId);
 
             ClusterPathTools.InvalidateThrough(grid, dest);
 

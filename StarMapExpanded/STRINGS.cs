@@ -1,10 +1,59 @@
-using System;
 using STRINGS;
 
 namespace StarMapExpanded
 {
-	public static class MODSTRINGS
-	{
-		
-	}
+    /// <summary>
+    /// Chaves de tradução do mod.
+    ///
+    /// LocalisationUtil.Translate(typeof(MODSTRINGS), true) — chamado no patch de
+    /// Localization.Initialize — registra cada LocString como
+    /// STRINGS.<caminho das classes aninhadas>.<campo>, e a partir daí o texto vem do
+    /// arquivo translations/pt.po.
+    ///
+    /// REGRA: aqui é o INGLÊS (idioma-fonte). Português vive SÓ no .po.
+    /// Se uma chave não resolver, o LocString devolve o próprio texto em inglês —
+    /// nunca fica vazio e nunca quebra.
+    ///
+    /// A hierarquia de classes espelha o caminho da chave:
+    ///   UI.STARMAPEXPANDED.HOVER.ROUTE  ->  STRINGS.UI.STARMAPEXPANDED.HOVER.ROUTE
+    /// </summary>
+    public static class MODSTRINGS
+    {
+        public static class UI
+        {
+            public static class STARMAPEXPANDED
+            {
+                public static class HOVER
+                {
+                    // ---- Rota: deslocamento do planeta no mapa estelar ----
+                    public static LocString ROUTE =
+                        "Route: {0}, next step in {1} s";
+                    public static LocString ROUTE_BLOCKED =
+                        "Route: {0}, next step in {1} s (blocked)";
+                    public static LocString ROUTE_UNKNOWN =
+                        "Route: unknown (planet not discovered)";
+
+                    public static LocString PATTERN_CIRCLE = "Circle";
+                    public static LocString PATTERN_BACK_AND_FORTH = "Back and forth";
+
+                    // ---- Órbita: giro dos foguetes em volta do planeta ----
+                    public static LocString ORBIT =
+                        "Orbit: {0} s / orbit, {1}";
+                    public static LocString DIR_CLOCKWISE = "clockwise";
+                    public static LocString DIR_COUNTERCLOCKWISE = "counter-clockwise";
+
+                    // ---- Próximo passo dos foguetes ----
+                    public static LocString NEXT_STEP =
+                        "Next step in {0} s";
+                    public static LocString NEXT_STEP_ONE_ROCKET =
+                        "Next step in {0} s ({1} rocket)";
+                    public static LocString NEXT_STEP_MANY_ROCKETS =
+                        "Next step in {0} s ({1} rockets)";
+
+                    // ---- Hover num foguete ----
+                    public static LocString IN_ORBIT_OF = "In orbit of {0}";
+                }
+            }
+        }
+    }
 }

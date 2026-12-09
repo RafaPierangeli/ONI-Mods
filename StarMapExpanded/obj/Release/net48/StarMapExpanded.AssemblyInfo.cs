@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StarMapExpanded")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+09976b6e213c43bcaecee30a082d02337f872686")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4a4ee96523336f102d65d1505281a73176d20e9d")]
 [assembly: System.Reflection.AssemblyProductAttribute("StarMapExpanded")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StarMapExpanded")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -25,6 +25,23 @@ namespace StarMapExpanded
         private static bool warnedNoDb;
 
         // ==================================================================
+
+                /// <summary>
+        /// Limpa os caches ESTÁTICOS ao carregar um save.
+        ///
+        /// Motions é indexado por worldId — que é 0,1,2,3 em TODO save. Sem esta limpeza, o
+        /// save B herda a rota do save A para os mesmos ids, porque o portão
+        /// "!m.Ready || m.ConfigVersion != ModSettings.Version" pula o BuildMotion.
+        ///
+        /// Esse era o "planeta mudou de rota sozinho e voltou ao reabrir".
+        /// </summary>
+        public static void OnSaveLoaded()
+        {
+            Motions.Clear();
+            rerolledThisSession = false;
+            warnedNoDb = false;
+        }
+
         public static void Tick()
         {
             ModSettings.MaybeReload();
@@ -216,6 +233,10 @@ namespace StarMapExpanded
             // ---- Camada 0: a ROTA gravada, ou captura inicial ----
             // O NASCIMENTO e sempre preservado: nem bump de schema pode movê-lo.
             RouteData d;
+            // O banco existe mas ainda não leu o blob: NÃO recapturar. TryGet falharia,
+            // exists viraria false e Capture sobrescreveria a rota salva com o padrão do
+            // hash — que é justamente o ping-pong aleatório que apareceu.
+            if (!db.Ready) return;
             bool exists = db.TryGet(key, out d) && d.Valid;
             bool schemaOk = exists && d.Schema == RouteVersion;
 
@@ -520,6 +541,8 @@ namespace StarMapExpanded
             OrbitMotor.OnPlanetMoved(grid, oldCenter, dest, worldId);
 
             MeteorNavigator.Scan(grid, ClusterManager.Instance, worldId, true);
+
+            ImpactorNavigator.OnPlanetMoved(grid, oldCenter, dest, worldId);
         }
 
                 /// <summary>

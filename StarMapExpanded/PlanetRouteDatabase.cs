@@ -41,6 +41,9 @@ namespace StarMapExpanded
         private readonly Dictionary<string, string> map = new Dictionary<string, string>();
         private bool parsed;
 
+                /// <summary>Falso até OnSpawn rodar e Parse() ler o blob.</summary>
+        public bool Ready { get { return parsed; } }
+
         private static PlanetRouteDatabase instance;
 
         /// <summary>Instancia viva. Null se o patch nao instalou ou o save nao carregou.</summary>

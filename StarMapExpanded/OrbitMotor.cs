@@ -27,6 +27,13 @@ namespace StarMapExpanded
         private static readonly HashSet<string> LoggedPlanets = new HashSet<string>();
 
         // ==================================================================
+
+                public static void OnSaveLoaded()
+        {
+            Planets.Clear();
+            LoggedPlanets.Clear();
+        }
+        
         public static void Tick(Clustercraft craft, float dt)
         {
             if (craft.IsNullOrDestroyed()) return;

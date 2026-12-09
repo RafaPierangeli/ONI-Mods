@@ -519,7 +519,7 @@ namespace StarMapExpanded
 
             OrbitMotor.OnPlanetMoved(grid, oldCenter, dest, worldId);
 
-            MeteorNavigator.Scan(grid, ClusterManager.Instance, worldId);
+            MeteorNavigator.Scan(grid, ClusterManager.Instance, worldId, true);
         }
 
                 /// <summary>

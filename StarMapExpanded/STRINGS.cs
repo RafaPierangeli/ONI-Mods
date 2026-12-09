@@ -45,6 +45,9 @@ namespace StarMapExpanded
                     // ---- Próximo passo dos foguetes ----
                     public static LocString NEXT_STEP =
                         "Next step in {0} s";
+
+                    public static LocString NEXT_STEP_DIR =
+                    "Next step in {0} s / {1}";
                     public static LocString NEXT_STEP_ONE_ROCKET =
                         "Next step in {0} s ({1} rocket)";
                     public static LocString NEXT_STEP_MANY_ROCKETS =

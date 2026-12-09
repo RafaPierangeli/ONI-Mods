@@ -66,6 +66,16 @@ namespace StarMapExpanded
             }
 
             // Portão 2: precisa de planeta numa vizinha VINCULADO.
+
+            // // Em OrbitMotor.Tick, Portão 2, antes de adotar:
+            // // Uma estação espacial ocupa a camada POI. Foguete em célula com POI está
+            // // acoplado a algo do mapa (estação, artefato) — não é órbita de planeta.
+            // if (grid.GetVisibleEntityOfLayerAtCell(craft.Location, EntityLayer.POI) != null)
+            // {
+            //     Diag(st, craft, "acoplado em POI", dt);
+            //     return;
+            // }
+
             ClusterGridEntity planet = ResolvePlanet(grid, craft.Location, st.WorldId);
             if (planet == null)
             {
@@ -91,8 +101,6 @@ namespace StarMapExpanded
         {
             if (grid == null) return;
 
-            AxialI offset = newCenter - oldCenter;
-
             foreach (Clustercraft c in Components.Clustercrafts)
             {
                 if (c == null) continue;
@@ -102,45 +110,70 @@ namespace StarMapExpanded
                 if (sel == null) continue;
 
                 AxialI loc = c.Location;
-                AxialI want = sel.GetDestination();
-                bool parked = (loc == want);
+                bool parked = (loc == sel.GetDestination());
 
-                // ---------- O planeta andou por cima ----------
-                // Vale para parqueado E em trânsito: ficar dentro do asteroide quebra o
-                // assert de Sim200ms e esvazia o path. Tirar de lá não encurta viagem
-                // nenhuma — é um desvio de 1 célula.
+                // ==========================================================
+                // CASO 1 — o planeta andou PARA DENTRO da célula do foguete.
+                // Restrito por definição: só é verdade para quem está exatamente na
+                // célula nova. Não há risco de alcançar objeto distante.
+                // ==========================================================
                 if (loc == newCenter)
                 {
-                    AxialI free = RingCellNear(grid, newCenter, loc);
+                    int s = (AxialUtil.GetDistance(loc, oldCenter) == 1)
+                        ? DirectionIndex(loc - oldCenter)
+                        : -1;
+
+                    AxialI ideal = (s >= 0)
+                        ? newCenter + AxialI.DIRECTIONS[s]
+                        : AxialI.INVALID;
+
+                    AxialI free = RingCellNear(grid, newCenter, ideal != AxialI.INVALID ? ideal : loc);
                     if (free == AxialI.INVALID) continue;
 
                     if (Diagnostics)
                     {
                         UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[ORB] "
-                            + c.Name + " evacuado de " + Fmt(loc) + " para " + Fmt(free));
+                            + c.Name + " evacuado de " + Fmt(loc) + " para " + Fmt(free)
+                            + (parked ? "" : " (em trânsito, destino preservado)"));
                     }
 
                     c.Location = free;
                     c.positionDirty = true;
 
-                    // Parqueado continua parqueado na célula nova; em trânsito mantém o
-                    // destino original — a viagem segue.
                     if (parked) sel.SetDestination(free);
-
                     ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
                     continue;
                 }
 
-                if (!parked) continue;                          // em trânsito: não tocar
+                // ==========================================================
+                // CASO 2 — translação do anel.
+                //
+                // A GUARDA ABAIXO É OBRIGATÓRIA. Sem ela, "parked" é verdadeiro para
+                // qualquer foguete ocioso em qualquer lugar do mapa, e o fallback o
+                // teletransporta para o anel deste planeta. Foi exatamente o que
+                // produziu o log "slot -1: (6,-3) -> (0,-1)".
+                // ==========================================================
+                if (!parked) continue;
                 if (AxialUtil.GetDistance(loc, oldCenter) != 1) continue;
 
-                // ---------- Translação do anel ----------
-                AxialI target = loc + offset;
+                int slot = DirectionIndex(loc - oldCenter);
+                if (slot < 0) continue;
 
-                if (!IsRingCell(grid, target))
-                    target = RingCellNear(grid, newCenter, loc);
+                AxialI target = newCenter + AxialI.DIRECTIONS[slot];
+
+                // Se o foguete estava no slot para onde o planeta foi, a célula ideal cai a
+                // distância 2 do centro — fora do anel. Aí a célula do anel mais próxima
+                // DESSE PONTO IDEAL (nunca da posição antiga).
+                if (AxialUtil.GetDistance(target, newCenter) != 1 || !IsRingCell(grid, target))
+                    target = RingCellNear(grid, newCenter, target);
 
                 if (target == AxialI.INVALID || target == loc) continue;
+
+                if (Diagnostics)
+                {
+                    UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[ORB] " + c.Name
+                        + " slot " + slot + ": " + Fmt(loc) + " -> " + Fmt(target));
+                }
 
                 c.Location = target;
                 c.positionDirty = true;
@@ -148,7 +181,18 @@ namespace StarMapExpanded
                 ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
             }
         }
-        // ==================================================================
+
+        /// <summary>Índice do vetor unitário em AxialI.DIRECTIONS. -1 se NÃO for unitário.</summary>
+        private static int DirectionIndex(AxialI delta)
+        {
+            List<AxialI> dirs = AxialI.DIRECTIONS;
+            for (int i = 0; i < dirs.Count; i++)
+                if (dirs[i] == delta) return i;
+            return -1;
+        }
+
+
+
         private static void ProcessPlanet(ClusterGrid grid, GameClock clock, ClusterGridEntity planet,
                                           int worldId, OrbitState st, float dt)
         {
@@ -381,10 +425,19 @@ namespace StarMapExpanded
             return true;
         }
 
-        /// <summary>Célula do anel de 'center' válida e sem asteroide, mais próxima de 'from'.</summary>
         internal static AxialI RingCellNear(ClusterGrid grid, AxialI center, AxialI from)
         {
             if (grid == null) return AxialI.INVALID;
+
+            // CASO DEGENERADO: from == center empata as seis células do anel em distância 1
+            // e o laço devolve AxialI.DIRECTIONS[0] — direção fixa, sem relação com o
+            // foguete. Se esta linha aparecer no log, o chamador passou o alvo errado.
+            if (from == center && Diagnostics)
+            {
+                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+                    + "[ORB] RingCellNear com from == center em " + Fmt(center)
+                    + "; escolha arbitrária.");
+            }
 
             AxialI best = AxialI.INVALID;
             int bestD = int.MaxValue;

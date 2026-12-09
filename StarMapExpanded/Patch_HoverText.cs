@@ -372,22 +372,28 @@ namespace StarMapExpanded
             TextStyleSetting body = card.Styles_BodyText.Standard;
 
             // ---- caso 1: hover num foguete em órbita ----
+            // O vanilla já imprime "In Orbit: <planeta>" e "Piloted" acima. Repetir o nome
+            // do planeta seria ruído. Esta linha acrescenta só o que ele não dá: quando o
+            // foguete anda no anel e em que sentido.
             Clustercraft craft = k.GetComponent<Clustercraft>();
             if (craft != null)
             {
-                AxialI anchor; float period; int dir; float remaining; ClusterGridEntity planet;
-                if (OrbitMotor.TryGetOrbitInfo(craft, out anchor, out period, out dir,
-                                               out remaining, out planet) && planet != null)
-                {
-                    drawer.NewLine(26);
-                    drawer.DrawText(string.Format(
-                        (string)MODSTRINGS.UI.STARMAPEXPANDED.HOVER.IN_ORBIT_OF, planet.Name), body);
+                ModOptions cfg = ModSettings.Current;
+                if (cfg != null && !cfg.EnableOrbit) return;   // sem órbita, sem "próximo passo"
 
-                    drawer.NewLine(26);
-                    drawer.DrawText(string.Format(
-                        (string)MODSTRINGS.UI.STARMAPEXPANDED.HOVER.NEXT_STEP,
-                        Mathf.CeilToInt(remaining)), body);
-                }
+                AxialI anchor; float period; int dir; float remaining; ClusterGridEntity planet;
+                if (!OrbitMotor.TryGetOrbitInfo(craft, out anchor, out period, out dir,
+                                                out remaining, out planet)) return;
+                if (planet == null) return;
+
+                string sense = dir > 0
+                    ? (string)MODSTRINGS.UI.STARMAPEXPANDED.HOVER.DIR_CLOCKWISE
+                    : (string)MODSTRINGS.UI.STARMAPEXPANDED.HOVER.DIR_COUNTERCLOCKWISE;
+
+                drawer.NewLine(26);
+                drawer.DrawText(string.Format(
+                    (string)MODSTRINGS.UI.STARMAPEXPANDED.HOVER.NEXT_STEP_DIR,
+                    Mathf.CeilToInt(remaining), sense), body);
                 return;
             }
 
@@ -513,6 +519,7 @@ namespace StarMapExpanded
                 LogKey("ROUTE", MODSTRINGS.UI.STARMAPEXPANDED.HOVER.ROUTE);
                 LogKey("ORBIT", MODSTRINGS.UI.STARMAPEXPANDED.HOVER.ORBIT);
                 LogKey("PATTERN_CIRCLE", MODSTRINGS.UI.STARMAPEXPANDED.HOVER.PATTERN_CIRCLE);
+                LogKey("NEXT_STEP_DIR", MODSTRINGS.UI.STARMAPEXPANDED.HOVER.NEXT_STEP_DIR);
             }
             catch (Exception e)
             {

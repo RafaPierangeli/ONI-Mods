@@ -87,6 +87,16 @@ namespace StarMapExpanded
                 "Planetas")]
         public OrbitDirection PlanetUniformDirection { get; set; }
 
+        // ---------------- Debug ----------------
+
+        [JsonProperty]
+        [Option("Debug: ETA do demolidor (s)",
+                "Somente para teste. Maior que 0 aplica esta ETA ao demolidor em voo no " +
+                "proximo segundo. Mude o valor para disparar de novo. 0 = desligado.",
+                "Debug")]
+        [Limit(0, 6000)]
+        public float DebugImpactorEta { get; set; }
+
         // ---------------- Avancado (nao aparece no menu) ----------------
 
         /// <summary>
@@ -117,6 +127,7 @@ namespace StarMapExpanded
             PlanetStepSeconds = 1800;
             PlanetUseUniformDirection = false;
             PlanetUniformDirection = OrbitDirection.Clockwise;
+            DebugImpactorEta = 0f;
 
             PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();
             PlanetMotions = new Dictionary<string, PlanetMotionOverride>();

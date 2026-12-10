@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\HoldConstruction\\HoldConstruction.csproj": {}
+    "C:\\Users\\rafae\\ONI-Mods\\HoldConstruction\\HoldConstruction.csproj": {}
   },
   "projects": {
-    "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\HoldConstruction\\HoldConstruction.csproj": {
+    "C:\\Users\\rafae\\ONI-Mods\\HoldConstruction\\HoldConstruction.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\HoldConstruction\\HoldConstruction.csproj",
+        "projectUniqueName": "C:\\Users\\rafae\\ONI-Mods\\HoldConstruction\\HoldConstruction.csproj",
         "projectName": "HoldConstruction",
-        "projectPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\HoldConstruction\\HoldConstruction.csproj",
+        "projectPath": "C:\\Users\\rafae\\ONI-Mods\\HoldConstruction\\HoldConstruction.csproj",
         "packagesPath": "C:\\Users\\rafae\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\HoldConstruction\\obj\\",
+        "outputPath": "C:\\Users\\rafae\\ONI-Mods\\HoldConstruction\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\rafae\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -41,13 +41,13 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net48": {
           "framework": "net48",
           "targetAlias": "net48",
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
         }
       }
     }

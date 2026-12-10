@@ -10,6 +10,8 @@ namespace StarMapExpanded
         public const int MinPlanetSeparation = 3;
         private const int Amplitude = 2;
 
+        private static float appliedDebugEta = -1f;
+
         private static readonly int[] StepTable =
         {
             1200, 1500, 1800, 2100, 2400, 3000, 3600
@@ -40,6 +42,7 @@ namespace StarMapExpanded
             Motions.Clear();
             rerolledThisSession = false;
             warnedNoDb = false;
+            appliedDebugEta = -1f;
         }
 
         public static void Tick()
@@ -62,6 +65,17 @@ namespace StarMapExpanded
             ClusterPathTools.ReviveAll(grid);
 
             ModOptions cfg = ModSettings.Current;
+
+                        // Debug por config, sem input: dispara quando o valor mudar.
+            if (cfg.DebugImpactorEta > 0f && cfg.DebugImpactorEta != appliedDebugEta)
+            {
+                appliedDebugEta = cfg.DebugImpactorEta;
+                ImpactorNavigator.DebugSetEta(cfg.DebugImpactorEta);
+            }
+            else if (cfg.DebugImpactorEta <= 0f)
+            {
+                appliedDebugEta = -1f;
+            }
             if (cfg == null || !cfg.EnablePlanetMotion) return;
 
             Sorted.Clear();

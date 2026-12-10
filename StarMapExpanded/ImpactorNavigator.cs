@@ -127,5 +127,76 @@ namespace StarMapExpanded
         {
             return v == AxialI.INVALID ? "n/a" : "(" + v.R + "," + v.Q + ")";
         }
+
+                /// <summary>
+        /// SÓ PARA TESTE. Re-aponta o demolidor para o planeta atual e força a chegada em
+        /// 'seconds'. Não usa o piso de MinSecondsPerCell: aqui a velocidade absurda é o
+        /// objetivo. Chamar por tecla, nunca por tick.
+        /// </summary>
+        public static void DebugSetEta(double seconds)
+        {
+            ClusterGrid grid = ClusterGrid.Instance;
+            GameClock clock = GameClock.Instance;
+            if (grid == null || clock == null || !Available) return;
+
+            if (seconds < 0.5) seconds = 0.5;
+
+            CollectImpactors(grid);
+
+            double now = clock.GetTime();
+            int touched = 0;
+
+            for (int i = 0; i < buffer.Count; i++)
+            {
+                ClusterGridEntity e = buffer[i];
+                if (e == null) continue;
+
+                ClusterMapLargeImpactor.Instance smi = e.GetSMI<ClusterMapLargeImpactor.Instance>();
+                if (smi == null || smi.sm == null) continue;
+                if (!smi.IsInsideState(smi.sm.traveling)) continue;
+
+                ClusterTraveler trav = e.GetComponent<ClusterTraveler>();
+                if (trav == null) continue;
+
+                // Re-aponta para a célula ATUAL do planeta. Sem isso a ETA não significa nada:
+                // o destino pode estar numa célula vazia e o caminho ter 0 nós.
+                WorldContainer w = ClusterManager.Instance.GetWorld(smi.DestinationWorldID);
+                AsteroidGridEntity planet = (w != null) ? w.GetComponent<AsteroidGridEntity>() : null;
+                ClusterDestinationSelector sel = e.GetComponent<ClusterDestinationSelector>();
+
+                if (planet != null && sel != null && sel.GetDestination() != planet.Location)
+                {
+                    sel.SetDestination(planet.Location);
+                    ClusterPathTools.Recompute(trav, false);
+                }
+
+                List<AxialI> path = trav.CurrentPath;
+                int count = (path != null) ? path.Count : 0;
+
+                if (count == 0)
+                {
+                    UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+                        + "[DEBUG] demolidor sem rota; ETA não aplicada.");
+                    continue;
+                }
+
+                smi.ArrivalTime = (float)(now + seconds);
+
+                // Mesma fórmula do Setup, sem piso: count nós em 'seconds' segundos.
+                SpeedField.SetValue(smi, (float)(count / seconds * 600.0));
+
+                touched++;
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[DEBUG] demolidor "
+                    + e.Name + " -> " + count + " célula(s) em " + seconds.ToString("0") + "s");
+            }
+
+            buffer.Clear();
+
+            if (touched == 0 && OrbitMotor.Diagnostics)
+            {
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                    + "[DEBUG] nenhum demolidor em voo para acelerar.");
+            }
+        }
     }
 }

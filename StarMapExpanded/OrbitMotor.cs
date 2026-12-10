@@ -33,7 +33,7 @@ namespace StarMapExpanded
             Planets.Clear();
             LoggedPlanets.Clear();
         }
-        
+
         public static void Tick(Clustercraft craft, float dt)
         {
             if (craft.IsNullOrDestroyed()) return;
@@ -77,11 +77,11 @@ namespace StarMapExpanded
             // // Em OrbitMotor.Tick, Portão 2, antes de adotar:
             // // Uma estação espacial ocupa a camada POI. Foguete em célula com POI está
             // // acoplado a algo do mapa (estação, artefato) — não é órbita de planeta.
-            // if (grid.GetVisibleEntityOfLayerAtCell(craft.Location, EntityLayer.POI) != null)
-            // {
-            //     Diag(st, craft, "acoplado em POI", dt);
-            //     return;
-            // }
+            if (grid.GetVisibleEntityOfLayerAtCell(craft.Location, EntityLayer.POI) != null)
+            {
+                Diag(st, craft, "acoplado em POI", dt);
+                return;
+            }
 
             ClusterGridEntity planet = ResolvePlanet(grid, craft.Location, st.WorldId);
             if (planet == null)

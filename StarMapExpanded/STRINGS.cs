@@ -23,6 +23,42 @@ namespace StarMapExpanded
         {
             public static class STARMAPEXPANDED
             {
+
+                public static class NOTIFY
+                {
+                    // O .po já é gerado pelo PLib: compila, roda uma vez e traduz o msgstr.
+                    public static LocString IDLE_TITLE =
+                        "Awaiting orders: {0}";
+
+                    public static LocString IDLE_FALLBACK =
+                        "A rocket is awaiting orders in orbit.";
+
+                    public static LocString IDLE_TOOLTIP = "<b>{0}</b> is parked in orbit with no destination set.{1} " + "Click to open the star map on the rocket.";
+                    public static LocString IDLE_ORBITING =
+                        " Currently orbiting {0}.";
+
+                    // ---- Eventos do mapa estelar ----
+                    public static LocString PLANET_MOVED_TITLE =
+                        "Planet {0} just moved on the star map";
+                    public static LocString PLANET_MOVED_TOOLTIP =
+                        "<b>{0}</b> advanced one cell. Click to open the star map on the planet.";
+
+                    public static LocString PLANET_ORBIT_TITLE =
+                        "Planet {0}: orbit just rotated";
+                    public static LocString PLANET_ORBIT_TOOLTIP =
+                        "A rocket orbit around <b>{0}</b> advanced one cell. " +
+                        "Click to open the star map on the planet.";
+                                            // ---- Chuva de meteoros a caminho ----
+                    public static LocString METEOR_TITLE =
+                        "Meteor shower approaching {0}";
+                    public static LocString METEOR_TOOLTIP =
+                        "A meteor shower is heading for <b>{0}</b> and will arrive in " +
+                        "{1} s. Click to open the star map on the planet.";
+
+                        public static LocString METEOR_FALLBACK =
+                        "A meteor shower is on its way to a planet.";
+                }
+
                 public static class HOVER
                 {
                     // ---- Rota: deslocamento do planeta no mapa estelar ----

@@ -18,6 +18,9 @@ namespace StarMapExpanded
                 PayloadNavigator.OnSaveLoaded();
                 PlanetMover.OnSaveLoaded();       // novo
                 OrbitMotor.OnSaveLoaded();        // novo
+                PlanetActivityNotifier.OnSaveLoaded();
+                MeteorAlert.OnSaveLoaded(); 
+                MeteorSetupDiagnostics.Reset();
 
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                     + "banco de rotas instalado no save.");

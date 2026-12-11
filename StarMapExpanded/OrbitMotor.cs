@@ -237,6 +237,8 @@ namespace StarMapExpanded
 
             po.LastStep = step;
 
+            int rotated = 0;
+
             foreach (Clustercraft c in Components.Clustercrafts)
             {
                 if (c == null) continue;
@@ -257,7 +259,10 @@ namespace StarMapExpanded
                 c.Location = target;
                 c.positionDirty = true;
                 sel.SetDestination(target);
+
+                rotated++;
             }
+            if (rotated > 0) PlanetActivityNotifier.OrbitRotated(planet);
         }
 
         // ==================================================================

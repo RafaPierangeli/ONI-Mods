@@ -547,6 +547,8 @@ namespace StarMapExpanded
             planet.Location = dest;
             planet.positionDirty = true;
 
+            PlanetActivityNotifier.PlanetMoved(planet);   // ← novo: o planeta já está na célula nova
+
             RetargetWorldDestinations(grid, oldCenter, dest);
             PayloadNavigator.OnPlanetMoved(grid, oldCenter, dest, worldId);
 

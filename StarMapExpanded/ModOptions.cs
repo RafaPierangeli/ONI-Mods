@@ -97,6 +97,57 @@ namespace StarMapExpanded
         [Limit(0, 6000)]
         public float DebugImpactorEta { get; set; }
 
+        [JsonProperty]
+        [Option("Notify idle rockets",
+                "Mostra um aviso quando um foguete para em órbita sem destino definido. " +
+                "Clicar no aviso abre o mapa estelar no foguete.",
+                "Notifications")]
+        public bool NotifyIdleRockets { get; set; }
+
+        [JsonProperty]
+        [Option("Idle notification delay (s)",
+                "Quanto tempo o foguete precisa ficar parado antes do aviso. " +
+                "Evita avisar durante manobras curtas.",
+                "Notifications")]
+        [Limit(4f, 120f)]
+        public float IdleNotifySeconds { get; set; }
+
+                [JsonProperty]
+        [Option("Notify planet movement",
+                "Shows a notification each time a planet advances one cell on the star map. " +
+                "Clicking it opens the star map on that planet.",
+                "Notifications")]
+        public bool NotifyPlanetMoved { get; set; }
+
+        [JsonProperty]
+        [Option("Notify planet orbit rotation",
+                "Shows a notification each time a rocket orbit around a planet advances one " +
+                "cell. Clicking it opens the star map on that planet.",
+                "Notifications")]
+        public bool NotifyOrbitRotated { get; set; }
+
+        [JsonProperty]
+        [Option("Planet notification cooldown (s)",
+                "Minimum seconds between two notifications of the same type for the same " +
+                "planet. 0 = notify every event.",
+                "Notifications")]
+        [Limit(0f, 300f)]
+        public float PlanetNotifyCooldownSeconds { get; set; }
+
+                [JsonProperty]
+        [Option("Notify incoming meteor showers",
+                "Shows an alert when a meteor shower is on its way to a planet and is " +
+                "about to arrive. Clicking it opens the star map on that planet.",
+                "Notifications")]
+        public bool NotifyMeteorShowers { get; set; }
+
+        [JsonProperty]
+        [Option("Meteor alert lead time (s)",
+                "How many seconds before impact the alert appears.",
+                "Notifications")]
+        [Limit(10f, 600f)]
+        public float MeteorAlertSeconds { get; set; }
+
         // ---------------- Avancado (nao aparece no menu) ----------------
 
         /// <summary>
@@ -127,7 +178,16 @@ namespace StarMapExpanded
             PlanetStepSeconds = 1800;
             PlanetUseUniformDirection = false;
             PlanetUniformDirection = OrbitDirection.Clockwise;
+
             DebugImpactorEta = 0f;
+
+            NotifyIdleRockets = true;
+            IdleNotifySeconds = 15f;
+            NotifyPlanetMoved = true;
+            NotifyOrbitRotated = true;
+            PlanetNotifyCooldownSeconds = 0f;
+            NotifyMeteorShowers = true;
+            MeteorAlertSeconds = 60f;
 
             PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();
             PlanetMotions = new Dictionary<string, PlanetMotionOverride>();

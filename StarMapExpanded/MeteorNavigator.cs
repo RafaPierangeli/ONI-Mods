@@ -1,39 +1,36 @@
 using System.Collections.Generic;
-using UnityEngine;
 using System.Reflection;
 using HarmonyLib;
+using UnityEngine;
 
 namespace StarMapExpanded
 {
-
     internal static class MeteorNavigator
     {
-
-        // m_destination é [Serialize] e privado, mas estável: o Rocket Expanded lê o
-        // mesmo campo em ClusterDestinationSelector_Patches. Escrevemos por reflexão
-        // porque SetDestination tem DebugUtil.Assert exigindo mundo na célula — e a
-        // célula do meteoro é espaço vazio.
+        // m_destination é [Serialize] e privado. SetDestination tem
+        // DebugUtil.Assert("no world there") e a célula da chuva é espaço VAZIO — por isso
+        // escrevemos o campo direto. É o único caminho que funciona quando o planeta anda
+        // PARA DENTRO da célula da chuva: nesse caso GetDestination() continua apontando
+        // para a célula antiga, e NavigationEvents.FireArrival exige GetDestination()==loc.
         private static readonly FieldInfo SelectorDestination =
             AccessTools.Field(typeof(ClusterDestinationSelector), "m_destination");
 
-        /// <summary>Tempo de voo dado ao rearmar uma chuva, em segundos de jogo.</summary>
-        private const double RearmSeconds = 30.0;
-        private const float RearmCooldown = 45f;
+        /// <summary>Janela mínima entre duas tentativas de impacto forçado, por chuva.</summary>
+        private const float ForceCooldown = 10f;
 
         private static float nextAudit = -1f;
         private static int lastFound = -1;
         private static bool scoutDone;
 
         private static readonly List<ClusterGridEntity> buffer = new List<ClusterGridEntity>(16);
-        private static readonly Dictionary<int, float> rearmAt = new Dictionary<int, float>();
+        private static readonly Dictionary<int, float> forcedAt = new Dictionary<int, float>();
 
-        /// <summary>Forçar auditoria imediata no próximo Tick (usar após carregar save).</summary>
         public static void OnSaveLoaded()
         {
             nextAudit = -1f;
             lastFound = -1;
             scoutDone = false;
-            rearmAt.Clear();
+            forcedAt.Clear();
         }
 
         public static void Audit(ClusterGrid grid, ClusterManager cm)
@@ -44,7 +41,8 @@ namespace StarMapExpanded
             if (nextAudit > 0f && now < nextAudit) return;
             nextAudit = now + 1f;
 
-            int found = Scan(grid, cm, -1,false);
+            int found = Scan(grid, cm, -1, false);
+            MeteorAlert.Prune();
 
             if (OrbitMotor.Diagnostics && found != lastFound)
             {
@@ -62,15 +60,17 @@ namespace StarMapExpanded
             GameClock clock = GameClock.Instance;
             if (clock == null) return 0;
 
-            double now = clock.GetTime();
+            // BASE DAS CHUVAS: GetCurrentTimeInCycles()*600 == GetTime() + 600.
+            // É a base do Setup e do TimeUntilNextShower. GetTime() infla a ETA em 600 s.
+            double now = (double)GameUtil.GetCurrentTimeInCycles() * 600.0;
             int seen = 0;
 
-            // Varredura por camada: independe de GetEntitiesInRange e de isSpawned.
             buffer.Clear();
             foreach (KeyValuePair<AxialI, List<ClusterGridEntity>> kv in grid.cellContents)
             {
                 List<ClusterGridEntity> list = kv.Value;
                 if (list == null) continue;
+
                 for (int i = 0; i < list.Count; i++)
                 {
                     ClusterGridEntity e = list[i];
@@ -92,8 +92,7 @@ namespace StarMapExpanded
                 ClusterGridEntity e = buffer[i];
                 if (e == null) continue;
 
-                ClusterMapMeteorShower.Instance smi =
-                    e.GetSMI<ClusterMapMeteorShower.Instance>();
+                ClusterMapMeteorShower.Instance smi = e.GetSMI<ClusterMapMeteorShower.Instance>();
                 if (smi == null) continue;
 
                 int wid = smi.DestinationWorldID;
@@ -107,6 +106,7 @@ namespace StarMapExpanded
                 if (planet == null) continue;
 
                 seen++;
+                MeteorAlert.Check(smi, planet);
                 Resolve(grid, smi, planet.Location, now, moved);
             }
 
@@ -114,101 +114,27 @@ namespace StarMapExpanded
             return seen;
         }
 
-        //        private static void Resolve(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
-        //                             AxialI dest, double now, bool moved)
-        // {
-        //     if (smi == null) return;
-
-        //     ClusterGridEntity ent = smi.GetComponent<ClusterGridEntity>();
-        //     if (ent == null) return;
-
-        //     AxialI self = ent.Location;
-        //     double remaining = (double)smi.ArrivalTime - now;
-
-        //     ClusterDestinationSelector sel = smi.GetComponent<ClusterDestinationSelector>();
-        //     if (sel == null) return;
-
-        //     if (self == dest)
-        //     {
-        //         if (!CanRearm(smi)) return;
-
-        //         if (NavigationEvents.FireArrival(sel))
-        //         {
-        //             Log("planeta na célula -> chegada forçada", smi, dest, remaining);
-        //         }
-        //         return;
-        //     }
-
-        //                 // ---- 1-b) O planeta VEIO AO ENCONTRO da chuva ----
-        //     // Faltava isto: o bloco acima só cobre a célula idêntica. Se o planeta
-        //     // atravessa o caminho restante, ou encosta na chuva, os meteoros já estão
-        //     // chegando — o impacto é agora.
-        //     //
-        //     // Só vale quando o planeta acabou de andar (moved == true). Na auditoria de
-        //     // 1 Hz não: um planeta parado ao lado de uma chuva recém-criada não pode
-        //     // fazê-la cair no primeiro segundo de jogo.
-        //     if (moved && CanRearm(smi) && IsMeeting(grid, dest, self, trav))
-        //     {
-        //         // FireArrival só dispara se o destino for a própria célula.
-        //         if (sel.GetDestination() != self) sel.SetDestination(self);
-
-        //         if (NavigationEvents.FireArrival(sel))
-        //         {
-        //             Log("planeta ao encontro -> chegada forçada", smi, dest, remaining);
-        //             return;
-        //         }
-        //     }
-
-        //     // ---- 2) Prazo vencido longe do planeta: Speed negativa, nunca alcança 600 ----
-        //     if (remaining <= 0.0)
-        //     {
-        //         if (!CanRearm(smi)) return;
-        //         Log("prazo vencido -> rearmando", smi, dest, remaining);
-        //         Arm(grid, smi, now);
-        //         return;
-        //     }
-
-        //     if (remaining <= 1.0) return;
-
-        //     // Destino correto mas caminho vazio: nada faria ele andar.
-        //     if (sel.GetDestination() == dest)
-        //     {
-        //         ClusterTraveler t = smi.GetComponent<ClusterTraveler>();
-        //         if (t != null)
-        //         {
-        //             List<AxialI> p = t.CurrentPath;
-        //             if (p != null && p.Count == 0 && CanRearm(smi))
-        //             {
-        //                 Log("destino certo, caminho vazio -> rearmando", smi, dest, remaining);
-        //                 Arm(grid, smi, now);
-        //             }
-        //         }
-        //         return;
-        //     }
-
-        //     // Sem asteroide visível na célula, GetPath devolve null e Setup estoura em .Count.
-        //     if (grid.GetVisibleEntityOfLayerAtCell(dest, EntityLayer.Asteroid) == null) return;
-
-        //     ClusterTraveler trav = smi.GetComponent<ClusterTraveler>();
-        //     if (trav == null) return;
-        //     ClusterPathTools.EnsureNotNull(trav);
-
-        //     try
-        //     {
-        //         smi.Setup(smi.DestinationWorldID, smi.ArrivalTime);
-        //     }
-        //     catch (System.Exception ex)
-        //     {
-        //         UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-        //             + "[METEOR] não consegui realinhar world=" + smi.DestinationWorldID
-        //             + ": " + ex.Message);
-        //         return;
-        //     }
-
-        //     Log("rota realinhada", smi, dest, remaining);
-        // }
-        
-                private static void Resolve(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
+        /// <summary>
+        /// Duas intervenções, e só duas.
+        ///
+        /// 1) Chuva e planeta na MESMA célula -> impacto imediato.
+        ///    O vanilla não faz isso sozinho: ele só transita para 'arrived' no
+        ///    ClusterDestinationReached, que o ClusterTraveler emite quando a CHUVA muda de
+        ///    posição até o destino. Se é o planeta que anda para cima da chuva, a chuva não
+        ///    se move — nenhum evento, nenhuma queda. Precisamos forçar.
+        ///
+        /// 2) Planeta andou e a chuva aponta para a célula antiga -> realinhar.
+        ///    Setup(wid, ArrivalTime) preserva o prazo e recalcula Speed para o caminho novo.
+        ///
+        /// NÃO EXISTE mais antecipação por proximidade (distância <= 1). Era ela que
+        /// queimava os últimos 180 s de voo: a chuva passa por distância 1 naturalmente, um
+        /// passo antes de chegar.
+        ///
+        /// NÃO EXISTE mais Arm() por prazo vencido nem por caminho vazio: ele reescrevia
+        /// ArrivalTime para now+30 e derrubava qualquer prazo maior. Chuva travada já é
+        /// coberta por ClusterPathTools.ReviveAll.
+        /// </summary>
+        private static void Resolve(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
                                     AxialI dest, double now, bool moved)
         {
             if (smi == null) return;
@@ -217,89 +143,34 @@ namespace StarMapExpanded
             if (ent == null) return;
 
             AxialI self = ent.Location;
-            double remaining = (double)smi.ArrivalTime - now;
 
             ClusterDestinationSelector sel = smi.GetComponent<ClusterDestinationSelector>();
             if (sel == null) return;
 
-            // Declarado AQUI, antes de qualquer uso. Era essa a causa do
-            // "Cannot use local variable 'trav' before it is declared".
-            ClusterTraveler trav = smi.GetComponent<ClusterTraveler>();
-
-            // ---- 1) Já na célula do planeta: chegada forçada ----
+            // ==============================================================
+            // CASO 1 — mesma célula: os meteoros estão chegando AGORA.
+            //
+            // Não exige 'moved': se a chuva está na célula do planeta, o impacto é devido
+            // mesmo numa varredura de auditoria. Exigir 'moved' era o que deixava a chuva
+            // parada em cima do planeta sem cair.
+            // ==============================================================
             if (self == dest)
             {
-                if (!CanRearm(smi)) return;
-
-                if (NavigationEvents.FireArrival(sel))
-                {
-                    Log("planeta na célula -> chegada forçada", smi, dest, remaining);
-                }
+                ForceArrival(smi, ent, sel, now);
                 return;
             }
 
-                        // ---- 1-b) O planeta VEIO AO ENCONTRO da chuva ----
-            // IsMeeting antes de CanRearm: CanRearm registra o instante e consome uma
-            // janela de 45 s, então só deve ser gasto quando a chegada vai acontecer.
-            if (moved && IsMeeting(grid, dest, self, trav) && CanRearm(smi))
-            {
-                if (SelectorDestination != null)
-                {
-                    // NÃO usar sel.SetDestination(self): a célula do meteoro está VAZIA e
-                    // SetDestination tem DebugUtil.Assert("no world there") — era o crash.
-                    // Escrevemos o campo direto e deixamos o FireArrival fazer a transição
-                    // igual ao caso self == dest, que já está validado em jogo.
-                    SelectorDestination.SetValue(sel, self);
+            // ==============================================================
+            // CASO 2 — realinhar para a célula atual do planeta.
+            // ==============================================================
+            if (sel.GetDestination() == dest) return;
 
-                    bool fired = NavigationEvents.FireArrival(sel);
-
-                    Log(fired
-                        ? "planeta ao encontro -> chegada forçada"
-                        : "planeta ao encontro -> destino na própria célula (chega no próximo tick)",
-                        smi, dest, remaining);
-                    return;
-                }
-
-                // Fallback caso o campo mude de nome numa atualização do jogo: acelera a
-                // viagem para ~1 s pelo caminho normal, sem tocar em destino.
-                if (grid.GetVisibleEntityOfLayerAtCell(dest, EntityLayer.Asteroid) != null)
-                {
-                    Arm(grid, smi, now, 1.0);
-                    Log("planeta ao encontro -> chegada acelerada", smi, dest, remaining);
-                    return;
-                }
-            }
-
-            // ---- 2) Prazo vencido longe do planeta: Speed negativa, nunca alcança 600 ----
-            if (remaining <= 0.0)
-            {
-                if (!CanRearm(smi)) return;
-                Log("prazo vencido -> rearmando", smi, dest, remaining);
-                Arm(grid, smi, now);
-                return;
-            }
-
-            if (remaining <= 1.0) return;
-
-            // Destino correto mas caminho vazio: nada faria ele andar.
-            if (sel.GetDestination() == dest)
-            {
-                if (trav != null)
-                {
-                    List<AxialI> p = trav.CurrentPath;
-                    if (p != null && p.Count == 0 && CanRearm(smi))
-                    {
-                        Log("destino certo, caminho vazio -> rearmando", smi, dest, remaining);
-                        Arm(grid, smi, now);
-                    }
-                }
-                return;
-            }
+            ClusterTraveler trav = smi.GetComponent<ClusterTraveler>();
+            if (trav == null) return;
 
             // Sem asteroide visível na célula, GetPath devolve null e Setup estoura em .Count.
             if (grid.GetVisibleEntityOfLayerAtCell(dest, EntityLayer.Asteroid) == null) return;
 
-            if (trav == null) return;
             ClusterPathTools.EnsureNotNull(trav);
 
             try
@@ -309,88 +180,65 @@ namespace StarMapExpanded
             catch (System.Exception ex)
             {
                 UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                    + "[METEOR] não consegui realinhar world=" + smi.DestinationWorldID
+                    + "[METEOR] realinhar falhou world=" + smi.DestinationWorldID
                     + ": " + ex.Message);
                 return;
             }
 
-            Log("rota realinhada", smi, dest, remaining);
-        }
-        
-        
-
-        private static void Arm(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
-                                double now, double seconds = RearmSeconds)
-        {
-            ClusterTraveler trav = smi.GetComponent<ClusterTraveler>();
-            if (trav == null) return;
-            ClusterPathTools.EnsureNotNull(trav);
-
-            try
+            if (OrbitMotor.Diagnostics)
             {
-                smi.Setup(smi.DestinationWorldID, (float)(now + seconds));
-            }
-            catch (System.Exception ex)
-            {
-                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                    + "[METEOR] rearme falhou world=" + smi.DestinationWorldID
-                    + ": " + ex.Message);
-                return;
-            }
-
-            List<AxialI> p = smi.GetComponent<ClusterTraveler>().CurrentPath;
-            if ((p == null || p.Count == 0) && OrbitMotor.Diagnostics)
-            {
-                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                    + "[METEOR] rearme sem rota world=" + smi.DestinationWorldID
-                    + " (célula " + ClusterPathTools.Fmt(smi.ClusterGridPosition()) + ")");
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                    + "[METEOR] rota realinhada world=" + smi.DestinationWorldID
+                    + " -> " + ClusterPathTools.Fmt(dest)
+                    + " (prazo preservado " + ((double)smi.ArrivalTime - now).ToString("0") + "s)");
             }
         }
 
-        private static bool CanRearm(ClusterMapMeteorShower.Instance smi)
+        /// <summary>
+        /// Força a chegada da chuva quando ela já está na célula do planeta.
+        ///
+        /// Escrever m_destination = self é obrigatório: FireArrival recusa quando
+        /// GetDestination() != Location, e depois de o planeta ter andado, o destino da
+        /// chuva continua na célula ANTIGA. Era esse detalhe que fazia o caso "planeta
+        /// entrou na chuva e nada aconteceu" — inclusive na versão antiga, que chamava
+        /// FireArrival sem antes ajustar o destino.
+        /// </summary>
+        private static void ForceArrival(ClusterMapMeteorShower.Instance smi, ClusterGridEntity ent,
+                                         ClusterDestinationSelector sel, double now)
         {
-            if (smi == null || smi.gameObject == null) return false;
-
-            if (rearmAt.Count > 32) rearmAt.Clear();
+            if (smi.gameObject == null) return;
 
             int id = smi.gameObject.GetInstanceID();
             float t = Time.unscaledTime;
 
             float last;
-            if (rearmAt.TryGetValue(id, out last) && t - last < RearmCooldown) return false;
+            if (forcedAt.TryGetValue(id, out last) && t - last < ForceCooldown) return;
 
-            rearmAt[id] = t;
-            return true;
-        }
+            if (forcedAt.Count > 32) forcedAt.Clear();
+            forcedAt[id] = t;
 
-        private static void Log(string what, ClusterMapMeteorShower.Instance smi,
-                                AxialI dest, double remaining)
-        {
-            if (!OrbitMotor.Diagnostics) return;
-            UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[METEOR] " + what
-                + " world=" + smi.DestinationWorldID + " -> " + ClusterPathTools.Fmt(dest)
-                + " (restam " + remaining.ToString("0") + "s)");
-        }
+            double remaining = (double)smi.ArrivalTime - now;
 
-                /// <summary>
-        /// O planeta "encontrou" a chuva quando está na mesma célula, numa vizinha, ou
-        /// em cima de qualquer célula do caminho que ainda falta percorrer.
-        ///
-        /// A terceira condição é a que faltava e é a mais visível no jogo: o planeta
-        /// avançou para dentro da rota da chuva e nada aconteceu.
-        /// </summary>
-        private static bool IsMeeting(ClusterGrid grid, AxialI dest, AxialI self, ClusterTraveler trav)
-        {
-            if (AxialUtil.GetDistance(dest, self) <= 1) return true;
+            if (SelectorDestination != null) SelectorDestination.SetValue(sel, ent.Location);
 
-            if (trav == null) return false;
-            List<AxialI> path = trav.CurrentPath;
-            if (path == null || path.Count == 0) return false;
+            bool fired = NavigationEvents.FireArrival(sel);
 
-            for (int i = 0; i < path.Count; i++)
-                if (path[i] == dest) return true;
-
-            return false;
+            if (fired)
+            {
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                    + "[METEOR] chuva na MESMA célula do planeta -> impacto imediato"
+                    + " world=" + smi.DestinationWorldID
+                    + " em " + ClusterPathTools.Fmt(ent.Location)
+                    + " (prazo que sobrava " + remaining.ToString("0") + "s)");
+            }
+            else
+            {
+                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+                    + "[METEOR] chuva sobre o planeta, mas FireArrival recusou"
+                    + " world=" + smi.DestinationWorldID
+                    + " self=" + ClusterPathTools.Fmt(ent.Location)
+                    + " selDest=" + ClusterPathTools.Fmt(sel.GetDestination()));
+            }
         }
     }
 }

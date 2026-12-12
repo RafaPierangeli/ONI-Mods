@@ -42,6 +42,8 @@ namespace StarMapExpanded
             nextAudit = now + 1f;
 
             int found = Scan(grid, cm, -1, false);
+            MeteorReward.EnsureReady();
+            MeteorReward.Audit(grid); 
             MeteorAlert.Prune();
 
             if (OrbitMotor.Diagnostics && found != lastFound)

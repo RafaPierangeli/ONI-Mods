@@ -161,6 +161,70 @@ namespace StarMapExpanded
         [JsonProperty]
         public Dictionary<string, PlanetMotionOverride> PlanetMotions { get; set; }
 
+        // ---------------- POIs e mineração ----------------
+
+        [JsonProperty]
+        [Option("Campos de mineracao finitos",
+                "Ligado: nenhum campo de mineracao se reabastece. A capacidade so cai. " +
+                "Desligado: comportamento do jogo. Campos gerados por meteoros sao SEMPRE " +
+                "finitos, com ou sem esta opcao.",
+                "POIs")]
+        public bool FinitePOIs { get; set; }
+
+        [JsonProperty]
+        [Option("Campos de meteoro somem ao esgotar",
+                "Ligado: quando um campo gerado por meteoro chega a zero, ele desaparece do " +
+                "mapa. Desligado: fica na celula, vazio e mineravel. Campos naturais do mapa " +
+                "NUNCA sao removidos.",
+                "POIs")]
+        public bool RemoveExhaustedFields { get; set; }
+
+        [JsonProperty]
+        [Option("Meteoros geram campo ao serem abatidos",
+                "Ligado: um meteoro destruido no espaco deixa detritos mineraveis na celula " +
+                "onde morreu. Desligado: nada e gerado.",
+                "POIs")]
+        public bool SpawnMiningFieldOnKill { get; set; }
+
+        [JsonProperty]
+        [Option("Chance de gerar campo (%)",
+                "Probabilidade de um meteoro abatido deixar campo. 100 = sempre, 0 = nunca. " +
+                "O sorteio acontece no momento do abate.",
+                "POIs")]
+        [Limit(0f, 100f)]
+        public float SpawnChancePercent { get; set; }
+
+        [JsonProperty]
+        [Option("Capacidade do campo (toneladas)",
+                "Massa total escavavel do campo gerado. Campos naturais do jogo tem 30 a 90 t; " +
+                "aqui o padrao e menor de proposito: e recompensa, nao jackpot. Tambem zera os " +
+                "recursos bonus que o prefab traria.",
+                "POIs")]
+        [Limit(0.5f, 50f)]
+        public float MeteorFieldCapacityTons { get; set; }
+
+        [JsonProperty]
+        [Option("Notificar novo campo de mineracao",
+                "Mostra um aviso quando um meteoro abatido gera campo. Clicar abre o mapa " +
+                "estelar no campo.",
+                "Notifications")]
+        public bool NotifyNewMiningField { get; set; }
+
+        [JsonProperty]
+        [Option("Prefab forcado do campo",
+                "Id do prefab usado em TODOS os campos de meteoro, ignorando a tabela por tipo " +
+                "de meteoro. Deixe vazio para usar a tabela.",
+                "Debug")]
+        public string MeteorFieldPrefabId { get; set; }
+
+        [JsonProperty]
+        [Option("Foguete minerando não segue a órbita",
+                "Ligado: um foguete parado em cima de um campo de mineração não é arrastado " +
+                "pelo movimento do planeta nem pelo giro do anel. Desligado: acompanha o " +
+                "planeta mesmo minerando.",
+                "Orbita")]
+        public bool IgnoreOrbitWhileMining { get; set; }
+
         [JsonProperty]
         public bool ForceRerollRoutes { get; set; }
 
@@ -178,6 +242,15 @@ namespace StarMapExpanded
             PlanetStepSeconds = 1800;
             PlanetUseUniformDirection = false;
             PlanetUniformDirection = OrbitDirection.Clockwise;
+
+                        FinitePOIs = false;
+            RemoveExhaustedFields = true;
+            SpawnMiningFieldOnKill = false;
+            SpawnChancePercent = 100f;
+            MeteorFieldCapacityTons = 8f;
+            NotifyNewMiningField = true;
+            MeteorFieldPrefabId = "";
+            IgnoreOrbitWhileMining = true;
 
             DebugImpactorEta = 0f;
 

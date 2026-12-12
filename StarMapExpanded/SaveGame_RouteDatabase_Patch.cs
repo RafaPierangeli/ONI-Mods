@@ -19,7 +19,9 @@ namespace StarMapExpanded
                 PlanetMover.OnSaveLoaded();       // novo
                 OrbitMotor.OnSaveLoaded();        // novo
                 PlanetActivityNotifier.OnSaveLoaded();
-                MeteorAlert.OnSaveLoaded(); 
+                MeteorReward.OnSaveLoaded();
+                MeteorAlert.OnSaveLoaded();
+                
                 MeteorSetupDiagnostics.Reset();
 
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX

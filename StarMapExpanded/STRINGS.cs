@@ -57,6 +57,14 @@ namespace StarMapExpanded
 
                         public static LocString METEOR_FALLBACK =
                         "A meteor shower is on its way to a planet.";
+
+                                            public static LocString FIELD_TITLE =
+                        "Mining field detected near {0}";
+
+                    public static LocString FIELD_TOOLTIP =
+                        "<b>{0}</b> was left behind by an intercepted meteor near <b>{1}</b>.\n" +
+                        "Harvestable mass: {2} t.\n" +
+                        "Click to open the star map on the field.";
                 }
 
                 public static class HOVER

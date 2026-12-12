@@ -586,6 +586,8 @@ namespace StarMapExpanded
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel == null) continue;
 
+                if (OrbitMotor.IsBusy(grid, c)) continue;
+
                 AxialI d = sel.GetDestination();
 
                 // (a) mirava a célula do planeta → célula nova.

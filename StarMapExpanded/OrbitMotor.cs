@@ -34,6 +34,66 @@ namespace StarMapExpanded
             LoggedPlanets.Clear();
         }
 
+                /// <summary>
+        /// Foguete ocupado = não orbita e não é arrastado.
+        ///
+        /// Duas condições, ambas verificadas no próprio foguete (nenhuma heurística de célula):
+        ///
+        ///   1) Acoplado a POI — estação, campo de mineração, relicário. Ocupa a camada POI.
+        ///   2) Tags que o JOGO mantém enquanto o estado durar:
+        ///        GameTags.RocketDrilling            — ResourceHarvestModule, no Enter/Exit de
+        ///                                             not_grounded.drilling.
+        ///        GameTags.RocketCollectingResources — RocketModuleHexCellCollector, no
+        ///                                             Toggle("ToggleCollectingTag", ...) de
+        ///                                             space.collecting.
+        ///
+        /// O ponto decisivo é que as duas tags são removidas SOZINHAS quando o estado acaba.
+        /// Era o que faltava: a versão por "existe algo na célula" travava para sempre, porque
+        /// RocketModuleHexCellCollector.RefreshHexCellInventoryChangeCallbacks cria
+        /// StarmapHexCellInventory em cada célula visitada e nunca o destrói.
+        /// </summary>
+        internal static bool IsBusy(ClusterGrid grid, Clustercraft c)
+        {
+            string ignored;
+            return IsBusy(grid, c, out ignored);
+        }
+
+        internal static bool IsBusy(ClusterGrid grid, Clustercraft c, out string reason)
+        {
+            reason = null;
+
+            if (grid == null || c.IsNullOrDestroyed()) return false;
+
+            ModOptions cfg = ModSettings.Current;
+            if (cfg == null || !cfg.IgnoreOrbitWhileMining) return false;
+
+            // ---- 1) Acoplado a algo do mapa ----
+            if (grid.GetVisibleEntityOfLayerAtCell(c.Location, EntityLayer.POI) != null)
+            {
+                reason = "acoplado a POI";
+                return true;
+            }
+
+            // ---- 2) Trabalhando: tags do próprio foguete ----
+            KPrefabID kpid = c.GetComponent<KPrefabID>();
+            if (kpid != null)
+            {
+                if (kpid.HasTag(GameTags.RocketDrilling))
+                {
+                    reason = "perfurando";
+                    return true;
+                }
+
+                if (kpid.HasTag(GameTags.RocketCollectingResources))
+                {
+                    reason = "colhendo";
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public static void Tick(Clustercraft craft, float dt)
         {
             if (craft.IsNullOrDestroyed()) return;
@@ -72,14 +132,11 @@ namespace StarMapExpanded
                 return;
             }
 
-            // Portão 2: precisa de planeta numa vizinha VINCULADO.
-
-            // // Em OrbitMotor.Tick, Portão 2, antes de adotar:
-            // // Uma estação espacial ocupa a camada POI. Foguete em célula com POI está
-            // // acoplado a algo do mapa (estação, artefato) — não é órbita de planeta.
-            if (grid.GetVisibleEntityOfLayerAtCell(craft.Location, EntityLayer.POI) != null)
+            // Portão 2: ocupado (acoplado, perfurando ou colhendo) não orbita.
+            string busy;
+            if (IsBusy(grid, craft, out busy))
             {
-                Diag(st, craft, "acoplado em POI", dt);
+                Diag(st, craft, "parado: " + busy, dt);
                 return;
             }
 
@@ -115,6 +172,8 @@ namespace StarMapExpanded
 
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel == null) continue;
+
+                if (IsBusy(grid, c)) continue;
 
                 AxialI loc = c.Location;
                 bool parked = (loc == sel.GetDestination());
@@ -246,6 +305,7 @@ namespace StarMapExpanded
 
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel == null) continue;
+                if (IsBusy(grid, c)) continue;
                 if (c.Location != sel.GetDestination()) continue;              // viajando
                 if (AxialUtil.GetDistance(c.Location, po.Center) != 1) continue; // fora do anel
 

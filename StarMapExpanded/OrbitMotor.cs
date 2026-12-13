@@ -58,6 +58,43 @@ namespace StarMapExpanded
             return IsBusy(grid, c, out ignored);
         }
 
+        // internal static bool IsBusy(ClusterGrid grid, Clustercraft c, out string reason)
+        // {
+        //     reason = null;
+
+        //     if (grid == null || c.IsNullOrDestroyed()) return false;
+
+        //     ModOptions cfg = ModSettings.Current;
+        //     if (cfg == null || !cfg.IgnoreOrbitWhileMining) return false;
+
+        //     // ---- 1) Acoplado a algo do mapa ----
+        //     if (grid.GetVisibleEntityOfLayerAtCell(c.Location, EntityLayer.POI) != null)
+        //     {
+        //         reason = "acoplado a POI";
+        //         return true;
+        //     }
+
+        //     // ---- 2) Trabalhando: tags do próprio foguete ----
+        //     KPrefabID kpid = c.GetComponent<KPrefabID>();
+        //     if (kpid != null)
+        //     {
+        //         if (kpid.HasTag(GameTags.RocketDrilling))
+        //         {
+        //             reason = "perfurando";
+        //             return true;
+        //         }
+
+        //         if (kpid.HasTag(GameTags.RocketCollectingResources))
+        //         {
+        //             reason = "colhendo";
+        //             return true;
+        //         }
+        //     }
+
+        //     return false;
+        // }
+
+
         internal static bool IsBusy(ClusterGrid grid, Clustercraft c, out string reason)
         {
             reason = null;
@@ -65,12 +102,22 @@ namespace StarMapExpanded
             if (grid == null || c.IsNullOrDestroyed()) return false;
 
             ModOptions cfg = ModSettings.Current;
-            if (cfg == null || !cfg.IgnoreOrbitWhileMining) return false;
+            if (cfg == null) return false;
+
+            // ---- Quem está pedindo o bloqueio? ----
+            //   config ligada  -> vale para todos os foguetes
+            //   config desligada -> só vale para quem tem o módulo de ancoragem
+            bool byConfig = cfg.IgnoreOrbitWhileMining;
+            bool byModule = OrbitAnchorModule.AnyOn(c);
+
+            if (!byConfig && !byModule) return false;
+
+            string via = byConfig ? "config" : "modulo";
 
             // ---- 1) Acoplado a algo do mapa ----
             if (grid.GetVisibleEntityOfLayerAtCell(c.Location, EntityLayer.POI) != null)
             {
-                reason = "acoplado a POI";
+                reason = "acoplado a POI (" + via + ")";
                 return true;
             }
 
@@ -80,20 +127,20 @@ namespace StarMapExpanded
             {
                 if (kpid.HasTag(GameTags.RocketDrilling))
                 {
-                    reason = "perfurando";
+                    reason = "perfurando (" + via + ")";
                     return true;
                 }
 
                 if (kpid.HasTag(GameTags.RocketCollectingResources))
                 {
-                    reason = "colhendo";
+                    reason = "colhendo (" + via + ")";
                     return true;
                 }
             }
 
             return false;
         }
-
+        
         public static void Tick(Clustercraft craft, float dt)
         {
             if (craft.IsNullOrDestroyed()) return;

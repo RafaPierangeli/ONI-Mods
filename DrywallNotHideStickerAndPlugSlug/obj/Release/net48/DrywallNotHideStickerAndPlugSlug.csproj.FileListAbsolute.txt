@@ -7,3 +7,13 @@ C:\Users\rafae\Codigos Mods Oxygen Not Included\DrywallNotHideStickerAndPlugSlug
 C:\Users\rafae\Codigos Mods Oxygen Not Included\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.csproj.CoreCompileInputs.cache
 C:\Users\rafae\Codigos Mods Oxygen Not Included\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.dll
 C:\Users\rafae\Codigos Mods Oxygen Not Included\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.pdb
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\bin\Release\net48\DrywallNotHideStickerAndPlugSlug.dll
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\bin\Release\net48\DrywallNotHideStickerAndPlugSlug.pdb
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.csproj.AssemblyReference.cache
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.AssemblyInfoInputs.cache
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.AssemblyInfo.cs
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.csproj.CoreCompileInputs.cache
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.sourcelink.json
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.dll
+C:\Users\rafae\ONI-Mods\DrywallNotHideStickerAndPlugSlug\obj\Release\net48\DrywallNotHideStickerAndPlugSlug.pdb

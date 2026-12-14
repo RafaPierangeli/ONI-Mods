@@ -19,7 +19,7 @@ namespace DrywallNotHideStickerAndPlugSlug
 
 			public static void Postfix(BuildingDef __result)
 			{
-				__result.SceneLayer = Grid.SceneLayer.LogicGatesFront;
+				__result.SceneLayer = Grid.SceneLayer.InteriorWall;
 			}
 		}
 
@@ -40,7 +40,7 @@ namespace DrywallNotHideStickerAndPlugSlug
 
 			public static void Postfix(BuildingDef __result)
 			{
-				__result.SceneLayer = Grid.SceneLayer.LogicGatesFront;
+				__result.SceneLayer = Grid.SceneLayer.InteriorWall;
 			}
 		}
 

@@ -27,7 +27,7 @@ namespace StarMapExpanded
         private const string TemplateId = "dlc4::poi/asteroid_impacts/potato_large";
 
         /// <summary>Temperatura do material gerado, em °C.</summary>
-        private const float ImpactTemperatureC = 500f;
+        //private const float ImpactTemperatureC = 500f;
 
         /// <summary>Duração da queda visual, em segundos. Pausa do jogo não conta.</summary>
         private const float DescentSeconds = 8f;
@@ -60,10 +60,11 @@ namespace StarMapExpanded
 
             InProgress = true;
 
-            UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                        UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                 + "[MINI] cratera iniciada world=" + worldId
                 + " centro=(" + plan.Centre.x + "," + plan.Centre.y + ")"
                 + " raio=" + radiusCells
+                + " temp=" + (plan.Cells.Count > 0 ? (plan.Cells[0].temperature - 273.15f).ToString("0") : "?") + "C"
                 + " celulas=" + plan.Cells.Count);
 
             SaveGame.Instance.StartCoroutine(Execute(plan));
@@ -221,18 +222,38 @@ namespace StarMapExpanded
             if (sprite == null)
                 throw new InvalidOperationException("sprite Demolior_final_broken ausente");
 
+            // Extensão vertical do sprite: garante que a base do impactor caiba no mundo.
             int bottomExtent = Math.Max(radiusCells,
                 Mathf.CeilToInt((float)radiusCells * sprite.texture.height /
                                 sprite.texture.width));
 
-            int minY = world.WorldSize.y / 2 + 20 + bottomExtent;   // nunca atinge o nucleo
-            int maxY = world.WorldSize.y - bottomExtent;
+            int worldH = world.WorldSize.y;
+            int worldW = world.WorldSize.x;
+
+            // Banda ideal do mod de referência: metade superior, nunca o núcleo.
+            int minY = worldH / 2 + 20 + bottomExtent;
+            int maxY = worldH - bottomExtent;
+
+            // MUNDO BAIXO: a banda pode ficar vazia. Antes isso lançava exceção e o impacto
+            // simplesmente não acontecia — a cratera no céu ou inexistente em mundos menores.
+            // Agora degrada para a melhor banda possível em vez de abortar.
+            if (minY >= maxY)
+            {
+                minY = Mathf.Max(radiusCells + 1, worldH / 2);
+                maxY = Mathf.Max(minY + 1, worldH - Mathf.Max(radiusCells, worldH / 8));
+
+                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+                    + "[MINI] mundo baixo (h=" + worldH + "); banda da cratera ajustada para "
+                    + minY + ".." + maxY);
+            }
+
             int minX = radiusCells;
-            int maxX = world.WorldSize.x - radiusCells;
+            int maxX = worldW - radiusCells;
 
             if (minX >= maxX || minY >= maxY)
                 throw new InvalidOperationException(
-                    "raio " + radiusCells + " nao cabe neste mundo");
+                    "mundo " + worldId + " nao comporta raio " + radiusCells
+                    + " (w=" + worldW + " h=" + worldH + ")");
 
             int localX = UnityEngine.Random.Range(minX, maxX);
             int localY = UnityEngine.Random.Range(minY, maxY);
@@ -256,7 +277,7 @@ namespace StarMapExpanded
             };
 
             float scale = (float)Math.Max(bounds.width, bounds.height) / (2f * radiusCells);
-            float tempK = ImpactTemperatureC + 273.15f;
+            float tempK = PickTemperatureK();
 
             for (int i = -radiusCells; i <= radiusCells; i++)
             {
@@ -313,6 +334,16 @@ namespace StarMapExpanded
                 throw new InvalidOperationException("nenhuma celula valida no raio");
 
             return plan;
+        }
+        private static float PickTemperatureK()
+        {
+            ModOptions cfg = ModSettings.Current;
+            float min = cfg != null ? cfg.MiniDemoliorImpactTempMinC : 150f;
+            float max = cfg != null ? cfg.MiniDemoliorImpactTempMaxC : 650f;
+
+            if (max < min) max = min;
+
+            return UnityEngine.Random.Range(min, max) + 273.15f;
         }
 
         /// <summary>

@@ -5,17 +5,6 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Impactor de vida aleatória. Reaproveita LargeImpactorStatus + ClusterMapLargeImpactor do
-    /// jogo, então o míssil vanilla o reconhece e o abate sem código nosso.
-    ///
-    /// IDENTIFICAÇÃO: por componente, não por eventID — mexer no eventID ganharia risco sem
-    /// ganhar nada, e o mod de referência usa "LargeImpactor" e funciona.
-    ///
-    /// NAVEGAÇÃO: não há componente próprio de retarget. ImpactorNavigator.OnPlanetMoved
-    /// já varre por GetSMI<ClusterMapLargeImpactor.Instance> e cobre o nosso de graça.
-    /// NÃO chamar Setup() diretamente aqui: ele revela o path inteiro no mapa estelar.
-    /// </summary>
     public sealed class MiniDemolior : KMonoBehaviour, ISim1000ms
     {
         private static readonly List<MiniDemolior> All = new List<MiniDemolior>(8);
@@ -46,10 +35,6 @@ namespace StarMapExpanded
             return All.Count;
         }
 
-        /// <summary>
-        /// Impactor do jogo (ou de outro mod) em voo. Varredura por cellContents, igual ao
-        /// ImpactorNavigator: não depende de saber em qual EntityLayer o impactor vive.
-        /// </summary>
         internal static int CountVanilla(ClusterGrid grid)
         {
             if (grid == null) return 0;
@@ -77,15 +62,23 @@ namespace StarMapExpanded
         // ==================================================================
         // Chegada
         // ==================================================================
-
+                /// <summary>
+        /// Chegada = estar NA CÉLULA DO PLANETA. Adjacência (o anel) NÃO conta.
+        ///
+        /// O vanilla não usa relógio para isso: a única saída de 'traveling' é
+        ///     EventTransition(GameHashes.ClusterDestinationReached, this.arrived)
+        /// e o destino do impactor é a própria célula do planetoide (Setup: SetDestination(location)).
+        /// O anel é passagem; a célula do planeta é o destino.
+        ///
+        /// As três regras que você descreveu, todas consequência desta igualdade:
+        ///   adjacente + planeta parado        -> não cai; segue e entra na célula do planeta
+        ///   adjacente + planeta se afasta     -> não cai; o path cresce e ele ganha respiro
+        ///   adjacente + planeta avança sobre  -> Location == planet.Location -> CAI
+        /// </summary>
         public bool CanArrive()
         {
             ClusterMapLargeImpactor.Instance smi = gameObject.GetSMI<ClusterMapLargeImpactor.Instance>();
             if (smi == null || smi.World_Destination == null) return false;
-
-            // Fonte única do prazo: smi.ArrivalTime, que o ImpactorNavigator também ajusta
-            // quando o path cresce. Duplicar em campo próprio dessincronizaria.
-            if (GameUtil.GetCurrentTimeInCycles() * 600f < smi.ArrivalTime) return false;
 
             ClusterGridEntity planet = smi.World_Destination.GetComponent<ClusterGridEntity>();
             if (planet == null) return false;
@@ -93,8 +86,7 @@ namespace StarMapExpanded
             ClusterGridEntity self = GetComponent<ClusterGridEntity>();
             if (self == null) return false;
 
-            // Adjacência, não igualdade: o planeta pode ter se movido depois do Setup original.
-            return ClusterGrid.Instance.IsInRange(self.Location, planet.Location, 1);
+            return self.Location == planet.Location;
         }
 
         // ==================================================================
@@ -179,10 +171,6 @@ namespace StarMapExpanded
             }
         }
 
-        /// <summary>
-        /// Alvo válido: não-interior E com célula revelada no mapa estelar. É o critério do
-        /// jogador — enquanto não chegou na órbita do planeta, ele não está revelado e não é alvo.
-        /// </summary>
         private static WorldContainer PickTargetWorld()
         {
             List<WorldContainer> pool = new List<WorldContainer>(4);

@@ -43,6 +43,7 @@ namespace StarMapExpanded
             rerolledThisSession = false;
             warnedNoDb = false;
             appliedDebugEta = -1f;
+            MiniDemoliorImpact.ResetState();
         }
 
         public static void Tick()

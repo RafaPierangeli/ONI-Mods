@@ -4,6 +4,17 @@ using HarmonyLib;
 namespace StarMapExpanded
 {
 
+    public sealed class MeteorRewardTicker : KMonoBehaviour, ISim1000ms
+    {
+        public void Sim1000ms(float dt)
+        {
+            ClusterGrid grid = ClusterGrid.Instance;
+            if (grid == null) return;
+
+            MeteorReward.Audit(grid);
+        }
+    }
+
     [HarmonyPatch(typeof(SaveGame), "OnPrefabInit")]
     internal static class SaveGame_RouteDatabase_Patch
     {
@@ -14,6 +25,7 @@ namespace StarMapExpanded
             try
             {
                 __instance.gameObject.AddOrGet<PlanetRouteDatabase>();
+                __instance.gameObject.AddOrGet<MeteorRewardTicker>();
                 MeteorNavigator.OnSaveLoaded();
                 PayloadNavigator.OnSaveLoaded();
                 PlanetMover.OnSaveLoaded();       // novo

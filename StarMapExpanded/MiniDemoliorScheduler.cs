@@ -17,26 +17,36 @@ namespace StarMapExpanded
         [Serialize] private int lastRolledCycle = -1;
         [Serialize] private int spawnedTotal;
 
+        [Serialize] private float nextRollAt = -1f;
+        //[Serialize] private int spawnedTotal;
+
         public void Sim1000ms(float dt)
         {
             ModOptions cfg = ModSettings.Current;
             if (cfg == null || !cfg.EnableMiniDemolior) return;
 
-            int cycle = (int)GameUtil.GetCurrentTimeInCycles();
-            if (cycle == lastRolledCycle) return;
-            lastRolledCycle = cycle;
+            float now = GameUtil.GetCurrentTimeInCycles() * 600f;
 
-            // Carência como limiar, não como timer: mudar a opção no menu vale na hora,
-            // sem reiniciar contagem e sem estado extra para serializar.
-            if (cycle < cfg.MiniDemoliorGraceCycles) return;
+            // Fase aleatória: o primeiro sorteio cai num segundo qualquer do ciclo, não no
+            // início. Antes, todos os spawns aconteciam no mesmo instante do ciclo — o que
+            // também fazia vários impactores partirem juntos da borda.
+            if (nextRollAt < 0f)
+            {
+                nextRollAt = now + UnityEngine.Random.Range(0f, 600f);
+                return;
+            }
+
+            if (now < nextRollAt) return;
+
+            nextRollAt = now + 600f;
+
+            if (GameUtil.GetCurrentTimeInCycles() < cfg.MiniDemoliorGraceCycles) return;
 
             ClusterGrid grid = ClusterGrid.Instance;
             if (grid == null) return;
 
-            // Demolidor do jogo em voo bloqueia, independentemente da carência.
             if (MiniDemolior.CountVanilla(grid) > 0) return;
             if (MiniDemolior.CountActive() >= cfg.MiniDemoliorMaxSimultaneous) return;
-
             if (cfg.MiniDemoliorChancePercent <= 0f) return;
 
             if (UnityEngine.Random.Range(0f, 100f) >= cfg.MiniDemoliorChancePercent) return;
@@ -46,8 +56,8 @@ namespace StarMapExpanded
             {
                 spawnedTotal++;
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-                    + "[MINI] criado no ciclo " + cycle + " | " + detail
-                    + " | total=" + spawnedTotal);
+                    + "[MINI] criado | ciclo " + GameUtil.GetCurrentTimeInCycles().ToString("0.00")
+                    + " | " + detail + " | total=" + spawnedTotal);
             }
             else if (OrbitMotor.Diagnostics)
             {

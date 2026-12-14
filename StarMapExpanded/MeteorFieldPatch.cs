@@ -64,7 +64,9 @@ namespace StarMapExpanded
 
             if (!HarvestablePOIStates_RechargePOI_Patch.IsMeteorField(__instance)) return;
 
-            float capKg = Mathf.Max(0.5f, cfg.MeteorFieldCapacityTons) * 1000f;
+            // Teto do PROPRIO campo quando conhecido; so cai no config como fallback.
+            float capKg = MeteorReward.ForcedCapOf(__instance);
+            if (capKg <= 0f) capKg = Mathf.Max(0.5f, cfg.MeteorFieldCapacityTons) * 1000f;
 
             if (__instance.poiCapacity > capKg) __instance.poiCapacity = capKg;
         }

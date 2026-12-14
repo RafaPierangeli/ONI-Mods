@@ -5,28 +5,7 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Campos de mineracao gerados por meteoro abatido.
-    ///
-    /// TRES COISAS QUE O PRINT DE JOGO OBRIGOU A MUDAR:
-    ///
-    /// 1) O PREFAB TRAZ BRINDE. HarvestablePOIConfig.CreateHarvestablePOI monta um
-    ///    ClusterGridOneTimeResourceSpawner a partir de initialDataBanks e
-    ///    initialLiberatedResources. No DLC4ImpactorDebrisField1 isso e 50 databanks +
-    ///    10,7 t de iridio + 10,1 t de ouro, INDEPENDENTE do poiCapacity. Sem zerar, todo
-    ///    campo de meteoro e um jackpot e o config de capacidade nao significa nada.
-    ///
-    /// 2) poiCapacity E EM KG. O campo antigo "MeteorFieldCapacity" era lido como tonelada
-    ///    por engano: 50 significava 50 kg. Agora o config e explicito em toneladas e a
-    ///    conversao acontece aqui.
-    ///
-    /// 3) O TIPO DO METEORO ESCOLHE O CAMPO. MeteorFieldMap faz o sorteio ponderado
-    ///    (ouro -> GildedAsteroidField 70% / ImpactorDebris 30%, etc).
-    ///
-    /// CICLO DE VIDA (ClusterGridEntity.cs):
-    ///   KInstantiate -> Init(cell) -> SetActive(true) [OnSpawn -> RegisterEntity] -> ajustar
-    ///   KDestroyGameObject -> OnCleanUp -> UnregisterEntity
-    /// </summary>
+
     [HarmonyPatch(typeof(ClusterMapMeteorShower), "HandleDestruction")]
     internal static class ClusterMapMeteorShower_HandleDestruction_Patch
     {
@@ -39,7 +18,10 @@ namespace StarMapExpanded
     internal static class MeteorReward
     {
         private const float EmptyThresholdKg = 0.5f;
-        private const float EmptyGraceSeconds = 8f;
+        // private const float EmptyGraceSeconds = 8f;
+
+        private const float EmptyGraceSeconds = 1f;          // era 8
+        private const float MaxEmptyWithCraftSeconds = 20f;  // teto absoluto
         private const float RegisterGraceSeconds = 1.5f;
         private const float DiscoverInterval = 5f;
         private const int MaxRegistrationTries = 6;
@@ -414,7 +396,10 @@ namespace StarMapExpanded
                 if (f.EmptySince < 0f) f.EmptySince = now;
                 if (now - f.EmptySince < EmptyGraceSeconds) continue;
 
-                if (HasCraftAt(f.Cell)) continue;
+                // Foguete na célula não trava a remoção para sempre: os modulos de mineracao
+                // reconsultam GetPOIAtCurrentLocation() a cada update, entao destruir com
+                // nave presente e seguro. Guarda apenas como curto adiamento.
+                if (HasCraftAt(f.Cell) && now - f.EmptySince < MaxEmptyWithCraftSeconds) continue;
 
                 scratch.Add(kv.Key);
 
@@ -429,6 +414,7 @@ namespace StarMapExpanded
                 Field f;
                 if (tracked.TryGetValue(scratch[i], out f) && f != null && f.Go != null)
                 {
+                    MeteorReward.ForgetCap(f.Ent.GetSMI<HarvestablePOIStates.Instance>());
                     Util.KDestroyGameObject(f.Go);
                     if (f.EmptySince >= 0f) removedThisSession++;
                 }
@@ -555,21 +541,78 @@ namespace StarMapExpanded
             return false;
         }
 
+        // private static void ApplyCapacity(HarvestablePOIStates.Instance poi, float capKg)
+        // {
+        //     if (poi.configuration != null)
+        //     {
+        //         float max = poi.configuration.GetMaxCapacity();   // forca Init()
+
+        //         if (TotalCapacityField != null && max > capKg)
+        //             TotalCapacityField.SetValue(poi.configuration, capKg);
+        //         else if (TotalCapacityField == null)
+        //             UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+        //                 + "[REWARD] poiTotalCapacity inacessivel; hover mostra teto natural, "
+        //                 + "mas o clamp mantem o campo finito.");
+        //     }
+
+        //     poi.poiCapacity = capKg;
+        // }
+
+                /// <summary>
+        /// Capacidade imposta no spawn, por InstanceID da SMI.
+        ///
+        /// NECESSÁRIO PORQUE O POSTFIX DE DeltaPOICapacity CLAMPA PELO CONFIG ATUAL:
+        /// o mini-demolidor spawna com cap = MeteorFieldCapacityTons * 2. Sem este registro,
+        /// a primeira mineragem reduziria o campo ao valor do config (×1), desfazendo o bônus.
+        /// </summary>
+        private static readonly Dictionary<int, float> forcedCaps = new Dictionary<int, float>(8);
+
+        internal static float ForcedCapOf(HarvestablePOIStates.Instance poi)
+        {
+            if (poi == null || poi.gameObject == null) return -1f;
+
+            float cap;
+            if (forcedCaps.TryGetValue(poi.gameObject.GetInstanceID(), out cap)) return cap;
+            return -1f;
+        }
+
+        internal static void ForgetCap(HarvestablePOIStates.Instance poi)
+        {
+            if (poi == null || poi.gameObject == null) return;
+            forcedCaps.Remove(poi.gameObject.GetInstanceID());
+        }
+
         private static void ApplyCapacity(HarvestablePOIStates.Instance poi, float capKg)
         {
+            if (poi == null) return;
+
             if (poi.configuration != null)
             {
-                float max = poi.configuration.GetMaxCapacity();   // forca Init()
+                float natural = poi.configuration.GetMaxCapacity();   // forca Init()
 
-                if (TotalCapacityField != null && max > capKg)
+                // SEM a condição "max > capKg": ela deixava o valor natural quando o prefab
+                // tinha teto menor que o nosso, e era o caso do texto dizendo 21.3 t com
+                // poiCapacity em 1 t. Escrevemos sempre.
+                if (TotalCapacityField != null)
+                {
                     TotalCapacityField.SetValue(poi.configuration, capKg);
-                else if (TotalCapacityField == null)
+                }
+                else
+                {
                     UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                        + "[REWARD] poiTotalCapacity inacessivel; hover mostra teto natural, "
-                        + "mas o clamp mantem o campo finito.");
+                        + "[REWARD] poiTotalCapacity inacessivel; o texto do card pode mostrar "
+                        + "o teto natural do prefab (" + natural.ToString("0.#") + " kg).");
+                }
             }
 
             poi.poiCapacity = capKg;
+            forcedCaps[poi.gameObject.GetInstanceID()] = capKg;
+
+            UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                + "[REWARD] capacidade aplicada: poiCapacity=" + poi.poiCapacity.ToString("0")
+                + " kg | GetMaxCapacity="
+                + (poi.configuration != null ? poi.configuration.GetMaxCapacity().ToString("0") : "?")
+                + " kg | pedido=" + capKg.ToString("0") + " kg");
         }
 
         private static bool IsOnCell(ClusterGrid grid, AxialI cell, ClusterGridEntity target)

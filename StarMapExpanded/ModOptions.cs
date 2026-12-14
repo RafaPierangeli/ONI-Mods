@@ -33,8 +33,8 @@ namespace StarMapExpanded
                 [Option("Segundos por volta",
                         "Tempo para o foguete dar uma volta completa no anel (6 celulas). " +
                         "So vale quando 'Usar a mesma velocidade' esta ligado.",
-                        "Orbita")]
-                [Limit(60, 1800)]
+                        "Orbita",Format = "F0")]
+                [Limit(60, 1800, 1f)]
                 public float UniformSecondsPerOrbit { get; set; }
 
                 [JsonProperty]
@@ -70,8 +70,8 @@ namespace StarMapExpanded
                 [Option("Segundos por passo do planeta",
                         "Intervalo entre cada celula que o planeta anda. 1800 = 3 ciclos. " +
                         "So vale quando 'Mesma velocidade para todos os planetas' esta ligado.",
-                        "Planetas")]
-                [Limit(10, 7200)]
+                        "Planetas",Format = "F0")]
+                [Limit(10, 7200, 1f)]
                 public int PlanetStepSeconds { get; set; }
 
                 [JsonProperty]
@@ -93,8 +93,8 @@ namespace StarMapExpanded
                 [Option("Debug: ETA do demolidor (s)",
                         "Somente para teste. Maior que 0 aplica esta ETA ao demolidor em voo no " +
                         "proximo segundo. Mude o valor para disparar de novo. 0 = desligado.",
-                        "Debug")]
-                [Limit(0, 6000)]
+                        "Debug", Format = "F0")]
+                [Limit(0, 6000, 1f)]
                 public float DebugImpactorEta { get; set; }
 
                 [JsonProperty]
@@ -108,8 +108,8 @@ namespace StarMapExpanded
                 [Option("Idle notification delay (s)",
                         "Quanto tempo o foguete precisa ficar parado antes do aviso. " +
                         "Evita avisar durante manobras curtas.",
-                        "Notifications")]
-                [Limit(4f, 120f)]
+                        "Notifications",Format = "F0")]
+                [Limit(4f, 120f, 1f)]
                 public float IdleNotifySeconds { get; set; }
 
                 [JsonProperty]
@@ -130,8 +130,8 @@ namespace StarMapExpanded
                 [Option("Planet notification cooldown (s)",
                         "Minimum seconds between two notifications of the same type for the same " +
                         "planet. 0 = notify every event.",
-                        "Notifications")]
-                [Limit(0f, 300f)]
+                        "Notifications", Format = "F0")]
+                [Limit(0f, 300f, 1f)]
                 public float PlanetNotifyCooldownSeconds { get; set; }
 
                 [JsonProperty]
@@ -144,8 +144,8 @@ namespace StarMapExpanded
                 [JsonProperty]
                 [Option("Meteor alert lead time (s)",
                         "How many seconds before impact the alert appears.",
-                        "Notifications")]
-                [Limit(10f, 600f)]
+                        "Notifications", Format = "F0")]
+                [Limit(10f, 600f, 1f)]
                 public float MeteorAlertSeconds { get; set; }
 
                 // ---------------- Avancado (nao aparece no menu) ----------------
@@ -190,8 +190,8 @@ namespace StarMapExpanded
                 [Option("Chance de gerar campo (%)",
                         "Probabilidade de um meteoro abatido deixar campo. 100 = sempre, 0 = nunca. " +
                         "O sorteio acontece no momento do abate.",
-                        "POIs")]
-                [Limit(0f, 100f)]
+                        "POIs", Format = "F0")]
+                [Limit(0f, 100f, 1f)]
                 public float SpawnChancePercent { get; set; }
 
                 [JsonProperty]
@@ -199,8 +199,8 @@ namespace StarMapExpanded
                         "Massa total escavavel do campo gerado. Campos naturais do jogo tem 30 a 90 t; " +
                         "aqui o padrao e menor de proposito: e recompensa, nao jackpot. Tambem zera os " +
                         "recursos bonus que o prefab traria.",
-                        "POIs")]
-                [Limit(0.5f, 50f)]
+                        "POIs", Format = "F0")]
+                [Limit(0.5f, 50f, 1f)]
                 public float MeteorFieldCapacityTons { get; set; }
 
                 [JsonProperty]
@@ -238,8 +238,8 @@ namespace StarMapExpanded
                 [Option("Chance por ciclo (%)",
                         "Probabilidade de tentar um lancamento a cada ciclo. 1 = cerca de um a cada " +
                         "100 ciclos. 0 = desligado. O sorteio e feito uma vez por ciclo, nunca por segundo.",
-                        "Mini Demolidor")]
-                [Limit(0f, 100f)]
+                        "Mini Demolidor", Format = "F0")]
+                [Limit(0f, 100f, 1f)]
                 public float MiniDemoliorChancePercent { get; set; }
 
                 [JsonProperty]
@@ -268,6 +268,21 @@ namespace StarMapExpanded
                 public int MiniDemoliorImpactRadius { get; set; }
 
                 [JsonProperty]
+                [Option("Temperatura minima da cratera (C)",
+                "Piso da temperatura do material gerado. Valores altos podem virar magma e " +
+                "escapar do controle. Cada impacto sorteia um valor entre o minimo e o maximo.",
+                "Mini Demolidor", Format = "F2")]
+                [Limit(-50f, 1000f)]
+                public float MiniDemoliorImpactTempMinC { get; set; }
+
+                [JsonProperty]
+                [Option("Temperatura maxima da cratera (C)",
+                        "Teto da temperatura do material gerado.",
+                        "Mini Demolidor", Format = "F2")]
+                [Limit(500f, 2500f)]
+                public float MiniDemoliorImpactTempMaxC { get; set; }
+
+                [JsonProperty]
                 public bool ForceRerollRoutes { get; set; }
 
 
@@ -287,28 +302,30 @@ namespace StarMapExpanded
 
                         FinitePOIs = false;
                         RemoveExhaustedFields = true;
-                        SpawnMiningFieldOnKill = false;
-                        SpawnChancePercent = 100f;
+                        SpawnMiningFieldOnKill = true;
+                        SpawnChancePercent = 50f;
                         MeteorFieldCapacityTons = 8f;
                         NotifyNewMiningField = true;
                         MeteorFieldPrefabId = "";
-                        IgnoreOrbitWhileMining = true;
+                        IgnoreOrbitWhileMining = false;
 
                         EnableMiniDemolior = true;
                         MiniDemoliorChancePercent = 1f;
                         MiniDemoliorMaxSimultaneous = 2;
-                        MiniDemoliorGraceCycles = 50;
+                        MiniDemoliorGraceCycles = 100;
                         MiniDemoliorImpactRadius = 10;
+                        MiniDemoliorImpactTempMinC = 150f;
+                        MiniDemoliorImpactTempMaxC = 2000f;
 
                         DebugImpactorEta = 0f;
 
                         NotifyIdleRockets = true;
-                        IdleNotifySeconds = 15f;
+                        IdleNotifySeconds = 10f;
                         NotifyPlanetMoved = true;
                         NotifyOrbitRotated = true;
                         PlanetNotifyCooldownSeconds = 0f;
                         NotifyMeteorShowers = true;
-                        MeteorAlertSeconds = 60f;
+                        MeteorAlertSeconds = 300f;
 
                         PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();
                         PlanetMotions = new Dictionary<string, PlanetMotionOverride>();

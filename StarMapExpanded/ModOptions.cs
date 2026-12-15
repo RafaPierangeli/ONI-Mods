@@ -17,273 +17,243 @@ namespace StarMapExpanded
                 // ---------------- Foguetes ----------------
 
                 [JsonProperty]
-                [Option("Orbita dos foguetes",
-                        "Ligado: o foguete parado no anel de um planeta gira em volta dele.",
-                        "Orbita")]
-                public bool EnableOrbit { get; set; }
+        [Option("MODSTRINGS.MODOPTIONS.ORBITA.ENABLE_ORBIT_TITLE",
+                "MODSTRINGS.MODOPTIONS.ORBITA.ENABLE_ORBIT_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+        public bool EnableOrbit { get; set; }
 
-                [JsonProperty]
-                [Option("Usar a mesma velocidade para todos",
-                        "Ligado: todos os planetas usam a velocidade abaixo. Desligado: cada planeta " +
-                        "recebe uma velocidade propria, sempre a mesma em qualquer save.",
-                        "Orbita")]
-                public bool UseUniformSpeed { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_SPEED_TITLE",
+                "MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_SPEED_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+        public bool UseUniformSpeed { get; set; }
 
-                [JsonProperty]
-                [Option("Segundos por volta",
-                        "Tempo para o foguete dar uma volta completa no anel (6 celulas). " +
-                        "So vale quando 'Usar a mesma velocidade' esta ligado.",
-                        "Orbita",Format = "F0")]
-                [Limit(60, 1800, 1f)]
-                public float UniformSecondsPerOrbit { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.ORBITA.SECONDS_PER_ORBIT_TITLE",
+                "MODSTRINGS.MODOPTIONS.ORBITA.SECONDS_PER_ORBIT_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY", Format = "F0")]
+        [Limit(60, 1800, 1f)]
+        public float UniformSecondsPerOrbit { get; set; }
 
-                [JsonProperty]
-                [Option("Usar o mesmo sentido para todos",
-                        "Ligado: todos giram no sentido abaixo. Desligado: cada planeta recebe um " +
-                        "sentido proprio, sempre o mesmo em qualquer save.",
-                        "Orbita")]
-                public bool UseUniformDirection { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_DIRECTION_TITLE",
+                "MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_DIRECTION_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+        public bool UseUniformDirection { get; set; }
 
-                [JsonProperty]
-                [Option("Sentido do giro",
-                        "So vale quando 'Usar o mesmo sentido' esta ligado.",
-                        "Orbita")]
-                public OrbitDirection UniformDirection { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.ORBITA.DIRECTION_TITLE",
+                "MODSTRINGS.MODOPTIONS.ORBITA.DIRECTION_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+        public OrbitDirection UniformDirection { get; set; }
 
-                // ---------------- Planetas ----------------
+        // ---------------- Planetas ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.ENABLE_MOTION_TITLE",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.ENABLE_MOTION_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+        public bool EnablePlanetMotion { get; set; }
 
-                [JsonProperty]
-                [Option("Planetas em movimento",
-                        "Ligado: os planetas se deslocam lentamente pelo mapa estelar, levando " +
-                        "consigo os foguetes em orbita. Desligado: planetas ficam parados.",
-                        "Planetas")]
-                public bool EnablePlanetMotion { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TITLE",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+        public bool PlanetUseUniformSpeed { get; set; }
 
-                [JsonProperty]
-                [Option("Mesma velocidade para todos os planetas",
-                        "Ligado: todos usam 'Segundos por passo do planeta'. Desligado: cada planeta " +
-                        "recebe um tempo proprio, sempre o mesmo em qualquer save.",
-                        "Planetas")]
-                public bool PlanetUseUniformSpeed { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.STEP_SECONDS_TITLE",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.STEP_SECONDS_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY", Format = "F0")]
+        [Limit(10, 7200, 1f)]
+        public int PlanetStepSeconds { get; set; }
 
-                [JsonProperty]
-                [Option("Segundos por passo do planeta",
-                        "Intervalo entre cada celula que o planeta anda. 1800 = 3 ciclos. " +
-                        "So vale quando 'Mesma velocidade para todos os planetas' esta ligado.",
-                        "Planetas",Format = "F0")]
-                [Limit(10, 7200, 1f)]
-                public int PlanetStepSeconds { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_DIRECTION_TITLE",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_DIRECTION_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+        public bool PlanetUseUniformDirection { get; set; }
 
-                [JsonProperty]
-                [Option("Todos os planetas no mesmo sentido",
-                        "Ligado: todos percorrem o trajeto no sentido abaixo, o que reduz conflitos " +
-                        "entre orbitas vizinhas. Desligado: cada planeta recebe um sentido proprio.",
-                        "Planetas")]
-                public bool PlanetUseUniformDirection { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.DIRECTION_TITLE",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.DIRECTION_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+        public OrbitDirection PlanetUniformDirection { get; set; }
 
-                [JsonProperty]
-                [Option("Sentido dos planetas",
-                        "So vale quando 'Todos os planetas no mesmo sentido' esta ligado.",
-                        "Planetas")]
-                public OrbitDirection PlanetUniformDirection { get; set; }
+        // ---------------- Debug ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.DEBUG.IMPACTOR_ETA_TITLE",
+                "MODSTRINGS.MODOPTIONS.DEBUG.IMPACTOR_ETA_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY", Format = "F0")]
+        [Limit(0, 6000, 1f)]
+        public float DebugImpactorEta { get; set; }
 
-                // ---------------- Debug ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TITLE",
+                "MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
+        public string MeteorFieldPrefabId { get; set; }
 
-                [JsonProperty]
-                [Option("Debug: ETA do demolidor (s)",
-                        "Somente para teste. Maior que 0 aplica esta ETA ao demolidor em voo no " +
-                        "proximo segundo. Mude o valor para disparar de novo. 0 = desligado.",
-                        "Debug", Format = "F0")]
-                [Limit(0, 6000, 1f)]
-                public float DebugImpactorEta { get; set; }
+        // ---------------- Notifications ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_ROCKETS_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_ROCKETS_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+        public bool NotifyIdleRockets { get; set; }
 
-                [JsonProperty]
-                [Option("Notify idle rockets",
-                        "Mostra um aviso quando um foguete para em órbita sem destino definido. " +
-                        "Clicar no aviso abre o mapa estelar no foguete.",
-                        "Notifications")]
-                public bool NotifyIdleRockets { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_DELAY_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_DELAY_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
+        [Limit(4f, 120f, 1f)]
+        public float IdleNotifySeconds { get; set; }
 
-                [JsonProperty]
-                [Option("Idle notification delay (s)",
-                        "Quanto tempo o foguete precisa ficar parado antes do aviso. " +
-                        "Evita avisar durante manobras curtas.",
-                        "Notifications",Format = "F0")]
-                [Limit(4f, 120f, 1f)]
-                public float IdleNotifySeconds { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.PLANET_MOVED_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.PLANET_MOVED_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+        public bool NotifyPlanetMoved { get; set; }
 
-                [JsonProperty]
-                [Option("Notify planet movement",
-                "Shows a notification each time a planet advances one cell on the star map. " +
-                "Clicking it opens the star map on that planet.",
-                "Notifications")]
-                public bool NotifyPlanetMoved { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.ORBIT_ROTATED_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.ORBIT_ROTATED_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+        public bool NotifyOrbitRotated { get; set; }
 
-                [JsonProperty]
-                [Option("Notify planet orbit rotation",
-                        "Shows a notification each time a rocket orbit around a planet advances one " +
-                        "cell. Clicking it opens the star map on that planet.",
-                        "Notifications")]
-                public bool NotifyOrbitRotated { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.COOLDOWN_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.COOLDOWN_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
+        [Limit(0f, 300f, 1f)]
+        public float PlanetNotifyCooldownSeconds { get; set; }
 
-                [JsonProperty]
-                [Option("Planet notification cooldown (s)",
-                        "Minimum seconds between two notifications of the same type for the same " +
-                        "planet. 0 = notify every event.",
-                        "Notifications", Format = "F0")]
-                [Limit(0f, 300f, 1f)]
-                public float PlanetNotifyCooldownSeconds { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_SHOWERS_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_SHOWERS_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+        public bool NotifyMeteorShowers { get; set; }
 
-                [JsonProperty]
-                [Option("Notify incoming meteor showers",
-                "Shows an alert when a meteor shower is on its way to a planet and is " +
-                "about to arrive. Clicking it opens the star map on that planet.",
-                "Notifications")]
-                public bool NotifyMeteorShowers { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
+        [Limit(10f, 600f, 1f)]
+        public float MeteorAlertSeconds { get; set; }
 
-                [JsonProperty]
-                [Option("Meteor alert lead time (s)",
-                        "How many seconds before impact the alert appears.",
-                        "Notifications", Format = "F0")]
-                [Limit(10f, 600f, 1f)]
-                public float MeteorAlertSeconds { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.NEW_FIELD_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.NEW_FIELD_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+        public bool NotifyNewMiningField { get; set; }
 
-                // ---------------- Avancado (nao aparece no menu) ----------------
+        // ---------------- Avancado (nao aparece no menu) ----------------
+        /// <summary>
+        /// Override por planeta, chaveado pelo nome curto do worldName
+        /// (ex.: "VanillaSandstoneDefault"). Valores 0 ou -1 = automatico.
+        /// </summary>
+        [JsonProperty]
+        public Dictionary<string, PlanetOrbitOverride> PlanetOverrides { get; set; }
 
-                /// <summary>
-                /// Override por planeta, chaveado pelo nome curto do worldName
-                /// (ex.: "VanillaSandstoneDefault"). Valores 0 ou -1 = automatico.
-                /// </summary>
-                [JsonProperty]
-                public Dictionary<string, PlanetOrbitOverride> PlanetOverrides { get; set; }
+        /// <summary>Override do MOVIMENTO do planeta. Pattern: 0 = vai e volta, 1 = anel.</summary>
+        [JsonProperty]
+        public Dictionary<string, PlanetMotionOverride> PlanetMotions { get; set; }
 
-                /// <summary>Override do MOVIMENTO do planeta. Pattern: 0 = vai e volta, 1 = anel.</summary>
-                [JsonProperty]
-                public Dictionary<string, PlanetMotionOverride> PlanetMotions { get; set; }
+        // ---------------- POIs e mineração ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.POIS.FINITE_TITLE",
+                "MODSTRINGS.MODOPTIONS.POIS.FINITE_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+        public bool FinitePOIs { get; set; }
 
-                // ---------------- POIs e mineração ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.POIS.REMOVE_EXHAUSTED_TITLE",
+                "MODSTRINGS.MODOPTIONS.POIS.REMOVE_EXHAUSTED_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+        public bool RemoveExhaustedFields { get; set; }
 
-                [JsonProperty]
-                [Option("Campos de mineracao finitos",
-                        "Ligado: nenhum campo de mineracao se reabastece. A capacidade so cai. " +
-                        "Desligado: comportamento do jogo. Campos gerados por meteoros sao SEMPRE " +
-                        "finitos, com ou sem esta opcao.",
-                        "POIs")]
-                public bool FinitePOIs { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.POIS.REMOVE_NATURAL_TITLE",
+                "MODSTRINGS.MODOPTIONS.POIS.REMOVE_NATURAL_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+        public bool RemoveExhaustedNaturalFields { get; set; }
 
-                [JsonProperty]
-                [Option("Campos de meteoro somem ao esgotar",
-                        "Ligado: quando um campo gerado por meteoro chega a zero, ele desaparece do " +
-                        "mapa. Desligado: fica na celula, vazio e mineravel. Campos naturais do mapa " +
-                        "NUNCA sao removidos.",
-                        "POIs")]
-                public bool RemoveExhaustedFields { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.POIS.SPAWN_ON_KILL_TITLE",
+                "MODSTRINGS.MODOPTIONS.POIS.SPAWN_ON_KILL_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+        public bool SpawnMiningFieldOnKill { get; set; }
 
-                [JsonProperty]
-                [Option("Meteoros geram campo ao serem abatidos",
-                        "Ligado: um meteoro destruido no espaco deixa detritos mineraveis na celula " +
-                        "onde morreu. Desligado: nada e gerado.",
-                        "POIs")]
-                public bool SpawnMiningFieldOnKill { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.POIS.CHANCE_TITLE",
+                "MODSTRINGS.MODOPTIONS.POIS.CHANCE_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY", Format = "F0")]
+        [Limit(0f, 100f, 1f)]
+        public float SpawnChancePercent { get; set; }
 
-                [JsonProperty]
-                [Option("Chance de gerar campo (%)",
-                        "Probabilidade de um meteoro abatido deixar campo. 100 = sempre, 0 = nunca. " +
-                        "O sorteio acontece no momento do abate.",
-                        "POIs", Format = "F0")]
-                [Limit(0f, 100f, 1f)]
-                public float SpawnChancePercent { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.POIS.CAPACITY_TITLE",
+                "MODSTRINGS.MODOPTIONS.POIS.CAPACITY_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY", Format = "F0")]
+        [Limit(0.5f, 50f, 1f)]
+        public float MeteorFieldCapacityTons { get; set; }
 
-                [JsonProperty]
-                [Option("Capacidade do campo (toneladas)",
-                        "Massa total escavavel do campo gerado. Campos naturais do jogo tem 30 a 90 t; " +
-                        "aqui o padrao e menor de proposito: e recompensa, nao jackpot. Tambem zera os " +
-                        "recursos bonus que o prefab traria.",
-                        "POIs", Format = "F0")]
-                [Limit(0.5f, 50f, 1f)]
-                public float MeteorFieldCapacityTons { get; set; }
+        // ---------------- Orbita (cont.) ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.ORBITA.MINING_IGNORE_ORBIT_TITLE",
+                "MODSTRINGS.MODOPTIONS.ORBITA.MINING_IGNORE_ORBIT_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+        public bool IgnoreOrbitWhileMining { get; set; }
 
-                [JsonProperty]
-                [Option("Notificar novo campo de mineracao",
-                        "Mostra um aviso quando um meteoro abatido gera campo. Clicar abre o mapa " +
-                        "estelar no campo.",
-                        "Notifications")]
-                public bool NotifyNewMiningField { get; set; }
+        // ---------------- Mini demolidor ----------------
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.ACTIVE_TITLE",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.ACTIVE_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+        public bool EnableMiniDemolior { get; set; }
 
-                [JsonProperty]
-                [Option("Prefab forcado do campo",
-                        "Id do prefab usado em TODOS os campos de meteoro, ignorando a tabela por tipo " +
-                        "de meteoro. Deixe vazio para usar a tabela.",
-                        "Debug")]
-                public string MeteorFieldPrefabId { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CHANCE_TITLE",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CHANCE_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F0")]
+        [Limit(0f, 100f, 1f)]
+        public float MiniDemoliorChancePercent { get; set; }
 
-                [JsonProperty]
-                [Option("Foguete minerando não segue a órbita",
-                        "Ligado: um foguete parado em cima de um campo de mineração não é arrastado " +
-                        "pelo movimento do planeta nem pelo giro do anel. Desligado: acompanha o " +
-                        "planeta mesmo minerando.",
-                        "Orbita")]
-                public bool IgnoreOrbitWhileMining { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.MAX_SIMULTANEOUS_TITLE",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.MAX_SIMULTANEOUS_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+        [Limit(1, 5)]
+        public int MiniDemoliorMaxSimultaneous { get; set; }
 
-                // ---------------- Mini demolidor ----------------
-                [JsonProperty]
-                [Option("Mini demolidores",
-                        "Ligado: pequenos impactores aparecem de tempos em tempos e caem num " +
-                        "planeta ja revelado. Podem ser abatidos com misseis de longo alcance; se " +
-                        "cair, abre uma cratera. Desligado: nenhum aparece.",
-                        "Mini Demolidor")]
-                public bool EnableMiniDemolior { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.GRACE_TITLE",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.GRACE_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+        [Limit(0, 100)]
+        public int MiniDemoliorGraceCycles { get; set; }
 
-                [JsonProperty]
-                [Option("Chance por ciclo (%)",
-                        "Probabilidade de tentar um lancamento a cada ciclo. 1 = cerca de um a cada " +
-                        "100 ciclos. 0 = desligado. O sorteio e feito uma vez por ciclo, nunca por segundo.",
-                        "Mini Demolidor", Format = "F0")]
-                [Limit(0f, 100f, 1f)]
-                public float MiniDemoliorChancePercent { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.RADIUS_TITLE",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.RADIUS_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+        [Limit(5, 25)]
+        public int MiniDemoliorImpactRadius { get; set; }
 
-                [JsonProperty]
-                [Option("Maximo simultaneos",
-                        "Quantos mini demolidores podem estar em voo ao mesmo tempo. Se um " +
-                        "demolidor do jogo estiver em voo, nenhum novo e lancado ate ele terminar.",
-                        "Mini Demolidor")]
-                [Limit(1, 5)]
-                public int MiniDemoliorMaxSimultaneous { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MIN_TITLE",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MIN_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F2")]
+        [Limit(-50f, 1000f)]
+        public float MiniDemoliorImpactTempMinC { get; set; }
 
-                [JsonProperty]
-                [Option("Carencia inicial (ciclos)",
-                        "Ciclos antes do primeiro mini demolidor poder aparecer. Se o mapa tiver um " +
-                        "demolidor do jogo, a carencia so conta depois de derrota-lo. 0 = pode vir desde " +
-                        "o primeiro ciclo.",
-                        "Mini Demolidor")]
-                [Limit(0, 100)]
-                public int MiniDemoliorGraceCycles { get; set; }
+        [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MAX_TITLE",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MAX_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F2")]
+        [Limit(500f, 2500f)]
+        public float MiniDemoliorImpactTempMaxC { get; set; }
 
-                [JsonProperty]
-                [Option("Raio de impacto (celulas)",
-                        "Raio da cratera. 5 = dano localizado; 25 = devasta uma regiao inteira. " +
-                        "O impacto nunca atinge o nucleo do planeta.",
-                        "Mini Demolidor")]
-                [Limit(5, 25)]
-                public int MiniDemoliorImpactRadius { get; set; }
-
-                [JsonProperty]
-                [Option("Temperatura minima da cratera (C)",
-                "Piso da temperatura do material gerado. Valores altos podem virar magma e " +
-                "escapar do controle. Cada impacto sorteia um valor entre o minimo e o maximo.",
-                "Mini Demolidor", Format = "F2")]
-                [Limit(-50f, 1000f)]
-                public float MiniDemoliorImpactTempMinC { get; set; }
-
-                [JsonProperty]
-                [Option("Temperatura maxima da cratera (C)",
-                        "Teto da temperatura do material gerado.",
-                        "Mini Demolidor", Format = "F2")]
-                [Limit(500f, 2500f)]
-                public float MiniDemoliorImpactTempMaxC { get; set; }
-
-                [JsonProperty]
-                public bool ForceRerollRoutes { get; set; }
+        [JsonProperty]
+        public bool ForceRerollRoutes { get; set; }
 
 
                 public ModOptions()
@@ -302,6 +272,7 @@ namespace StarMapExpanded
 
                         FinitePOIs = false;
                         RemoveExhaustedFields = true;
+                        RemoveExhaustedNaturalFields = false;
                         SpawnMiningFieldOnKill = true;
                         SpawnChancePercent = 50f;
                         MeteorFieldCapacityTons = 8f;

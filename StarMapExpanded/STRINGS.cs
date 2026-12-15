@@ -2,21 +2,6 @@ using STRINGS;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Chaves de tradução do mod.
-    ///
-    /// LocalisationUtil.Translate(typeof(MODSTRINGS), true) — chamado no patch de
-    /// Localization.Initialize — registra cada LocString como
-    /// STRINGS.<caminho das classes aninhadas>.<campo>, e a partir daí o texto vem do
-    /// arquivo translations/pt.po.
-    ///
-    /// REGRA: aqui é o INGLÊS (idioma-fonte). Português vive SÓ no .po.
-    /// Se uma chave não resolver, o LocString devolve o próprio texto em inglês —
-    /// nunca fica vazio e nunca quebra.
-    ///
-    /// A hierarquia de classes espelha o caminho da chave:
-    ///   UI.STARMAPEXPANDED.HOVER.ROUTE  ->  STRINGS.UI.STARMAPEXPANDED.HOVER.ROUTE
-    /// </summary>
     public static class MODSTRINGS
     {
         public static class UI
@@ -48,18 +33,18 @@ namespace StarMapExpanded
                     public static LocString PLANET_ORBIT_TOOLTIP =
                         "A rocket orbit around <b>{0}</b> advanced one cell. " +
                         "Click to open the star map on the planet.";
-                                            // ---- Chuva de meteoros a caminho ----
+                    // ---- Chuva de meteoros a caminho ----
                     public static LocString METEOR_TITLE =
                         "Meteor shower approaching {0}";
                     public static LocString METEOR_TOOLTIP =
                         "A meteor shower is heading for <b>{0}</b> and will arrive in " +
                         "{1} s. Click to open the star map on the planet.";
 
-                        public static LocString METEOR_FALLBACK =
-                        "A meteor shower is on its way to a planet.";
+                    public static LocString METEOR_FALLBACK =
+                    "A meteor shower is on its way to a planet.";
 
-                                            public static LocString FIELD_TITLE =
-                        "Mining field detected near {0}";
+                    public static LocString FIELD_TITLE =
+"Mining field detected near {0}";
 
                     public static LocString FIELD_TOOLTIP =
                         "<b>{0}</b> was left behind by an intercepted meteor near <b>{1}</b>.\n" +
@@ -102,5 +87,198 @@ namespace StarMapExpanded
                 }
             }
         }
+
+        // public static class MODOPTIONS
+        // {
+        //     public class MINIDEMOLIDOR
+        //     {
+        //         public static LocString CATEGORY =
+        //             "Mini Demolidor - Only DLC Prehistoric Planet Pack";
+        //         public static LocString ACTIVE_TITLE =
+        //             "Mini demolidores";
+
+        //         public static LocString ACTIVE_TOOLTIP =
+        //             "When activated, Mini-Demolishers appear on the map, hurtling toward the main planet;\n upon impact, they create a crater of hot material and destroy whatever was in that spot. \nNeutralizing them offers a chance to spawn a new mining field.";
+        //     }
+
+        // }
+   
+            public static class MODOPTIONS
+        {
+            public static class ORBITA
+            {
+                public static LocString CATEGORY = "Rocket orbits";
+
+                public static LocString ENABLE_ORBIT_TITLE = "Rocket orbit";
+                public static LocString ENABLE_ORBIT_TOOLTIP =
+                    "On: a rocket parked in a planet's ring rotates around it. \nOff: rockets stay where they are.";
+
+                public static LocString UNIFORM_SPEED_TITLE = "Use the same speed for every planet";
+                public static LocString UNIFORM_SPEED_TOOLTIP =
+                    "On: every planet uses the speed below. Off: each planet gets its own speed, \nalways the same in any save.";
+
+                public static LocString SECONDS_PER_ORBIT_TITLE = "Seconds per orbit";
+                public static LocString SECONDS_PER_ORBIT_TOOLTIP =
+                    "Time for a rocket to complete one full turn around the ring (6 cells). \nOnly used when 'Use the same speed for every planet' is on.";
+
+                public static LocString UNIFORM_DIRECTION_TITLE = "Use the same direction for every planet";
+                public static LocString UNIFORM_DIRECTION_TOOLTIP =
+                    "On: every rocket rotates in the direction below. Off: each planet gets its \nown direction, always the same in any save.";
+
+                public static LocString DIRECTION_TITLE = "Rotation direction";
+                public static LocString DIRECTION_TOOLTIP =
+                    "Only used when 'Use the same direction for every planet' is on.";
+
+                public static LocString MINING_IGNORE_ORBIT_TITLE =
+                    "A mining rocket does not follow the orbit";
+                public static LocString MINING_IGNORE_ORBIT_TOOLTIP =
+                    "On: a rocket sitting on top of a mining field is not dragged by planet \nmovement or ring rotation. Off: it follows the planet even while mining.";
+            }
+
+            public static class PLANETAS
+            {
+                public static LocString CATEGORY = "Planets";
+
+                public static LocString ENABLE_MOTION_TITLE = "Planets in motion";
+                public static LocString ENABLE_MOTION_TOOLTIP =
+                    "On: planets drift slowly across the star map, carrying orbiting rockets \nwith them. Off: planets stay still.";
+
+                public static LocString UNIFORM_SPEED_TITLE = "Same speed for every planet";
+                public static LocString UNIFORM_SPEED_TOOLTIP =
+                    "On: every planet uses 'Seconds per planet step'. Off: each planet gets its \nown timing, always the same in any save.";
+
+                public static LocString STEP_SECONDS_TITLE = "Seconds per planet step";
+                public static LocString STEP_SECONDS_TOOLTIP =
+                    "Interval between each cell a planet moves. 1800 = 3 cycles. \nOnly used when 'Same speed for every planet' is on.";
+
+                public static LocString UNIFORM_DIRECTION_TITLE = "All planets in the same direction";
+                public static LocString UNIFORM_DIRECTION_TOOLTIP =
+                    "On: every planet travels its route in the direction below, which reduces \nconflicts between neighbouring orbits. Off: each planet gets its own direction.";
+
+                public static LocString DIRECTION_TITLE = "Planet direction";
+                public static LocString DIRECTION_TOOLTIP =
+                    "Only used when 'All planets in the same direction' is on.";
+            }
+
+            public static class DEBUG
+            {
+                public static LocString CATEGORY = "Debug - Only Testing and development";
+
+                public static LocString IMPACTOR_ETA_TITLE = "Debug: impactor Mini Demolior/Demolior (s)";
+                public static LocString IMPACTOR_ETA_TOOLTIP =
+                    "Testing only. Any value above 0 applies this ETA to the impactor in flight \non the next second. Change the value to fire it again. 0 = off.";
+
+                public static LocString FIELD_PREFAB_TITLE = "Forced field prefab";
+                public static LocString FIELD_PREFAB_TOOLTIP =
+                    "Prefab id used for ALL meteor fields, ignoring the table by meteor type. \nLeave empty to use the table.";
+            }
+
+            public static class NOTIFICATIONS
+            {
+                public static LocString CATEGORY = "Notifications";
+
+                public static LocString IDLE_ROCKETS_TITLE = "Notify idle rockets";
+                public static LocString IDLE_ROCKETS_TOOLTIP =
+                    "Shows an alert when a rocket is parked in orbit with no destination set. \nClicking the alert opens the star map on that rocket.";
+
+                public static LocString IDLE_DELAY_TITLE = "Idle notification delay (s)";
+                public static LocString IDLE_DELAY_TOOLTIP =
+                    "How long a rocket must sit idle before the alert appears. \nAvoids alerts during short manoeuvres.";
+
+                public static LocString PLANET_MOVED_TITLE = "Notify planet movement";
+                public static LocString PLANET_MOVED_TOOLTIP =
+                    "Shows an alert each time a planet advances one cell on the star map. \nClicking it opens the star map on that planet.";
+
+                public static LocString ORBIT_ROTATED_TITLE = "Notify planet orbit rotation";
+                public static LocString ORBIT_ROTATED_TOOLTIP =
+                    "Shows an alert each time a rocket orbit around a planet advances one cell. \nClicking it opens the star map on that planet.";
+
+                public static LocString COOLDOWN_TITLE = "Planet notification cooldown (s)";
+                public static LocString COOLDOWN_TOOLTIP =
+                    "Minimum seconds between two alerts of the same type for the same planet. \n0 = notify every event.";
+
+                public static LocString METEOR_SHOWERS_TITLE = "Notify incoming meteor showers";
+                public static LocString METEOR_SHOWERS_TOOLTIP =
+                    "Shows an alert when a meteor shower is heading for a planet and is about \nto arrive. Clicking it opens the star map on that planet.";
+
+                public static LocString METEOR_LEAD_TIME_TITLE = "Meteor alert lead time (s)";
+                public static LocString METEOR_LEAD_TIME_TOOLTIP =
+                    "How many seconds before impact the alert appears.";
+
+                public static LocString NEW_FIELD_TITLE = "Notify new mining field";
+                public static LocString NEW_FIELD_TOOLTIP =
+                    "Shows an alert when an intercepted meteor leaves a mining field. \nClicking it opens the star map on that field.";
+            }
+
+            public static class POIS
+            {
+                public static LocString CATEGORY = "Mining fields";
+
+                public static LocString FINITE_TITLE = "Finite mining fields";
+                public static LocString FINITE_TOOLTIP =
+                    "On: no mining field ever replenishes; capacity only goes down. \nOff: game default. Meteor fields are ALWAYS finite, with or without this option.";
+
+                public static LocString REMOVE_EXHAUSTED_TITLE =
+                    "Meteor fields vanish when exhausted";
+                public static LocString REMOVE_EXHAUSTED_TOOLTIP =
+                    "On: when a meteor field reaches zero it disappears from the map. \nOff: it stays in the cell, empty and minable. Natural map fields are \nNEVER removed.";
+
+                    public static LocString REMOVE_NATURAL_TITLE =
+                    "Natural fields vanish when empty";
+                public static LocString REMOVE_NATURAL_TOOLTIP =
+                    "On: a natural mining field also disappears when its mass runs out. " +
+                    "Off: game default — it stays and refills over time. Warning: a removed " +
+                    "field takes with it the artifact it could still provide, and the map " +
+                    "stops renewing that resource.";
+
+                public static LocString SPAWN_ON_KILL_TITLE = "Shot meteors leave a mining field";
+                public static LocString SPAWN_ON_KILL_TOOLTIP =
+                    "On: a meteor destroyed in space leaves minable debris in the cell where it \ndied. Off: nothing is generated.";
+
+                public static LocString CHANCE_TITLE = "Field spawn chance (%)";
+                public static LocString CHANCE_TOOLTIP =
+                    "Chance that a shot meteor leaves a field. 100 = always, 0 = never. \nThe roll happens at the moment of the kill.";
+
+                public static LocString CAPACITY_TITLE = "Field capacity (tons)";
+                public static LocString CAPACITY_TOOLTIP =
+                    "Total minable mass of the generated field. Natural game fields hold 30 to \n90 t; the default here is deliberately lower: it is a reward, not a jackpot. \nIt also clears the bonus resources the prefab would bring.";
+            }
+
+            public static class MINIDEMOLIDOR
+            {
+                public static LocString CATEGORY =
+                    "Mini Demolior - Prehistoric Planet Pack DLC only";
+
+                public static LocString ACTIVE_TITLE = "Mini Demolior";
+                public static LocString ACTIVE_TOOLTIP =
+                    "When enabled, Mini Demolior appear on the star map heading for the starting \nplanet. On impact they carve a crater of hot material and destroy whatever \n stood in that spot. Destroying one may leave a mining field behind.";
+
+                public static LocString CHANCE_TITLE = "Chance per cycle (%)";
+                public static LocString CHANCE_TOOLTIP =
+                    "Chance of attempting a launch each cycle. 1 = roughly one every 100 cycles. \n 0 = off. The roll happens once per cycle, never per second.";
+
+                public static LocString MAX_SIMULTANEOUS_TITLE = "Maximum simultaneous";
+                public static LocString MAX_SIMULTANEOUS_TOOLTIP =
+                    "How many Mini Demolior can be in flight at once. If a game Demolior is in \n flight, no new one is launched until it is resolved.";
+
+                public static LocString GRACE_TITLE = "Initial grace period (cycles)";
+                public static LocString GRACE_TOOLTIP =
+                    "Cycles before the first Mini Demolior can appear. If the map has a game \n Demolior, the grace period only starts counting after it is defeated. \n 0 = can appear from the first cycle.";
+
+                public static LocString RADIUS_TITLE = "Impact radius (cells)";
+                public static LocString RADIUS_TOOLTIP =
+                    "Crater radius. 5 = localised damage; 25 = devastates an entire region. " +
+                    "The impact never reaches the planet's core.";
+
+                public static LocString TEMP_MIN_TITLE = "Minimum crater temperature (C)";
+                public static LocString TEMP_MIN_TOOLTIP =
+                    "Lower bound for the temperature of the generated material. High values can \nturn into magma and get out of control. Each impact rolls a value between \n the minimum and the maximum.";
+
+                public static LocString TEMP_MAX_TITLE = "Maximum crater temperature (C)";
+                public static LocString TEMP_MAX_TOOLTIP =
+                    "Upper bound for the temperature of the generated material.";
+            }
+        }
+   
     }
 }

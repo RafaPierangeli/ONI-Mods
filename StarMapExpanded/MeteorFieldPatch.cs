@@ -14,12 +14,14 @@ namespace StarMapExpanded
     ///
     /// Fonte: HarvestablePOIStates.InitializeStates registra
     ///     recharging.EventHandler(GameHashes.NewDay) -> smi.RechargePOI(600f)
-    /// e RechargePOI é o ÚNICO caminho que AUMENTA a capacidade. Mineração usa
-    /// DeltaPOICapacity com delta negativo e não passa por aqui — logo a mineração fica
-    /// totalmente intocada, sem afetar nenhum mod de mineração.
+    /// e RechargePOI e o UNICO caminho que AUMENTA a capacidade. Mineracao usa
+    /// DeltaPOICapacity com delta negativo e nao passa por aqui — logo a mineracao fica
+    /// totalmente intocada.
     ///
-    /// Mesma abordagem do mod Interstellar, mas com escopo: FinitePOIs afeta todos os campos,
-    /// enquanto campos de meteoro são sempre finitos por tag, com ou sem a opção.
+    /// TRES MOTIVOS DE BLOQUEIO:
+    ///   1. FinitePOIs ligado            -> nenhum campo recarrega;
+    ///   2. campo de meteoro              -> SEMPRE finito, com ou sem a opcao;
+    ///   3. campo a um frame da remocao   -> nao ressuscitar quem vai sumir.
     /// </summary>
     [HarmonyPatch(typeof(HarvestablePOIStates.Instance), "RechargePOI")]
     internal static class HarvestablePOIStates_RechargePOI_Patch
@@ -31,6 +33,7 @@ namespace StarMapExpanded
 
             if (cfg.FinitePOIs) return false;
             if (IsMeteorField(__instance)) return false;
+            if (MeteorReward.IsPendingRemoval(__instance)) return false;
 
             return true;
         }
@@ -45,9 +48,9 @@ namespace StarMapExpanded
     }
 
     /// <summary>
-    /// Rede de segurança, apenas para campos de meteoro:
-    ///   - impede capacidade negativa (DeltaPOICapacity só clampa no TETO);
-    ///   - impede passar do teto configurado caso a reflection do poiTotalCapacity falhe.
+    /// Rede de seguranca, apenas para campos de meteoro:
+    ///   - impede capacidade negativa (DeltaPOICapacity so clampa no TETO);
+    ///   - impede passar do teto configurado caso a reflection falhe.
     /// </summary>
     [HarmonyPatch(typeof(HarvestablePOIStates.Instance),
                   nameof(HarvestablePOIStates.Instance.DeltaPOICapacity))]

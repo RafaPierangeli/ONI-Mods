@@ -25,6 +25,8 @@ namespace StarMapExpanded
             ModOptions cfg = ModSettings.Current;
             if (cfg == null || !cfg.EnableMiniDemolior) return;
 
+            if (!DlcManager.IsContentSubscribed("DLC4_ID")) return;
+
             float now = GameUtil.GetCurrentTimeInCycles() * 600f;
 
             // Fase aleatória: o primeiro sorteio cai num segundo qualquer do ciclo, não no

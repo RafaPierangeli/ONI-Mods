@@ -252,6 +252,8 @@ namespace StarMapExpanded
 
                 string[] pool =
                 {
+                    "HarvestableSpacePOI_DLC4PrehistoricMixingField",
+                    "HarvestableSpacePOI_DLC4PrehistoricOreField",
                     "HarvestableSpacePOI_DLC4ImpactorDebrisField1",
                     "HarvestableSpacePOI_DLC4ImpactorDebrisField2",
                     "HarvestableSpacePOI_DLC4ImpactorDebrisField3"

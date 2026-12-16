@@ -47,29 +47,19 @@ namespace StarMapExpanded
         }
     }
 
-    /// <summary>
-    /// Rede de seguranca, apenas para campos de meteoro:
-    ///   - impede capacidade negativa (DeltaPOICapacity so clampa no TETO);
-    ///   - impede passar do teto configurado caso a reflection falhe.
-    /// </summary>
-    [HarmonyPatch(typeof(HarvestablePOIStates.Instance),
-                  nameof(HarvestablePOIStates.Instance.DeltaPOICapacity))]
-    internal static class HarvestablePOIStates_DeltaPOICapacity_Patch
+    [HarmonyPatch(typeof(HarvestablePOIStates.Instance), "set_poiCapacity")]
+    internal static class HarvestablePOIStates_PoiCapacitySetter_Patch
     {
         private static void Postfix(HarvestablePOIStates.Instance __instance)
         {
             if (__instance == null) return;
-
-            if (__instance.poiCapacity < 0f) __instance.poiCapacity = 0f;
 
             ModOptions cfg = ModSettings.Current;
             if (cfg == null) return;
 
             if (!HarvestablePOIStates_RechargePOI_Patch.IsMeteorField(__instance)) return;
 
-            // Teto do PROPRIO campo quando conhecido; so cai no config como fallback.
-            float capKg = MeteorReward.ForcedCapOf(__instance);
-            if (capKg <= 0f) capKg = Mathf.Max(0.5f, cfg.MeteorFieldCapacityTons) * 1000f;
+            float capKg = Mathf.Max(0.5f, cfg.MeteorFieldCapacityTons) * 1000f;
 
             if (__instance.poiCapacity > capKg) __instance.poiCapacity = capKg;
         }

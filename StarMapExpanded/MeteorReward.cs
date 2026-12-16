@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
@@ -14,6 +13,21 @@ namespace StarMapExpanded
         }
     }
 
+    /// <summary>
+    /// Campo de mineracao ao abater meteoro ou mini-demolidor.
+    ///
+    /// MASSA E DO JOGO. Nao escrevemos poiCapacity nem poiTotalCapacity.
+    ///
+    /// Motivo (verificado no codigo do jogo): HarvestablePOIStates.InitializeStates, no
+    /// root.Enter, executa
+    ///     poiCapacity = Random.Range(0f, configuration.GetMaxCapacity())
+    /// e esse Enter roda DEPOIS do nosso SpawnAt. A escrita em poiCapacity era sempre
+    /// sobrescrita por um sorteio, e o postfix de DeltaPOICapacity mascarava o efeito
+    /// clampando na primeira mineragem. Removido o controle de massa, o subsistema inteiro
+    /// (forcedCaps, reflection em poiTotalCapacity, clamp de teto) deixa de existir.
+    ///
+    /// O que permanece: tag de origem, adocao pos-load, remocao por esgotamento e notificacao.
+    /// </summary>
     internal static class MeteorReward
     {
         /// <summary>
@@ -34,10 +48,6 @@ namespace StarMapExpanded
         private const float RegisterGraceSeconds = 1.5f;
         private const float DiscoverInterval = 5f;
         private const int MaxRegistrationTries = 6;
-
-        private static readonly FieldInfo TotalCapacityField =
-            AccessTools.Field(typeof(HarvestablePOIConfigurator.HarvestablePOIInstanceConfiguration),
-                              "poiTotalCapacity");
 
         private sealed class Field
         {
@@ -73,10 +83,6 @@ namespace StarMapExpanded
             scratch.Clear();
             buffer.Clear();
 
-            // Vaza entre saves: sem isto, o clamp de DeltaPOICapacity compara InstanceIDs
-            // de um save antigo e pode limitar um campo novo pelo teto de um campo morto.
-            forcedCaps.Clear();
-
             readyLogged = false;
             resolveFailedLogged = false;
             spawnedThisSession = 0;
@@ -104,11 +110,11 @@ namespace StarMapExpanded
             UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                 + "[REWARD] sistema pronto | gerar=" + (cfg.SpawnMiningFieldOnKill ? "SIM" : "NAO")
                 + " chance=" + cfg.SpawnChancePercent.ToString("0") + "%"
-                + " cap=" + cfg.MeteorFieldCapacityTons.ToString("0.#") + "t"
                 + " finitos=" + (cfg.FinitePOIs ? "SIM" : "NAO")
                 + " removemCriados=" + (cfg.RemoveExhaustedFields ? "SIM" : "NAO")
                 + " removemNaturais=" + (cfg.RemoveExhaustedNaturalFields ? "SIM" : "NAO")
-                + " notifica=" + (cfg.NotifyNewMiningField ? "SIM" : "NAO"));
+                + " notifica=" + (cfg.NotifyNewMiningField ? "SIM" : "NAO")
+                + " | massa = do prefab (vanilla)");
 
             Tabela();
         }
@@ -117,9 +123,9 @@ namespace StarMapExpanded
         {
             string[] keys =
             {
-                "gold", "glimmering", "copper", "iron", "metallic", "oxidized",
-                "radioactive", "ice", "ocean", "salty", "slimy", "rocky", "sandy",
-                "chlorine", "oil", "carbon", "gas", "ceres", "aquatic", "prehistoric", "generico"
+                "gold", "biological", "copper", "iron", "snow", "oxylite", "regolith", "lightdust", "heavydust",
+                "ice", "iceandtrees",
+                "bleachstone", "generico"
             };
 
             for (int i = 0; i < keys.Length; i++)
@@ -175,8 +181,10 @@ namespace StarMapExpanded
         }
 
         /// <summary>
-        /// Ponto unico de spawn. capacityTons define a massa escavavel e ZERA os recursos que
-        /// o prefab traria de brinde. API usada tambem pelos demolidores menores.
+        /// Ponto unico de spawn. ZERA os recursos que o prefab traria de brinde.
+        ///
+        /// capacityTons permanece na assinatura por compatibilidade com o MiniDemolior, mas
+        /// NAO define mais a massa do campo: o valor nasce do prefab, como no vanilla.
         /// </summary>
         internal static void SpawnAt(ClusterGrid grid, AxialI cell, int worldId,
                                      string prefabId, float capacityTons, string source)
@@ -241,11 +249,6 @@ namespace StarMapExpanded
                 ClusterGridEntity placed = go.GetComponent<ClusterGridEntity>();
                 if (placed == null) { Util.KDestroyGameObject(go); return; }
 
-                float capKg = Mathf.Max(0.5f, capacityTons) * 1000f;
-
-                HarvestablePOIStates.Instance poi = placed.GetSMI<HarvestablePOIStates.Instance>();
-                if (poi != null) ApplyCapacity(poi, capKg);
-
                 tracked[go.GetInstanceID()] = new Field
                 {
                     Go = go,
@@ -264,11 +267,10 @@ namespace StarMapExpanded
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[REWARD] campo criado em "
                     + ClusterPathTools.Fmt(cell) + " world=" + worldId
                     + " | prefab=" + prefabId.Replace("HarvestableSpacePOI_", "")
-                    + " | cap=" + capacityTons.ToString("0.#") + "t (" + capKg.ToString("0") + "kg)"
                     + " | origem=" + source
                     + " | total=" + spawnedThisSession);
 
-                if (cfg.NotifyNewMiningField) Notify(placed, worldId, capacityTons);
+                if (cfg.NotifyNewMiningField) Notify(placed, worldId);
             }
             catch (System.Exception ex)
             {
@@ -303,7 +305,11 @@ namespace StarMapExpanded
             }
         }
 
-        private static void Notify(ClusterGridEntity field, int worldId, float capacityTons)
+        /// <summary>
+        /// Massa exibida vem do PROPRIO campo. Sem massa configuravel nao ha numero a
+        /// inventar: le GetMaxCapacity() quando a SMI ja inicializou.
+        /// </summary>
+        private static void Notify(ClusterGridEntity field, int worldId)
         {
             try
             {
@@ -315,6 +321,13 @@ namespace StarMapExpanded
                                     ? ClusterManager.Instance.GetWorld(worldId) : null;
                 if (w != null) planet = w.GetProperName();
 
+                float tons = -1f;
+                HarvestablePOIStates.Instance poi = field.GetSMI<HarvestablePOIStates.Instance>();
+                if (poi != null && poi.configuration != null)
+                    tons = poi.configuration.GetMaxCapacity() / 1000f;
+
+                string mass = (tons > 0f) ? tons.ToString("0.#") : "?";
+
                 string title = string.Format(
                     (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TITLE, planet);
 
@@ -323,7 +336,7 @@ namespace StarMapExpanded
                     type: NotificationType.MessageImportant,
                     tooltip: (list, data) => string.Format(
                         (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TOOLTIP,
-                        name, planet, capacityTons.ToString("0.#")),
+                        name, planet, mass),
                     tooltip_data: field,
                     expires: false,
                     delay: 0f,
@@ -366,7 +379,6 @@ namespace StarMapExpanded
             if (cfg == null) return;
 
             float now = Time.unscaledTime;
-
             scratch.Clear();
 
             foreach (KeyValuePair<int, Field> kv in tracked)
@@ -413,7 +425,6 @@ namespace StarMapExpanded
                 Field f;
                 if (tracked.TryGetValue(scratch[i], out f) && f != null && f.Go != null)
                 {
-                    ForgetCap(f.Ent.GetSMI<HarvestablePOIStates.Instance>());
                     Util.KDestroyGameObject(f.Go);
                     removedThisSession++;
                 }
@@ -552,36 +563,9 @@ namespace StarMapExpanded
         }
 
         /// <summary>
-        /// Capacidade imposta no spawn, por InstanceID da SMI.
-        ///
-        /// NECESSARIO PORQUE O POSTFIX DE DeltaPOICapacity CLAMPA PELO CONFIG ATUAL:
-        /// o mini-demolidor spawna com cap = MeteorFieldCapacityTons * 2. Sem este registro,
-        /// a primeira mineragem reduziria o campo ao valor do config (x1).
-        /// </summary>
-        private static readonly Dictionary<int, float> forcedCaps = new Dictionary<int, float>(8);
-
-        internal static float ForcedCapOf(HarvestablePOIStates.Instance poi)
-        {
-            if (poi == null || poi.gameObject == null) return -1f;
-
-            float cap;
-            if (forcedCaps.TryGetValue(poi.gameObject.GetInstanceID(), out cap)) return cap;
-            return -1f;
-        }
-
-        internal static void ForgetCap(HarvestablePOIStates.Instance poi)
-        {
-            if (poi == null || poi.gameObject == null) return;
-            forcedCaps.Remove(poi.gameObject.GetInstanceID());
-        }
-
-        /// <summary>
         /// true quando o campo esta rastreado, e elegivel a remocao pela opcao e ja chegou
         /// a zero. Usado pelo patch de RechargePOI: sem isto, um NewDay que caisse na mesma
         /// janela devolveria ~1,33% da capacidade maxima e o campo sobreviveria.
-        ///
-        /// Com a remocao imediata a janela e de um frame, mas a guarda custa nada e elimina
-        /// a dependencia de ordem entre o Tick do mod e o NewDay do relogio.
         /// </summary>
         internal static bool IsPendingRemoval(HarvestablePOIStates.Instance poi)
         {
@@ -601,36 +585,6 @@ namespace StarMapExpanded
             if (!removable) return false;
 
             return poi.poiCapacity <= EmptyThresholdKg;
-        }
-
-        private static void ApplyCapacity(HarvestablePOIStates.Instance poi, float capKg)
-        {
-            if (poi == null) return;
-
-            if (poi.configuration != null)
-            {
-                float natural = poi.configuration.GetMaxCapacity();   // forca Init()
-
-                if (TotalCapacityField != null)
-                {
-                    TotalCapacityField.SetValue(poi.configuration, capKg);
-                }
-                else
-                {
-                    UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                        + "[REWARD] poiTotalCapacity inacessivel; o texto do card pode mostrar "
-                        + "o teto natural do prefab (" + natural.ToString("0.#") + " kg).");
-                }
-            }
-
-            poi.poiCapacity = capKg;
-            forcedCaps[poi.gameObject.GetInstanceID()] = capKg;
-
-            UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-                + "[REWARD] capacidade aplicada: poiCapacity=" + poi.poiCapacity.ToString("0")
-                + " kg | GetMaxCapacity="
-                + (poi.configuration != null ? poi.configuration.GetMaxCapacity().ToString("0") : "?")
-                + " kg | pedido=" + capKg.ToString("0") + " kg");
         }
 
         private static bool IsOnCell(ClusterGrid grid, AxialI cell, ClusterGridEntity target)

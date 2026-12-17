@@ -1,10 +1,13 @@
 using HarmonyLib;
 using KMod;
+using UnityEngine;
+using System.Collections.Generic;
 
 namespace DrywallNotHideStickerAndPlugSlug
 {
 	public class DrywallNotHidePatch
 	{
+
 		public class Mod_OnLoad : UserMod2
 		{
 			public override void OnLoad(Harmony harmony)
@@ -20,6 +23,30 @@ namespace DrywallNotHideStickerAndPlugSlug
 			public static void Postfix(BuildingDef __result)
 			{
 				__result.SceneLayer = Grid.SceneLayer.InteriorWall;
+			}
+		}
+
+		[HarmonyPatch(typeof(LaunchPad.LaunchPadTower), "AddTowerRow")]
+		public static class LaunchPadTower_AddTowerRow_Patch
+		{
+			private static readonly AccessTools.FieldRef<LaunchPad.LaunchPadTower, List<KBatchedAnimController>>
+				Controllers = AccessTools.FieldRefAccess<LaunchPad.LaunchPadTower, List<KBatchedAnimController>>("towerAnimControllers");
+
+			public static void Postfix(LaunchPad.LaunchPadTower __instance)
+			{
+				List<KBatchedAnimController> list = Controllers(__instance);
+				if (list != null && list.Count > 0)
+					list[list.Count - 1].SetSceneLayer(Grid.SceneLayer.GasFront);
+			}
+		}
+
+		[HarmonyPatch(typeof(SplatWorkable), "OnSpawn")]
+		public static class Splat_Patch
+		{
+			static void Postfix(SplatWorkable __instance)
+			{
+				KBatchedAnimController anim = __instance.GetComponent<KBatchedAnimController>();
+				if (anim != null) anim.SetSceneLayer(Grid.SceneLayer.GasFront);
 			}
 		}
 

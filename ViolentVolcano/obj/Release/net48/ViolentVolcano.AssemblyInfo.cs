@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ViolentVolcano")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0b3c1d918f21443ee12abcc54ead8150622f24e")]
 [assembly: System.Reflection.AssemblyProductAttribute("ViolentVolcano")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ViolentVolcano")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\ViolentVolcano\\ViolentVolcano.csproj",
+      "projectUniqueName": "C:\\Users\\rafae\\ONI-Mods\\ViolentVolcano\\ViolentVolcano.csproj",
       "projectName": "ViolentVolcano",
-      "projectPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\ViolentVolcano\\ViolentVolcano.csproj",
+      "projectPath": "C:\\Users\\rafae\\ONI-Mods\\ViolentVolcano\\ViolentVolcano.csproj",
       "packagesPath": "C:\\Users\\rafae\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\ViolentVolcano\\obj\\",
+      "outputPath": "C:\\Users\\rafae\\ONI-Mods\\ViolentVolcano\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\rafae\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -47,13 +47,13 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net48": {
         "framework": "net48",
         "targetAlias": "net48",
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
       }
     }
   }

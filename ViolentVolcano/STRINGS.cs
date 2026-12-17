@@ -65,6 +65,21 @@ namespace ViolentVolcano
 				public static LocString DESC = "Shows a clickable alert when an eruption turns violent.";
 			}
 
+			public class SUPPRESSNOTIFICATIONWHENBLOCKED
+			{
+				public static LocString TITLE = "Suppress notification when blocked";
+
+				public static LocString DESC = "Does not show a notification if the volcano is blocked or pressurized.";
+			}
+
+			public class COMETSWHENBLOCKED
+			{
+				public static LocString TITLE = "Comets when blocked";
+
+				public static LocString DESC = "If true, comets will still be launched even if the volcano is blocked or pressurized.";
+			}
+		
+
 			public class COMETTILE
 			{
 				public static LocString TITLE = "Emit natural tiles";

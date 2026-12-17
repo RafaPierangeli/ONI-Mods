@@ -75,6 +75,18 @@ namespace ViolentVolcano
         "STRINGS.MODMENU.CATEGORY.VIOLENTERUPTIONTITLE")]
         public bool NotifyViolentEruption { get; set; }
 
+        [JsonProperty]
+        [Option("STRINGS.MODMENU.SUPPRESSNOTIFICATIONWHENBLOCKED.TITLE",
+        "STRINGS.MODMENU.SUPPRESSNOTIFICATIONWHENBLOCKED.DESC",
+        "STRINGS.MODMENU.CATEGORY.VIOLENTERUPTIONTITLE")]
+        public bool SuppressNotificationWhenBlocked  { get; set; }
+
+        [JsonProperty]
+        [Option("STRINGS.MODMENU.COMETSWHENBLOCKED.TITLE",
+        "STRINGS.MODMENU.COMETSWHENBLOCKED.DESC",
+        "STRINGS.MODMENU.CATEGORY.VIOLENTERUPTIONTITLE")]
+        public bool CometsWhenBlocked   { get; set; }
+
         public ModOptions()
         {
             this.CreateNaturalTiles = true;
@@ -87,6 +99,8 @@ namespace ViolentVolcano
             this.TemperatureOffset = 0;
             this.RockGasPercent = 10;
             this.NotifyViolentEruption = true;
+            this.SuppressNotificationWhenBlocked = true;
+            this.CometsWhenBlocked = false;
         }
     }
 

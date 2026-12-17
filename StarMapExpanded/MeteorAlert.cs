@@ -3,37 +3,7 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Alerta de chuva de meteoros a caminho de um planeta.
-    ///
-    /// ═══ BASE DE TEMPO ═══
-    /// GameUtil.GetCurrentTimeInCycles() = GetTimeInCycles() + 1  =>  *600 == GetTime() + 600.
-    /// É a base do Setup e do TimeUntilNextShower. Usar GetTime() inflava a ETA em 600 s.
-    ///
-    /// ═══ OFF-BY-ONE DE UMA CÉLULA (medido em jogo, duas vezes) ═══
-    /// Setup grava:   Speed = CurrentPath.Count / (ArrivalTime - agora) * 600
-    /// Mas CurrentPath é [célula atual, ..., destino]: são Count-1 transições, não Count.
-    /// Logo o voo real dura (Count-1)*600/Speed, ou seja, exatamente 600/Speed MENOS que
-    /// o prazo anunciado. A chuva chega uma célula antes do ArrivalTime. Sempre.
-    ///
-    /// Medições que confirmam:
-    ///   Gold (speed 2,52): prazo 478s, caiu 236,5s depois -> prazo na queda 241,5s;
-    ///                      600/2,52 = 238s. Bate.
-    ///   Outra (speed ~4,14): prazo 450s, caiu 305s depois -> prazo na queda 145s;
-    ///                      600/4,14 = 145s. Bate.
-    ///
-    /// Portanto a ETA honesta é:
-    ///     real = (ArrivalTime - cicloAtual) - 600/GetSpeed()
-    /// Suave (prazo é linear) e exata. NÃO usar CurrentPath.Count*600/Speed: é escada e
-    /// está uma célula acima do real. NÃO usar min() entre fontes: elas divergem por
-    /// desenho dentro de uma célula e o min() gera o "congela e depois salta".
-    ///
-    /// ═══ ESTADO ═══
-    /// Diag por chuva (um campo por instância, não global): com um único timer estático,
-    /// quatro chuvas se suprimiam e o Gold nunca aparecia no log.
-    /// Nunca tocar no SMI sem validar a entidade: é StateMachine.Instance, não
-    /// UnityEngine.Object ('smi != null' passa destruído, 'smi.gameObject' lança).
-    /// </summary>
+
     internal static class MeteorAlert
     {
         private const float FallbackLeadSeconds = 60f;

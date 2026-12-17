@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DrywallNotHideStickerAndPlugSlug")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+39dc58c8fb01ddbfd043da7c6920291a7c96264d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93150b7eb0dc2aec4c76811ef5246223aea64ef3")]
 [assembly: System.Reflection.AssemblyProductAttribute("DrywallNotHideStickerAndPlugSlug")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DrywallNotHideStickerAndPlugSlug")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

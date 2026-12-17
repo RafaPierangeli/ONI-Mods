@@ -26,6 +26,42 @@ namespace DrywallNotHideStickerAndPlugSlug
 			}
 		}
 
+		[HarmonyPatch(typeof(CanvasConfig), "CreateBuildingDef")]
+		public static class Canvas_Patch
+		{
+			public static void Postfix(BuildingDef __result)
+			{
+				__result.SceneLayer = Grid.SceneLayer.GasFront;
+			}
+		}
+
+		[HarmonyPatch(typeof(CanvasWideConfig), "CreateBuildingDef")]
+		public static class CanvasWide_Patch
+		{
+			public static void Postfix(BuildingDef __result)
+			{
+				__result.SceneLayer = Grid.SceneLayer.GasFront;
+			}
+		}
+
+		[HarmonyPatch(typeof(WoodSculptureConfig), "CreateBuildingDef")]
+		public static class WoodSculpture_Patch
+		{
+			public static void Postfix(BuildingDef __result)
+			{
+				__result.SceneLayer = Grid.SceneLayer.GasFront;
+			}
+		}
+
+		[HarmonyPatch(typeof(CanvasTallConfig), "CreateBuildingDef")]
+		public static class CanvasTall_Patch
+		{
+			public static void Postfix(BuildingDef __result)
+			{
+				__result.SceneLayer = Grid.SceneLayer.GasFront;
+			}
+		}
+
 		[HarmonyPatch(typeof(LaunchPad.LaunchPadTower), "AddTowerRow")]
 		public static class LaunchPadTower_AddTowerRow_Patch
 		{

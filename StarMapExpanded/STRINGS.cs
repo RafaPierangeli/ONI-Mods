@@ -102,8 +102,8 @@ namespace StarMapExpanded
         //     }
 
         // }
-   
-            public static class MODOPTIONS
+
+        public static class MODOPTIONS
         {
             public static class ORBITA
             {
@@ -223,8 +223,8 @@ namespace StarMapExpanded
                 public static LocString REMOVE_EXHAUSTED_TOOLTIP =
                     "On: when a meteor field reaches zero it disappears from the map. \nOff: it stays in the cell, empty and minable. Natural map fields are \nNEVER removed.";
 
-                    public static LocString REMOVE_NATURAL_TITLE =
-                    "Natural fields vanish when empty";
+                public static LocString REMOVE_NATURAL_TITLE =
+                "Natural fields vanish when empty";
                 public static LocString REMOVE_NATURAL_TOOLTIP =
                     "On: a natural mining field also disappears when its mass runs out. " +
                     "Off: game default — it stays and refills over time. Warning: a removed " +
@@ -278,7 +278,16 @@ namespace StarMapExpanded
                 public static LocString TEMP_MAX_TOOLTIP =
                     "Upper bound for the temperature of the generated material.";
             }
+
+            public static class TEMPORALTEAR
+            {
+                public static LocString CATEGORY = "Temporal Tear";
+
+                public static LocString RESCUE_CREW_TITLE = "Rescue Duplicants from Temporal Tear";
+                public static LocString RESCUE_CREW_TOOLTIP =
+                    "On: a Temporal Tear does not kill the Duplicants. \n Off: game default, Duplicants are killed and the Rocket is destroyed.";
+            }
+
         }
-   
     }
 }

@@ -253,6 +253,12 @@ namespace StarMapExpanded
         public float MiniDemoliorImpactTempMaxC { get; set; }
 
         [JsonProperty]
+        [Option("MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TITLE",
+                "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.CATEGORY")]
+        public bool RescueTearCrew  { get; set; }
+
+        [JsonProperty]
         public bool ForceRerollRoutes { get; set; }
 
 
@@ -297,6 +303,8 @@ namespace StarMapExpanded
                         PlanetNotifyCooldownSeconds = 0f;
                         NotifyMeteorShowers = true;
                         MeteorAlertSeconds = 300f;
+
+                        RescueTearCrew = true;
 
                         PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();
                         PlanetMotions = new Dictionary<string, PlanetMotionOverride>();

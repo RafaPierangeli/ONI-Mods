@@ -43,6 +43,7 @@ namespace StarMapExpanded
             rerolledThisSession = false;
             warnedNoDb = false;
             appliedDebugEta = -1f;
+            DestinationAnchor.Reset();
             MiniDemoliorImpact.ResetState();
         }
 
@@ -104,6 +105,7 @@ namespace StarMapExpanded
                 }
             }
             Sorted.Clear();
+            DestinationAnchor.Reconcile(grid);
         }
 
         // ==================================================================
@@ -733,6 +735,54 @@ namespace StarMapExpanded
         private static string Fmt(AxialI v)
         {
             return v == AxialI.INVALID ? "n/a" : "(" + v.R + "," + v.Q + ")";
+        }
+
+        /// <summary>
+        /// A qual planeta pertence esta célula VAZIA, segundo alguma rota conhecida.
+        /// -1 se nenhuma rota contém a célula.
+        ///
+        /// POR QUE A ROTA SERVE DE ORÁCULO: RocketClusterDestinationSelector guarda o destino
+        /// como AxialI puro e, no retorno, escreve m_destination DIRETO (SetUpReturnTrip), sem
+        /// passar por SetDestination. Se o planeta andou, a célula fica vazia e o foguete entra
+        /// num ping-pong entre o campo e a célula morta até zerar o combustível.
+        ///
+        /// A rota já é persistida em PlanetRouteDatabase e contém toda célula que o planeta
+        /// ocupou — então ela responde "de quem era esta célula" sem memória nova e sem
+        /// reflection no seletor.
+        /// </summary>
+        internal static int WorldOfRouteCell(AxialI cell, AxialI near)
+        {
+            int best = -1;
+            int bestD = int.MaxValue;
+
+            ClusterManager cm = ClusterManager.Instance;
+            if (cm == null) return -1;
+
+            foreach (KeyValuePair<int, PlanetMotion> kv in Motions)
+            {
+                PlanetMotion m = kv.Value;
+                if (m == null || !m.Ready || m.Route == null) continue;
+
+                bool hit = false;
+                for (int i = 0; i < m.Route.Count; i++)
+                {
+                    if (m.Route[i] == cell) { hit = true; break; }
+                }
+                if (!hit) continue;
+
+                WorldContainer w = cm.GetWorld(kv.Key);
+                if (w == null) continue;
+
+                AsteroidGridEntity p = w.GetComponent<AsteroidGridEntity>();
+                if (p == null) continue;
+
+                // Duas rotas podem compartilhar uma célula. O critério é o planeta MAIS
+                // PRÓXIMO do foguete: é o que ele estava tentando alcançar.
+                int d = AxialUtil.GetDistance(near, p.Location);
+                if (d < bestD) { bestD = d; best = kv.Key; }
+            }
+
+            return best;
         }
     }
 }

@@ -208,7 +208,7 @@ namespace StarMapExpanded
             ProcessPlanet(grid, clock, planet, world.id, st, dt);
         }
 
-        public static void OnPlanetMoved(ClusterGrid grid, AxialI oldCenter, AxialI newCenter, int worldId)
+          public static void OnPlanetMoved(ClusterGrid grid, AxialI oldCenter, AxialI newCenter, int worldId)
         {
             if (grid == null) return;
 
@@ -259,6 +259,59 @@ namespace StarMapExpanded
                 }
 
                 // ==========================================================
+                // CASO 3 — esperando pousar.
+                //
+                // Estado vanilla: InFlight + GetOrbitAsteroid() != null +
+                // Destination == asteroide.Location (o mesmo predicado de
+                // BuildingStatusItems.WaitingToLand). Na prática: Location numa célula do
+                // ANEL, destino no CENTRO do planeta.
+                //
+                // Detectado com o vocabulário PÓS-movimento, porque RetargetWorldDestinations
+                // já trocou o destino para newCenter antes de chegarmos aqui.
+                //
+                // O DESTINO NÃO É TOCADO. Ele continua sendo o centro do planeta — é isso que
+                // define "esperando pousar". Apontar para uma célula do anel faria o foguete
+                // contar como "parked" e a rotação de órbita o capturaria: o oposto do que
+                // queremos.
+                //
+                // NOMES PRÓPRIOS (waitIdeal / waitTarget / waitSlot): o Caso 2 declara
+                // 'target' no escopo do laço, e C# proíbe um bloco interno declarar o mesmo
+                // nome de uma variável do escopo externo (CS0136).
+                // ==========================================================
+                if (sel.GetDestination() == newCenter && AxialUtil.GetDistance(loc, oldCenter) == 1)
+                {
+                    int waitSlot = DirectionIndex(loc - oldCenter);
+
+                    AxialI waitIdeal = (waitSlot >= 0)
+                        ? newCenter + AxialI.DIRECTIONS[waitSlot]
+                        : AxialI.INVALID;
+
+                    AxialI waitTarget = waitIdeal;
+
+                    if (waitTarget == AxialI.INVALID
+                        || AxialUtil.GetDistance(waitTarget, newCenter) != 1
+                        || !IsRingCell(grid, waitTarget))
+                    {
+                        waitTarget = RingCellNear(grid, newCenter,
+                            waitIdeal != AxialI.INVALID ? waitIdeal : loc);
+                    }
+
+                    if (waitTarget == AxialI.INVALID || waitTarget == loc) continue;
+
+                    if (Diagnostics)
+                    {
+                        UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[ORB] " + c.Name
+                            + " esperando pousar: " + Fmt(loc) + " -> " + Fmt(waitTarget)
+                            + " (destino preservado em " + Fmt(newCenter) + ")");
+                    }
+
+                    c.Location = waitTarget;
+                    c.positionDirty = true;
+                    ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
+                    continue;
+                }
+
+                // ==========================================================
                 // CASO 2 — translação do anel.
                 //
                 // A GUARDA ABAIXO É OBRIGATÓRIA. Sem ela, "parked" é verdadeiro para
@@ -294,7 +347,6 @@ namespace StarMapExpanded
                 ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), false);
             }
         }
-
         /// <summary>Índice do vetor unitário em AxialI.DIRECTIONS. -1 se NÃO for unitário.</summary>
         private static int DirectionIndex(AxialI delta)
         {

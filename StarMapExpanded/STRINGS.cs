@@ -50,8 +50,20 @@ namespace StarMapExpanded
                         "<b>{0}</b> was left behind by an intercepted meteor near <b>{1}</b>.\n" +
                         "Harvestable mass: {2} t.\n" +
                         "Click to open the star map on the field.";
-                }
 
+
+                    // ---- Mini-demolidor -------------------------------------------------
+                    public static LocString MINIDEMOLIOR_SPAWN_TITLE = "Mini-Demolior inbound: {0}";
+
+                    public static LocString MINIDEMOLIOR_SPAWN_TOOLTIP = "<b>A mini-demolior</b> is en route to <b>{0}</b>.\nImpact radius: <b>{1}</b> cells.\nClick to track it on the starmap.";
+
+                    public static LocString MINIDEMOLIOR_IMPACT_TITLE = "Impact on {0}";
+
+                    public static LocString MINIDEMOLIOR_IMPACT_TOOLTIP = "<b>A mini-demolior struck {0}.</b>\nCrater of <b>{1}</b> cells.\nClick to go to the site.";
+
+                    public static LocString MINIDEMOLIOR_IMPACT_TOOLTIP_PLAIN = "A mini-demolior struck the surface. Click to go to the crater.";
+
+                }
                 public static class HOVER
                 {
                     // ---- Rota: deslocamento do planeta no mapa estelar ----
@@ -87,21 +99,6 @@ namespace StarMapExpanded
                 }
             }
         }
-
-        // public static class MODOPTIONS
-        // {
-        //     public class MINIDEMOLIDOR
-        //     {
-        //         public static LocString CATEGORY =
-        //             "Mini Demolidor - Only DLC Prehistoric Planet Pack";
-        //         public static LocString ACTIVE_TITLE =
-        //             "Mini demolidores";
-
-        //         public static LocString ACTIVE_TOOLTIP =
-        //             "When activated, Mini-Demolishers appear on the map, hurtling toward the main planet;\n upon impact, they create a crater of hot material and destroy whatever was in that spot. \nNeutralizing them offers a chance to spawn a new mining field.";
-        //     }
-
-        // }
 
         public static class MODOPTIONS
         {
@@ -171,6 +168,10 @@ namespace StarMapExpanded
                 public static LocString FIELD_PREFAB_TITLE = "Forced field prefab";
                 public static LocString FIELD_PREFAB_TOOLTIP =
                     "Prefab id used for ALL meteor fields, ignoring the table by meteor type. \nLeave empty to use the table.";
+
+                public static LocString VERBOSE_LOGS_TITLE = "Verbose logging";
+                public static LocString VERBOSE_LOGS_TOOLTIP =
+                    "Writes diagnostic messages to the Player.log. Leave this off unless you are \nreporting a bug — it is the first thing support will ask you to enable.";
             }
 
             public static class NOTIFICATIONS
@@ -208,6 +209,13 @@ namespace StarMapExpanded
                 public static LocString NEW_FIELD_TITLE = "Notify new mining field";
                 public static LocString NEW_FIELD_TOOLTIP =
                     "Shows an alert when an intercepted meteor leaves a mining field. \nClicking it opens the star map on that field.";
+
+                public static LocString MINIDEMOLIOR_SPAWN_TITLE = "Notify Mini Demolior launch";
+                public static LocString MINIDEMOLIOR_SPAWN_TOOLTIP =
+                    "Shows an alert when a Mini Demolior is launched from the starting planet. \nClicking it opens the star map on that Mini Demolior.";
+                public static LocString MINIDEMOLIOR_IMPACT_TITLE = "Notify Mini Demolior impact";
+                public static LocString MINIDEMOLIOR_IMPACT_TOOLTIP =
+                    "Shows an alert when a Mini Demolior impacts a planet. \nClicking it opens the star map on that crater.";
             }
 
             public static class POIS

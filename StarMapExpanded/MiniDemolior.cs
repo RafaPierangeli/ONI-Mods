@@ -62,7 +62,7 @@ namespace StarMapExpanded
         // ==================================================================
         // Chegada
         // ==================================================================
-                /// <summary>
+        /// <summary>
         /// Chegada = estar NA CÉLULA DO PLANETA. Adjacência (o anel) NÃO conta.
         ///
         /// O vanilla não usa relógio para isso: a única saída de 'traveling' é
@@ -93,14 +93,17 @@ namespace StarMapExpanded
         // Lançamento
         // ==================================================================
 
-        internal static bool TryLaunch(ModOptions cfg, out string detail)
+        internal static bool TryLaunch(ModOptions cfg, out string detail,
+                               out int targetWorldId, out GameObject launched)
         {
             detail = null;
+            targetWorldId = -1;
+            launched = null;
 
             if (!DlcManager.IsExpansion1Active() || ClusterGrid.Instance == null)
             { detail = "dlc/cluster indisponivel"; return false; }
 
-            WorldContainer target = PickTargetWorld();
+            WorldContainer target = ClusterManager.Instance.GetStartWorld();
             if (target == null) { detail = "sem mundo alvo revelado"; return false; }
 
             int hp = 50 + UnityEngine.Random.Range(0, 10) * 50;
@@ -149,6 +152,8 @@ namespace StarMapExpanded
                        + " voo=" + cycles.ToString("0") + "c"
                        + " raio=" + cfg.MiniDemoliorImpactRadius
                        + " ativos=" + CountActive();
+                targetWorldId = target.id;
+                launched = go;
                 return true;
             }
             catch (Exception e)
@@ -170,28 +175,6 @@ namespace StarMapExpanded
                 default: return 25f;
             }
         }
-
-        private static WorldContainer PickTargetWorld()
-        {
-            List<WorldContainer> pool = new List<WorldContainer>(4);
-
-            foreach (WorldContainer w in ClusterManager.Instance.WorldContainers)
-            {
-                if (w == null || w.IsModuleInterior) continue;
-
-                ClusterGridEntity ent = w.GetComponent<ClusterGridEntity>();
-                if (ent == null) continue;
-
-                if (!ClusterGrid.Instance.IsValidCell(ent.Location)) continue;
-                if (!ClusterGrid.Instance.IsCellVisible(ent.Location)) continue;
-
-                pool.Add(w);
-            }
-
-            if (pool.Count == 0) return null;
-            return pool[UnityEngine.Random.Range(0, pool.Count)];
-        }
-
         // ==================================================================
         // Ciclo de vida
         // ==================================================================
@@ -221,10 +204,17 @@ namespace StarMapExpanded
 
             if (CanArrive())
             {
-                if (MiniDemoliorImpact.TryStart(smi.World_Destination.id, RadiusCells))
+                int centreCell;
+                if (MiniDemoliorImpact.TryStart(smi.World_Destination.id, RadiusCells, out centreCell))
                 {
                     resolved = true;
+                    ModOptions cfg = ModSettings.Current;
+                    if (cfg != null && cfg.NotifyMiniDemoliorImpact)
+                    {
+                    MiniDemoliorNotify.Impact(centreCell, RadiusCells);
+                    }
                     Util.KDestroyGameObject(gameObject);
+                    
                 }
                 // Cratera ocupada: fica vivo e tenta de novo no segundo seguinte.
                 // Sem isso, dois impactores chegando juntos fariam um deles sumir sem efeito.

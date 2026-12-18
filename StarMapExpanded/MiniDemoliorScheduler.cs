@@ -4,21 +4,12 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Scheduler global, no SaveGame (mesmo padrão do BlastScheduler de referência).
-    ///
-    /// UM ROLL POR CICLO: Sim1000ms roda 600x por ciclo (1 ciclo = 600 s). Rollar a cada tick
-    /// daria ~99,8% por ciclo em vez de 1%. A guarda lastRolledCycle garante um sorteio por
-    /// fronteira de ciclo, e é serializada para recarregar o save não dar um roll extra.
-    /// </summary>
     [SerializationConfig(MemberSerialization.OptIn)]
     public sealed class MiniDemoliorScheduler : KMonoBehaviour, ISim1000ms
     {
-        [Serialize] private int lastRolledCycle = -1;
         [Serialize] private int spawnedTotal;
 
         [Serialize] private float nextRollAt = -1f;
-        //[Serialize] private int spawnedTotal;
 
         public void Sim1000ms(float dt)
         {
@@ -54,17 +45,25 @@ namespace StarMapExpanded
             if (UnityEngine.Random.Range(0f, 100f) >= cfg.MiniDemoliorChancePercent) return;
 
             string detail;
-            if (MiniDemolior.TryLaunch(cfg, out detail))
+            int worldId;
+            GameObject launched;
+            if (MiniDemolior.TryLaunch(cfg, out detail, out worldId, out launched))
             {
                 spawnedTotal++;
-                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-                    + "[MINI] criado | ciclo " + GameUtil.GetCurrentTimeInCycles().ToString("0.00")
+                if(cfg.VerboseLogs)
+                {
+                    Diag.Log("[MINI] criado | ciclo " + GameUtil.GetCurrentTimeInCycles().ToString("0.00")
                     + " | " + detail + " | total=" + spawnedTotal);
+                }
+
+                if (cfg.NotifyMiniDemoliorSpawn)
+                {
+                    MiniDemoliorNotify.Spawn(launched, worldId, cfg.MiniDemoliorImpactRadius);
+                }
             }
-            else if (OrbitMotor.Diagnostics)
+            else if (cfg.VerboseLogs)
             {
-                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-                    + "[MINI] roll passou, lancamento falhou: " + detail);
+                Diag.Log("[MINI] roll passou, lancamento falhou: " + detail);
             }
         }
     }

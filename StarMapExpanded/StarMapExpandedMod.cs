@@ -10,7 +10,7 @@ namespace StarMapExpanded
     {
         public const string LOG_PREFIX = "[StarMapExpanded] ";
 
-        internal static ModOptions Config;
+        //internal static ModOptions Config;
 
         public override void OnLoad(Harmony harmony)
         {

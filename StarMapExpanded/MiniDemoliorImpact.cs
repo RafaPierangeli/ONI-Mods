@@ -8,28 +8,11 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Cratera do mini-demolidor. Adaptado de ChibakuTensei.Explosion.
-    ///
-    /// POR QUE Execute E Run SÃO SEPARADOS:
-    /// C# proíbe 'yield return' dentro de um try que tenha catch. Run contém o corpo real com
-    /// try/finally (yield é legal em try-finally); Execute faz o laço manual de MoveNext dentro
-    /// de um try/catch SEM yield — o 'yield return current' fica fora do try interno.
-    ///
-    /// NÃO usar 'using (IEnumerator ...)': o IEnumerator não-genérico não implementa
-    /// IDisposable. O Dispose é feito à mão, com cast, no finally.
-    ///
-    /// LIMITE GEOMÉTRICO: centro sorteado só na METADE SUPERIOR do mundo, então a cratera
-    /// nunca alcança o núcleo nem o magma. Mesmo critério do mod de referência.
-    /// </summary>
+
     internal static class MiniDemoliorImpact
     {
         private const string TemplateId = "dlc4::poi/asteroid_impacts/potato_large";
 
-        /// <summary>Temperatura do material gerado, em °C.</summary>
-        //private const float ImpactTemperatureC = 500f;
-
-        /// <summary>Duração da queda visual, em segundos. Pausa do jogo não conta.</summary>
         private const float DescentSeconds = 8f;
 
         public static bool InProgress { get; private set; }
@@ -42,8 +25,9 @@ namespace StarMapExpanded
         /// Inicia a cratera. false = outra já está em andamento; o chamador deve manter o
         /// impactor vivo e tentar de novo no próximo segundo.
         /// </summary>
-        internal static bool TryStart(int worldId, int radiusCells)
+        internal static bool TryStart(int worldId, int radiusCells, out int centreCell)
         {
+            centreCell = -1;
             if (InProgress) return false;
 
             MiniBlastPlan plan;
@@ -59,6 +43,7 @@ namespace StarMapExpanded
             }
 
             InProgress = true;
+            centreCell = Grid.XYToCell(plan.Centre.x, plan.Centre.y);
 
                         UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                 + "[MINI] cratera iniciada world=" + worldId

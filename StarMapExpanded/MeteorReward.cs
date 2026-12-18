@@ -75,7 +75,6 @@ namespace StarMapExpanded
         private static int removedThisSession;
         private static int skippedByChance;
         private static float nextDiscover;
-        private static string lastChanceLog;
 
         public static void OnSaveLoaded()
         {
@@ -89,7 +88,6 @@ namespace StarMapExpanded
             removedThisSession = 0;
             skippedByChance = 0;
             nextDiscover = 0f;
-            lastChanceLog = null;
         }
 
         // ==================================================================

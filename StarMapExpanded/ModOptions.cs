@@ -17,249 +17,267 @@ namespace StarMapExpanded
                 // ---------------- Foguetes ----------------
 
                 [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.ORBITA.ENABLE_ORBIT_TITLE",
+                [Option("MODSTRINGS.MODOPTIONS.ORBITA.ENABLE_ORBIT_TITLE",
                 "MODSTRINGS.MODOPTIONS.ORBITA.ENABLE_ORBIT_TOOLTIP",
                 "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
-        public bool EnableOrbit { get; set; }
+                public bool EnableOrbit { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_SPEED_TITLE",
-                "MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_SPEED_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
-        public bool UseUniformSpeed { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_SPEED_TITLE",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_SPEED_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+                public bool UseUniformSpeed { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.ORBITA.SECONDS_PER_ORBIT_TITLE",
-                "MODSTRINGS.MODOPTIONS.ORBITA.SECONDS_PER_ORBIT_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY", Format = "F0")]
-        [Limit(60, 1800, 1f)]
-        public float UniformSecondsPerOrbit { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.ORBITA.SECONDS_PER_ORBIT_TITLE",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.SECONDS_PER_ORBIT_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY", Format = "F0")]
+                [Limit(60, 1800, 1f)]
+                public float UniformSecondsPerOrbit { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_DIRECTION_TITLE",
-                "MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_DIRECTION_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
-        public bool UseUniformDirection { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_DIRECTION_TITLE",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.UNIFORM_DIRECTION_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+                public bool UseUniformDirection { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.ORBITA.DIRECTION_TITLE",
-                "MODSTRINGS.MODOPTIONS.ORBITA.DIRECTION_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
-        public OrbitDirection UniformDirection { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.ORBITA.DIRECTION_TITLE",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.DIRECTION_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+                public OrbitDirection UniformDirection { get; set; }
 
-        // ---------------- Planetas ----------------
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.ENABLE_MOTION_TITLE",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.ENABLE_MOTION_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
-        public bool EnablePlanetMotion { get; set; }
+                // ---------------- Planetas ----------------
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.PLANETAS.ENABLE_MOTION_TITLE",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.ENABLE_MOTION_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+                public bool EnablePlanetMotion { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TITLE",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
-        public bool PlanetUseUniformSpeed { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TITLE",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+                public bool PlanetUseUniformSpeed { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.STEP_SECONDS_TITLE",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.STEP_SECONDS_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY", Format = "F0")]
-        [Limit(10, 7200, 1f)]
-        public int PlanetStepSeconds { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.PLANETAS.STEP_SECONDS_TITLE",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.STEP_SECONDS_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY", Format = "F0")]
+                [Limit(10, 7200, 1f)]
+                public int PlanetStepSeconds { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_DIRECTION_TITLE",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_DIRECTION_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
-        public bool PlanetUseUniformDirection { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_DIRECTION_TITLE",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_DIRECTION_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+                public bool PlanetUseUniformDirection { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.PLANETAS.DIRECTION_TITLE",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.DIRECTION_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
-        public OrbitDirection PlanetUniformDirection { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.PLANETAS.DIRECTION_TITLE",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.DIRECTION_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+                public OrbitDirection PlanetUniformDirection { get; set; }
 
-        // ---------------- Debug ----------------
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.DEBUG.IMPACTOR_ETA_TITLE",
-                "MODSTRINGS.MODOPTIONS.DEBUG.IMPACTOR_ETA_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY", Format = "F0")]
-        [Limit(0, 6000, 1f)]
-        public float DebugImpactorEta { get; set; }
+                // ---------------- Debug ----------------
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.DEBUG.IMPACTOR_ETA_TITLE",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.IMPACTOR_ETA_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY", Format = "F0")]
+                [Limit(0, 6000, 1f)]
+                public float DebugImpactorEta { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TITLE",
-                "MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
-        public string MeteorFieldPrefabId { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TITLE",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
+                public string MeteorFieldPrefabId { get; set; }
 
-        // ---------------- Notifications ----------------
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_ROCKETS_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_ROCKETS_TOOLTIP",
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.DEBUG.VERBOSE_LOGS_TITLE",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.VERBOSE_LOGS_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
+                public bool VerboseLogs { get; set; }
+
+                // ---------------- Notifications ----------------
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_ROCKETS_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_ROCKETS_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+                public bool NotifyIdleRockets { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_DELAY_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_DELAY_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
+                [Limit(4f, 120f, 1f)]
+                public float IdleNotifySeconds { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.PLANET_MOVED_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.PLANET_MOVED_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+                public bool NotifyPlanetMoved { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.ORBIT_ROTATED_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.ORBIT_ROTATED_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+                public bool NotifyOrbitRotated { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.COOLDOWN_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.COOLDOWN_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
+                [Limit(0f, 300f, 1f)]
+                public float PlanetNotifyCooldownSeconds { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_SHOWERS_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_SHOWERS_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+                public bool NotifyMeteorShowers { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
+                [Limit(10f, 600f, 1f)]
+                public float MeteorAlertSeconds { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.NEW_FIELD_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.NEW_FIELD_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+                public bool NotifyNewMiningField { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.MINIDEMOLIOR_SPAWN_TITLE",
+                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.MINIDEMOLIOR_SPAWN_TOOLTIP",
                 "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
-        public bool NotifyIdleRockets { get; set; }
+                public bool NotifyMiniDemoliorSpawn { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_DELAY_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.IDLE_DELAY_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
-        [Limit(4f, 120f, 1f)]
-        public float IdleNotifySeconds { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.MINIDEMOLIOR_IMPACT_TITLE",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.MINIDEMOLIOR_IMPACT_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
+                public bool NotifyMiniDemoliorImpact { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.PLANET_MOVED_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.PLANET_MOVED_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
-        public bool NotifyPlanetMoved { get; set; }
+                // ---------------- Avancado (nao aparece no menu) ----------------
+                /// <summary>
+                /// Override por planeta, chaveado pelo nome curto do worldName
+                /// (ex.: "VanillaSandstoneDefault"). Valores 0 ou -1 = automatico.
+                /// </summary>
+                [JsonProperty]
+                public Dictionary<string, PlanetOrbitOverride> PlanetOverrides { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.ORBIT_ROTATED_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.ORBIT_ROTATED_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
-        public bool NotifyOrbitRotated { get; set; }
+                /// <summary>Override do MOVIMENTO do planeta. Pattern: 0 = vai e volta, 1 = anel.</summary>
+                [JsonProperty]
+                public Dictionary<string, PlanetMotionOverride> PlanetMotions { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.COOLDOWN_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.COOLDOWN_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
-        [Limit(0f, 300f, 1f)]
-        public float PlanetNotifyCooldownSeconds { get; set; }
+                // ---------------- POIs e mineração ----------------
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.POIS.FINITE_TITLE",
+                        "MODSTRINGS.MODOPTIONS.POIS.FINITE_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+                public bool FinitePOIs { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_SHOWERS_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_SHOWERS_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
-        public bool NotifyMeteorShowers { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.POIS.REMOVE_EXHAUSTED_TITLE",
+                        "MODSTRINGS.MODOPTIONS.POIS.REMOVE_EXHAUSTED_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+                public bool RemoveExhaustedFields { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
-        [Limit(10f, 600f, 1f)]
-        public float MeteorAlertSeconds { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.POIS.REMOVE_NATURAL_TITLE",
+                        "MODSTRINGS.MODOPTIONS.POIS.REMOVE_NATURAL_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+                public bool RemoveExhaustedNaturalFields { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.NEW_FIELD_TITLE",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.NEW_FIELD_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY")]
-        public bool NotifyNewMiningField { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.POIS.SPAWN_ON_KILL_TITLE",
+                        "MODSTRINGS.MODOPTIONS.POIS.SPAWN_ON_KILL_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
+                public bool SpawnMiningFieldOnKill { get; set; }
 
-        // ---------------- Avancado (nao aparece no menu) ----------------
-        /// <summary>
-        /// Override por planeta, chaveado pelo nome curto do worldName
-        /// (ex.: "VanillaSandstoneDefault"). Valores 0 ou -1 = automatico.
-        /// </summary>
-        [JsonProperty]
-        public Dictionary<string, PlanetOrbitOverride> PlanetOverrides { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.POIS.CHANCE_TITLE",
+                        "MODSTRINGS.MODOPTIONS.POIS.CHANCE_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.POIS.CATEGORY", Format = "F0")]
+                [Limit(0f, 100f, 1f)]
+                public float SpawnChancePercent { get; set; }
 
-        /// <summary>Override do MOVIMENTO do planeta. Pattern: 0 = vai e volta, 1 = anel.</summary>
-        [JsonProperty]
-        public Dictionary<string, PlanetMotionOverride> PlanetMotions { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.POIS.CAPACITY_TITLE",
+                        "MODSTRINGS.MODOPTIONS.POIS.CAPACITY_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.POIS.CATEGORY", Format = "F0")]
+                [Limit(0.5f, 50f, 1f)]
+                public float MeteorFieldCapacityTons { get; set; }
 
-        // ---------------- POIs e mineração ----------------
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.POIS.FINITE_TITLE",
-                "MODSTRINGS.MODOPTIONS.POIS.FINITE_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
-        public bool FinitePOIs { get; set; }
+                // ---------------- Orbita (cont.) ----------------
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.ORBITA.MINING_IGNORE_ORBIT_TITLE",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.MINING_IGNORE_ORBIT_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
+                public bool IgnoreOrbitWhileMining { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.POIS.REMOVE_EXHAUSTED_TITLE",
-                "MODSTRINGS.MODOPTIONS.POIS.REMOVE_EXHAUSTED_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
-        public bool RemoveExhaustedFields { get; set; }
+                // ---------------- Mini demolidor ----------------
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.ACTIVE_TITLE",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.ACTIVE_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+                public bool EnableMiniDemolior { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.POIS.REMOVE_NATURAL_TITLE",
-                "MODSTRINGS.MODOPTIONS.POIS.REMOVE_NATURAL_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
-        public bool RemoveExhaustedNaturalFields { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CHANCE_TITLE",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CHANCE_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F0")]
+                [Limit(0f, 100f, 1f)]
+                public float MiniDemoliorChancePercent { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.POIS.SPAWN_ON_KILL_TITLE",
-                "MODSTRINGS.MODOPTIONS.POIS.SPAWN_ON_KILL_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY")]
-        public bool SpawnMiningFieldOnKill { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.MAX_SIMULTANEOUS_TITLE",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.MAX_SIMULTANEOUS_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+                [Limit(1, 5)]
+                public int MiniDemoliorMaxSimultaneous { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.POIS.CHANCE_TITLE",
-                "MODSTRINGS.MODOPTIONS.POIS.CHANCE_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY", Format = "F0")]
-        [Limit(0f, 100f, 1f)]
-        public float SpawnChancePercent { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.GRACE_TITLE",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.GRACE_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+                [Limit(0, 100)]
+                public int MiniDemoliorGraceCycles { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.POIS.CAPACITY_TITLE",
-                "MODSTRINGS.MODOPTIONS.POIS.CAPACITY_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.POIS.CATEGORY", Format = "F0")]
-        [Limit(0.5f, 50f, 1f)]
-        public float MeteorFieldCapacityTons { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.RADIUS_TITLE",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.RADIUS_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
+                [Limit(5, 25)]
+                public int MiniDemoliorImpactRadius { get; set; }
 
-        // ---------------- Orbita (cont.) ----------------
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.ORBITA.MINING_IGNORE_ORBIT_TITLE",
-                "MODSTRINGS.MODOPTIONS.ORBITA.MINING_IGNORE_ORBIT_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.ORBITA.CATEGORY")]
-        public bool IgnoreOrbitWhileMining { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MIN_TITLE",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MIN_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F2")]
+                [Limit(-50f, 1000f)]
+                public float MiniDemoliorImpactTempMinC { get; set; }
 
-        // ---------------- Mini demolidor ----------------
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.ACTIVE_TITLE",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.ACTIVE_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
-        public bool EnableMiniDemolior { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MAX_TITLE",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MAX_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F2")]
+                [Limit(500f, 2500f)]
+                public float MiniDemoliorImpactTempMaxC { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CHANCE_TITLE",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CHANCE_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F0")]
-        [Limit(0f, 100f, 1f)]
-        public float MiniDemoliorChancePercent { get; set; }
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TITLE",
+                        "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.CATEGORY")]
+                public bool RescueTearCrew { get; set; }
 
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.MAX_SIMULTANEOUS_TITLE",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.MAX_SIMULTANEOUS_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
-        [Limit(1, 5)]
-        public int MiniDemoliorMaxSimultaneous { get; set; }
-
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.GRACE_TITLE",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.GRACE_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
-        [Limit(0, 100)]
-        public int MiniDemoliorGraceCycles { get; set; }
-
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.RADIUS_TITLE",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.RADIUS_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY")]
-        [Limit(5, 25)]
-        public int MiniDemoliorImpactRadius { get; set; }
-
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MIN_TITLE",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MIN_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F2")]
-        [Limit(-50f, 1000f)]
-        public float MiniDemoliorImpactTempMinC { get; set; }
-
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MAX_TITLE",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.TEMP_MAX_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.MINIDEMOLIDOR.CATEGORY", Format = "F2")]
-        [Limit(500f, 2500f)]
-        public float MiniDemoliorImpactTempMaxC { get; set; }
-
-        [JsonProperty]
-        [Option("MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TITLE",
-                "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.CATEGORY")]
-        public bool RescueTearCrew  { get; set; }
-
-        [JsonProperty]
-        public bool ForceRerollRoutes { get; set; }
+                [JsonProperty]
+                public bool ForceRerollRoutes { get; set; }
 
 
                 public ModOptions()
@@ -286,6 +304,7 @@ namespace StarMapExpanded
                         MeteorFieldPrefabId = "";
                         IgnoreOrbitWhileMining = false;
 
+
                         EnableMiniDemolior = true;
                         MiniDemoliorChancePercent = 1f;
                         MiniDemoliorMaxSimultaneous = 2;
@@ -295,6 +314,7 @@ namespace StarMapExpanded
                         MiniDemoliorImpactTempMaxC = 2000f;
 
                         DebugImpactorEta = 0f;
+                        VerboseLogs = true;
 
                         NotifyIdleRockets = true;
                         IdleNotifySeconds = 10f;
@@ -303,6 +323,8 @@ namespace StarMapExpanded
                         PlanetNotifyCooldownSeconds = 0f;
                         NotifyMeteorShowers = true;
                         MeteorAlertSeconds = 300f;
+                        NotifyMiniDemoliorSpawn = true;
+                        NotifyMiniDemoliorImpact = true;
 
                         RescueTearCrew = true;
 

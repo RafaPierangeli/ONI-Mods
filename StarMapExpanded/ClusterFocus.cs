@@ -7,7 +7,6 @@ namespace StarMapExpanded
 {
     internal static class ClusterFocus
 {
-    /// <summary>Unico lugar que desarma a rotina de foco do mapa estelar.</summary>
     private static readonly FieldInfo Moving =
         AccessTools.Field(typeof(ClusterMapScreen), "movingToTargetNISPosition");
 
@@ -26,12 +25,6 @@ namespace StarMapExpanded
         screen.StartCoroutine(Release(screen, 1.5f));
     }
 
-    /// <summary>
-    /// O vanilla so desarma o flag quando a camera chega a menos de 10u do alvo —
-    /// e se o jogador arrastar, se a entidade sumir ou se SelectHex lancar antes,
-    /// ele fica armado para sempre. Como OnShow(true) roda MoveToNISPosition a cada
-    /// abertura, a camera volta ao alvo toda vez que o mapa abre. Aqui soltamos.
-    /// </summary>
     private static IEnumerator Release(ClusterMapScreen screen, float seconds)
     {
         yield return new WaitForSecondsRealtime(seconds);

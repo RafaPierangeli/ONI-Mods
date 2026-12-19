@@ -7,13 +7,20 @@ namespace StarMapExpanded
 {
     internal static class OrbitMotor
     {
-        public const bool Diagnostics = true;
+        public static bool Diagnostics
+        {
+            get
+            {
+                ModOptions cfg = ModSettings.Current;
+                return cfg != null && cfg.VerboseLogs;
+            }
+        }
         private const float DiagInterval = 10f;
 
         /// <summary>Variações internas de período, em segundos por volta (6 células).</summary>
         private static readonly float[] SpeedTable =
         {
-            100f, 150f, 200f, 240f, 300f, 400f, 450f, 600f, 900f
+            150f, 240f, 300f, 360f, 450f, 600f, 750f,900f
         };
 
         private const float DefaultSecondsPerOrbit = 300f;
@@ -28,13 +35,13 @@ namespace StarMapExpanded
 
         // ==================================================================
 
-                public static void OnSaveLoaded()
+        public static void OnSaveLoaded()
         {
             Planets.Clear();
             LoggedPlanets.Clear();
         }
 
-                /// <summary>
+        /// <summary>
         /// Foguete ocupado = não orbita e não é arrastado.
         ///
         /// Duas condições, ambas verificadas no próprio foguete (nenhuma heurística de célula):
@@ -57,42 +64,6 @@ namespace StarMapExpanded
             string ignored;
             return IsBusy(grid, c, out ignored);
         }
-
-        // internal static bool IsBusy(ClusterGrid grid, Clustercraft c, out string reason)
-        // {
-        //     reason = null;
-
-        //     if (grid == null || c.IsNullOrDestroyed()) return false;
-
-        //     ModOptions cfg = ModSettings.Current;
-        //     if (cfg == null || !cfg.IgnoreOrbitWhileMining) return false;
-
-        //     // ---- 1) Acoplado a algo do mapa ----
-        //     if (grid.GetVisibleEntityOfLayerAtCell(c.Location, EntityLayer.POI) != null)
-        //     {
-        //         reason = "acoplado a POI";
-        //         return true;
-        //     }
-
-        //     // ---- 2) Trabalhando: tags do próprio foguete ----
-        //     KPrefabID kpid = c.GetComponent<KPrefabID>();
-        //     if (kpid != null)
-        //     {
-        //         if (kpid.HasTag(GameTags.RocketDrilling))
-        //         {
-        //             reason = "perfurando";
-        //             return true;
-        //         }
-
-        //         if (kpid.HasTag(GameTags.RocketCollectingResources))
-        //         {
-        //             reason = "colhendo";
-        //             return true;
-        //         }
-        //     }
-
-        //     return false;
-        // }
 
 
         internal static bool IsBusy(ClusterGrid grid, Clustercraft c, out string reason)
@@ -140,7 +111,7 @@ namespace StarMapExpanded
 
             return false;
         }
-        
+
         public static void Tick(Clustercraft craft, float dt)
         {
             if (craft.IsNullOrDestroyed()) return;
@@ -175,7 +146,7 @@ namespace StarMapExpanded
             {
 
                 st.WorldId = -1;
-                Diag(st, craft, "em viagem / com ordem", dt);
+                if (cfg.VerboseLogs) Diag(st, craft, "em viagem / com ordem", dt);
                 return;
             }
 
@@ -183,7 +154,7 @@ namespace StarMapExpanded
             string busy;
             if (IsBusy(grid, craft, out busy))
             {
-                Diag(st, craft, "parado: " + busy, dt);
+                if (cfg.VerboseLogs) Diag(st, craft, "parado: " + busy, dt);
                 return;
             }
 
@@ -196,7 +167,7 @@ namespace StarMapExpanded
                 planet = ResolvePlanet(grid, craft.Location, -1);
                 if (planet == null)
                 {
-                    Diag(st, craft, "sem planeta adjacente", dt);
+                    if (cfg.VerboseLogs) Diag(st, craft, "sem planeta adjacente", dt);
                     return;
                 }
             }
@@ -208,7 +179,7 @@ namespace StarMapExpanded
             ProcessPlanet(grid, clock, planet, world.id, st, dt);
         }
 
-          public static void OnPlanetMoved(ClusterGrid grid, AxialI oldCenter, AxialI newCenter, int worldId)
+        public static void OnPlanetMoved(ClusterGrid grid, AxialI oldCenter, AxialI newCenter, int worldId)
         {
             if (grid == null) return;
 
@@ -361,6 +332,7 @@ namespace StarMapExpanded
         private static void ProcessPlanet(ClusterGrid grid, GameClock clock, ClusterGridEntity planet,
                                           int worldId, OrbitState st, float dt)
         {
+            ModOptions cfg = ModSettings.Current;
             PlanetOrbit po;
             if (!Planets.TryGetValue(worldId, out po))
             {
@@ -387,7 +359,7 @@ namespace StarMapExpanded
                 return;
             }
 
-            if (step == po.LastStep)
+            if (step == po.LastStep && cfg.VerboseLogs)
             {
                 Diag(st, po, "acumulando", dt);
                 return;
@@ -702,7 +674,6 @@ namespace StarMapExpanded
         // ==================================================================
         private static void Diag(OrbitState st, Clustercraft craft, string verdict, float dt)
         {
-            if (!Diagnostics) return;
             st.DiagTimer += dt;
             if (st.DiagTimer < DiagInterval) return;
             st.DiagTimer = 0f;
@@ -712,7 +683,6 @@ namespace StarMapExpanded
 
         private static void Diag(OrbitState st, PlanetOrbit po, string verdict, float dt)
         {
-            if (!Diagnostics) return;
             st.DiagTimer += dt;
             if (st.DiagTimer < DiagInterval) return;
             st.DiagTimer = 0f;

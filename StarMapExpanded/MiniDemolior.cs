@@ -7,6 +7,8 @@ namespace StarMapExpanded
 {
     public sealed class MiniDemolior : KMonoBehaviour, ISim1000ms
     {
+
+        private Notification notice;
         private static readonly List<MiniDemolior> All = new List<MiniDemolior>(8);
 
         [Serialize] public int MaxHealth;
@@ -19,12 +21,15 @@ namespace StarMapExpanded
 
         protected override void OnSpawn()
         {
+            base.OnSpawn();
             if (!All.Contains(this)) All.Add(this);
         }
 
         protected override void OnCleanUp()
         {
+            if (notice != null) { notice.Clear(); notice = null; }
             All.Remove(this);
+            base.OnCleanUp();
         }
 
         internal static int CountActive()
@@ -146,6 +151,7 @@ namespace StarMapExpanded
                 comp.RadiusCells = cfg.MiniDemoliorImpactRadius;
 
                 go.SetActive(true);
+                comp.EnsureNotice(target.id);
 
                 detail = "prefab=hp_" + hp + " world=" + target.id
                        + " edge=(" + edge.Q + "," + edge.R + ")"
@@ -182,6 +188,7 @@ namespace StarMapExpanded
         public void Sim1000ms(float dt)
         {
             if (resolved) return;
+            EnsureNotice();
 
             LargeImpactorStatus.Instance status = gameObject.GetSMI<LargeImpactorStatus.Instance>();
             if (status == null) return;
@@ -211,15 +218,27 @@ namespace StarMapExpanded
                     ModOptions cfg = ModSettings.Current;
                     if (cfg != null && cfg.NotifyMiniDemoliorImpact)
                     {
-                    MiniDemoliorNotify.Impact(centreCell, RadiusCells);
+                        MiniDemoliorNotify.Impact(centreCell, RadiusCells);
                     }
                     Util.KDestroyGameObject(gameObject);
-                    
+
                 }
                 // Cratera ocupada: fica vivo e tenta de novo no segundo seguinte.
                 // Sem isso, dois impactores chegando juntos fariam um deles sumir sem efeito.
             }
         }
+
+        private void EnsureNotice(int fallbackWorldId = -1)
+        {
+            if (notice != null) return;
+
+            ModOptions cfg = ModSettings.Current;
+            if (cfg == null || !cfg.NotifyMiniDemoliorSpawn) return;
+
+            notice = MiniDemoliorNotify.Make(this, fallbackWorldId);
+            if (notice != null) MiniDemoliorNotify.Add(notice);
+        }
+
 
         /// <summary>
         /// Abatido: campo de mineração na célula onde morreu, com o DOBRO da capacidade

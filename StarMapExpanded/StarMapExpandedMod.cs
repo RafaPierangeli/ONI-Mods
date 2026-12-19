@@ -10,12 +10,8 @@ namespace StarMapExpanded
     {
         public const string LOG_PREFIX = "[StarMapExpanded] ";
 
-        //internal static ModOptions Config;
-
         public override void OnLoad(Harmony harmony)
         {
-            try
-            {
                 PUtil.InitLibrary(true);
                 new POptions().RegisterOptions(this, typeof(ModOptions));
                 ModSettings.Init();
@@ -43,13 +39,7 @@ namespace StarMapExpanded
                 else
                 {
                     UnityEngine.Debug.Log(LOG_PREFIX + "[CFG] PlanetMotions=null");
-                }
-                    
-            }
-            catch (Exception e)
-            {
-                UnityEngine.Debug.LogError(LOG_PREFIX + "falha ao carregar: " + e);
-            }
+                }    
         }
     
     }

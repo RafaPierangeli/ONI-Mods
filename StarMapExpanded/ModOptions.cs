@@ -88,12 +88,6 @@ namespace StarMapExpanded
                 public float DebugImpactorEta { get; set; }
 
                 [JsonProperty]
-                [Option("MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TITLE",
-                        "MODSTRINGS.MODOPTIONS.DEBUG.FIELD_PREFAB_TOOLTIP",
-                        "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
-                public string MeteorFieldPrefabId { get; set; }
-
-                [JsonProperty]
                 [Option("MODSTRINGS.MODOPTIONS.DEBUG.VERBOSE_LOGS_TITLE",
                         "MODSTRINGS.MODOPTIONS.DEBUG.VERBOSE_LOGS_TOOLTIP",
                         "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
@@ -142,7 +136,7 @@ namespace StarMapExpanded
                 [Option("MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TITLE",
                         "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.METEOR_LEAD_TIME_TOOLTIP",
                         "MODSTRINGS.MODOPTIONS.NOTIFICATIONS.CATEGORY", Format = "F0")]
-                [Limit(10f, 600f, 1f)]
+                [Limit(10f, 6000f, 1f)]
                 public float MeteorAlertSeconds { get; set; }
 
                 [JsonProperty]
@@ -301,7 +295,6 @@ namespace StarMapExpanded
                         SpawnChancePercent = 50f;
                         MeteorFieldCapacityTons = 8f;
                         NotifyNewMiningField = true;
-                        MeteorFieldPrefabId = "";
                         IgnoreOrbitWhileMining = false;
 
 
@@ -314,7 +307,7 @@ namespace StarMapExpanded
                         MiniDemoliorImpactTempMaxC = 2000f;
 
                         DebugImpactorEta = 0f;
-                        VerboseLogs = true;
+                        VerboseLogs = false;
 
                         NotifyIdleRockets = true;
                         IdleNotifySeconds = 10f;
@@ -322,7 +315,7 @@ namespace StarMapExpanded
                         NotifyOrbitRotated = true;
                         PlanetNotifyCooldownSeconds = 0f;
                         NotifyMeteorShowers = true;
-                        MeteorAlertSeconds = 300f;
+                        MeteorAlertSeconds = 1200f;
                         NotifyMiniDemoliorSpawn = true;
                         NotifyMiniDemoliorImpact = true;
 

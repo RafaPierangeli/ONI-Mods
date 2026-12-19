@@ -37,8 +37,7 @@ namespace StarMapExpanded
                     public static LocString METEOR_TITLE =
                         "Meteor shower approaching {0}";
                     public static LocString METEOR_TOOLTIP =
-                        "A meteor shower is heading for <b>{0}</b> and will arrive in " +
-                        "{1} s. Click to open the star map on the planet.";
+                        "A meteor shower is heading for <b>{0}</b> and will arrive in <b>{1}</b>.\n Click to open the star map on the planet.";
 
                     public static LocString METEOR_FALLBACK =
                     "A meteor shower is on its way to a planet.";
@@ -55,13 +54,19 @@ namespace StarMapExpanded
                     // ---- Mini-demolidor -------------------------------------------------
                     public static LocString MINIDEMOLIOR_SPAWN_TITLE = "Mini-Demolior inbound: {0}";
 
-                    public static LocString MINIDEMOLIOR_SPAWN_TOOLTIP = "<b>A mini-demolior</b> is en route to <b>{0}</b>.\nImpact radius: <b>{1}</b> cells.\nClick to track it on the starmap.";
+                    public static LocString MINIDEMOLIOR_SPAWN_TOOLTIP = "<b>A mini-demolior</b> is en route to <b>{0}</b>.\nImpact radius: <b>{1}</b> cells.\nArrival in: <b>{2}</b>.\nClick to track it on the starmap.";
 
                     public static LocString MINIDEMOLIOR_IMPACT_TITLE = "Impact on {0}";
 
                     public static LocString MINIDEMOLIOR_IMPACT_TOOLTIP = "<b>A mini-demolior struck {0}.</b>\nCrater of <b>{1}</b> cells.\nClick to go to the site.";
 
                     public static LocString MINIDEMOLIOR_IMPACT_TOOLTIP_PLAIN = "A mini-demolior struck the surface. Click to go to the crater.";
+
+                    //----Rockets Idle --------
+
+                    public static LocString ROCKET_IDLE_TITLE = "RocketAwaiting orders: {0}";
+                    public static LocString ROCKET_IDLE_TOOLTIP = "<b>{0}</b> is parked in orbit with no destination set. Click to open the star map on the rocket.";
+                    public static LocString ROCKET_IDLE_FALLBACK = "A rocket is awaiting orders in orbit.";
 
                 }
                 public static class HOVER
@@ -164,10 +169,6 @@ namespace StarMapExpanded
                 public static LocString IMPACTOR_ETA_TITLE = "Debug: impactor Mini Demolior/Demolior (s)";
                 public static LocString IMPACTOR_ETA_TOOLTIP =
                     "Testing only. Any value above 0 applies this ETA to the impactor in flight \non the next second. Change the value to fire it again. 0 = off.";
-
-                public static LocString FIELD_PREFAB_TITLE = "Forced field prefab";
-                public static LocString FIELD_PREFAB_TOOLTIP =
-                    "Prefab id used for ALL meteor fields, ignoring the table by meteor type. \nLeave empty to use the table.";
 
                 public static LocString VERBOSE_LOGS_TITLE = "Verbose logging";
                 public static LocString VERBOSE_LOGS_TOOLTIP =

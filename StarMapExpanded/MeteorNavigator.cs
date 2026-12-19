@@ -7,6 +7,47 @@ namespace StarMapExpanded
 {
     internal static class MeteorNavigator
     {
+        [HarmonyPatch(typeof(ClusterTraveler), "AdvancePathOneStep")]
+        internal static class ClusterTraveler_AdvancePathOneStep_MeteorGate_Patch
+        {
+            private static bool blockLogged;
+
+            /// <summary>
+            /// Roda uma vez, no PatchAll: prova que o Harmony aplicou. Foi a falta disso que
+            /// deixou o patch anterior mudo — GetComponent&lt;SMI&gt;() devolvia null e o prefix
+            /// saia pelo 'return true' sem nenhum aviso.
+            /// </summary>
+            private static void Prepare(MethodBase original)
+            {
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                    + "[METEOR] gate instalado em ClusterTraveler.AdvancePathOneStep");
+            }
+            private static bool Prefix(ClusterTraveler __instance)
+            {
+                if (__instance == null) return true;
+
+                // GetSMI, NAO GetComponent: Instance e' StateMachine.Instance, nao Component.
+                ClusterMapMeteorShower.Instance smi =
+                    __instance.gameObject.GetSMI<ClusterMapMeteorShower.Instance>();
+                if (smi == null) return true;                       // nao e chuva de meteoro
+
+                List<AxialI> path = __instance.CurrentPath;
+                if (path == null || path.Count != 1) return true;    // so o ultimo no
+
+                double now = (double)GameUtil.GetCurrentTimeInCycles() * 600.0;
+                if ((double)smi.ArrivalTime <= now) return true;     // prazo venceu: cai
+
+                if (!blockLogged)
+                {
+                    blockLogged = true;
+                    UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                        + "[METEOR] gate segurou o ultimo no | world=" + smi.DestinationWorldID
+                        + " falta=" + ((double)smi.ArrivalTime - now).ToString("0.0") + "s");
+                }
+
+                return false;                                       // retorno = default = false
+            }
+        }
         // m_destination é [Serialize] e privado. SetDestination tem
         // DebugUtil.Assert("no world there") e a célula da chuva é espaço VAZIO — por isso
         // escrevemos o campo direto. É o único caminho que funciona quando o planeta anda
@@ -42,7 +83,7 @@ namespace StarMapExpanded
             nextAudit = now + 1f;
 
             int found = Scan(grid, cm, -1, false);
-            MeteorReward.EnsureReady();
+            //MeteorReward.EnsureReady();
             MeteorReward.Audit(grid); 
             MeteorAlert.Prune();
 
@@ -116,26 +157,7 @@ namespace StarMapExpanded
             return seen;
         }
 
-        /// <summary>
-        /// Duas intervenções, e só duas.
-        ///
-        /// 1) Chuva e planeta na MESMA célula -> impacto imediato.
-        ///    O vanilla não faz isso sozinho: ele só transita para 'arrived' no
-        ///    ClusterDestinationReached, que o ClusterTraveler emite quando a CHUVA muda de
-        ///    posição até o destino. Se é o planeta que anda para cima da chuva, a chuva não
-        ///    se move — nenhum evento, nenhuma queda. Precisamos forçar.
-        ///
-        /// 2) Planeta andou e a chuva aponta para a célula antiga -> realinhar.
-        ///    Setup(wid, ArrivalTime) preserva o prazo e recalcula Speed para o caminho novo.
-        ///
-        /// NÃO EXISTE mais antecipação por proximidade (distância <= 1). Era ela que
-        /// queimava os últimos 180 s de voo: a chuva passa por distância 1 naturalmente, um
-        /// passo antes de chegar.
-        ///
-        /// NÃO EXISTE mais Arm() por prazo vencido nem por caminho vazio: ele reescrevia
-        /// ArrivalTime para now+30 e derrubava qualquer prazo maior. Chuva travada já é
-        /// coberta por ClusterPathTools.ReviveAll.
-        /// </summary>
+
         private static void Resolve(ClusterGrid grid, ClusterMapMeteorShower.Instance smi,
                                     AxialI dest, double now, bool moved)
         {
@@ -223,7 +245,12 @@ namespace StarMapExpanded
 
             if (SelectorDestination != null) SelectorDestination.SetValue(sel, ent.Location);
 
+            float prevArrival = smi.ArrivalTime;
+            smi.ArrivalTime = (float)now;
+
             bool fired = NavigationEvents.FireArrival(sel);
+
+            if (!fired) smi.ArrivalTime = prevArrival;
 
             if (fired)
             {

@@ -55,11 +55,6 @@ namespace StarMapExpanded
                     Diag.Log("[MINI] criado | ciclo " + GameUtil.GetCurrentTimeInCycles().ToString("0.00")
                     + " | " + detail + " | total=" + spawnedTotal);
                 }
-
-                if (cfg.NotifyMiniDemoliorSpawn)
-                {
-                    MiniDemoliorNotify.Spawn(launched, worldId, cfg.MiniDemoliorImpactRadius);
-                }
             }
             else if (cfg.VerboseLogs)
             {

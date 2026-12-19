@@ -13,36 +13,9 @@ namespace StarMapExpanded
         }
     }
 
-    /// <summary>
-    /// Campo de mineracao ao abater meteoro ou mini-demolidor.
-    ///
-    /// MASSA E DO JOGO. Nao escrevemos poiCapacity nem poiTotalCapacity.
-    ///
-    /// Motivo (verificado no codigo do jogo): HarvestablePOIStates.InitializeStates, no
-    /// root.Enter, executa
-    ///     poiCapacity = Random.Range(0f, configuration.GetMaxCapacity())
-    /// e esse Enter roda DEPOIS do nosso SpawnAt. A escrita em poiCapacity era sempre
-    /// sobrescrita por um sorteio, e o postfix de DeltaPOICapacity mascarava o efeito
-    /// clampando na primeira mineragem. Removido o controle de massa, o subsistema inteiro
-    /// (forcedCaps, reflection em poiTotalCapacity, clamp de teto) deixa de existir.
-    ///
-    /// O que permanece: tag de origem, adocao pos-load, remocao por esgotamento e notificacao.
-    /// </summary>
     internal static class MeteorReward
     {
-        /// <summary>
-        /// Massa a partir da qual o campo conta como esgotado. 0,01 kg e praticamente zero:
-        /// o campo some no mesmo tick em que o foguete tira o ultimo recurso.
-        /// </summary>
         private const float EmptyThresholdKg = 0.01f;
-
-        /// <summary>
-        /// Janela minima entre o nascimento/adocao do campo e a avaliacao de remocao.
-        ///
-        /// NAO e por causa de foguete. E porque HarvestablePOIStates inicializa um frame
-        /// depois do SetActive: nesse instante configuration ainda e null e poiCapacity le 0.
-        /// Sem esta guarda, um campo natural recem-adotado seria apagado no primeiro tick.
-        /// </summary>
         private const float RemovalGraceSeconds = 1.5f;
 
         private const float RegisterGraceSeconds = 1.5f;
@@ -59,9 +32,6 @@ namespace StarMapExpanded
             public bool RegistrationChecked;
             public int RegistrationTries;
             public float NextRegistrationTry;
-            public bool Notified;
-
-            /// <summary>true = POI do mapa. false = criado por meteoro ou mini-demolidor.</summary>
             public bool IsNatural;
         }
 
@@ -69,7 +39,7 @@ namespace StarMapExpanded
         private static readonly List<int> scratch = new List<int>(8);
         private static readonly List<ClusterGridEntity> buffer = new List<ClusterGridEntity>(32);
 
-        private static bool readyLogged;
+        //private static bool readyLogged;
         private static bool resolveFailedLogged;
         private static int spawnedThisSession;
         private static int removedThisSession;
@@ -82,7 +52,7 @@ namespace StarMapExpanded
             scratch.Clear();
             buffer.Clear();
 
-            readyLogged = false;
+            //readyLogged = false;
             resolveFailedLogged = false;
             spawnedThisSession = 0;
             removedThisSession = 0;
@@ -91,47 +61,47 @@ namespace StarMapExpanded
         }
 
         // ==================================================================
-        public static void EnsureReady()
-        {
-            if (readyLogged) return;
-            readyLogged = true;
+        // public static void EnsureReady()
+        // {
+        //     if (readyLogged) return;
+        //     readyLogged = true;
 
-            ModOptions cfg = ModSettings.Current;
-            if (cfg == null) return;
+        //     ModOptions cfg = ModSettings.Current;
+        //     if (cfg == null) return;
 
-            List<string> problems = new List<string>();
-            MeteorFieldMap.Validate(problems);
-            for (int i = 0; i < problems.Count; i++)
-                UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-                    + "[REWARD] tabela: " + problems[i]);
+        //     List<string> problems = new List<string>();
+        //     MeteorFieldMap.Validate(problems);
+        //     for (int i = 0; i < problems.Count; i++)
+        //         UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+        //             + "[REWARD] tabela: " + problems[i]);
 
-            UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-                + "[REWARD] sistema pronto | gerar=" + (cfg.SpawnMiningFieldOnKill ? "SIM" : "NAO")
-                + " chance=" + cfg.SpawnChancePercent.ToString("0") + "%"
-                + " finitos=" + (cfg.FinitePOIs ? "SIM" : "NAO")
-                + " removemCriados=" + (cfg.RemoveExhaustedFields ? "SIM" : "NAO")
-                + " removemNaturais=" + (cfg.RemoveExhaustedNaturalFields ? "SIM" : "NAO")
-                + " notifica=" + (cfg.NotifyNewMiningField ? "SIM" : "NAO")
-                + " | massa = do prefab (vanilla)");
+        //     UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+        //         + "[REWARD] sistema pronto | gerar=" + (cfg.SpawnMiningFieldOnKill ? "SIM" : "NAO")
+        //         + " chance=" + cfg.SpawnChancePercent.ToString("0") + "%"
+        //         + " finitos=" + (cfg.FinitePOIs ? "SIM" : "NAO")
+        //         + " removemCriados=" + (cfg.RemoveExhaustedFields ? "SIM" : "NAO")
+        //         + " removemNaturais=" + (cfg.RemoveExhaustedNaturalFields ? "SIM" : "NAO")
+        //         + " notifica=" + (cfg.NotifyNewMiningField ? "SIM" : "NAO")
+        //         + " | massa = do prefab (vanilla)");
 
-            Tabela();
-        }
+        //     Tabela();
+        // }
 
-        private static void Tabela()
-        {
-            string[] keys =
-            {
-                "gold", "biological", "copper", "iron", "snow", "oxylite", "regolith", "lightdust", "heavydust",
-                "ice", "iceandtrees",
-                "bleachstone", "generico"
-            };
+        // private static void Tabela()
+        // {
+        //     string[] keys =
+        //     {
+        //         "gold", "biological", "copper", "iron", "snow", "oxylite", "regolith", "lightdust", "heavydust",
+        //         "ice", "iceandtrees",
+        //         "bleachstone", "generico"
+        //     };
 
-            for (int i = 0; i < keys.Length; i++)
-            {
-                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-                    + "[REWARD] tabela '" + keys[i] + "' -> " + MeteorFieldMap.DescribePool(keys[i]));
-            }
-        }
+        //     for (int i = 0; i < keys.Length; i++)
+        //     {
+        //         UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+        //             + "[REWARD] tabela '" + keys[i] + "' -> " + MeteorFieldMap.DescribePool(keys[i]));
+        //     }
+        // }
 
         public static void OnShotDown(ClusterMapMeteorShower.Instance smi)
         {
@@ -166,8 +136,7 @@ namespace StarMapExpanded
                 }
             }
 
-            string picked = (cfg.MeteorFieldPrefabId ?? "").Trim();
-            if (string.IsNullOrEmpty(picked)) picked = MeteorFieldMap.Pick(key);
+            string picked = MeteorFieldMap.Pick(key);
 
             UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                 + "[REWARD] meteoro '" + smi.gameObject.GetProperName()
@@ -471,16 +440,6 @@ namespace StarMapExpanded
             if (f.Go != null) Util.KDestroyGameObject(f.Go);
         }
 
-        /// <summary>
-        /// Adota campos que ja estavam na grade (pos-load) e os criados por outros caminhos.
-        ///
-        /// FILTRO POR ORIGEM:
-        ///   - com tag de meteoro  -> sempre adotado (campo criado aqui)
-        ///   - sem tag             -> so com RemoveExhaustedNaturalFields ligado
-        ///
-        /// Exige HarvestablePOIClusterGridEntity: ArtifactSpacePOI_* nao tem
-        /// HarvestablePOIStates e nao teria poiCapacity para avaliar.
-        /// </summary>
         private static void DiscoverExisting(ClusterGrid grid)
         {
             float now = Time.unscaledTime;

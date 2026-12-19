@@ -348,10 +348,15 @@ namespace StarMapExpanded
             return id;
         }
 
+        // private static long Key(int x, int y)
+        // {
+        //     return (long)x << 32 | (long)((ulong)y);
+        // }
+
         private static long Key(int x, int y)
-        {
-            return (long)x << 32 | (long)((ulong)y);
-        }
+{
+    return ((long)x << 32) | (uint)y;
+}
     }
 
     // ======================================================================

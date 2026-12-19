@@ -3,26 +3,11 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>Tag que marca um campo gerado por meteoro. Serializada no save.</summary>
     internal static class MeteorFieldTag
     {
         internal static readonly Tag Id = new Tag("StarMapExpandedMeteorField");
     }
 
-    /// <summary>
-    /// Bloqueia o reabastecimento de POI.
-    ///
-    /// Fonte: HarvestablePOIStates.InitializeStates registra
-    ///     recharging.EventHandler(GameHashes.NewDay) -> smi.RechargePOI(600f)
-    /// e RechargePOI e o UNICO caminho que AUMENTA a capacidade. Mineracao usa
-    /// DeltaPOICapacity com delta negativo e nao passa por aqui — logo a mineracao fica
-    /// totalmente intocada.
-    ///
-    /// TRES MOTIVOS DE BLOQUEIO:
-    ///   1. FinitePOIs ligado            -> nenhum campo recarrega;
-    ///   2. campo de meteoro              -> SEMPRE finito, com ou sem a opcao;
-    ///   3. campo a um frame da remocao   -> nao ressuscitar quem vai sumir.
-    /// </summary>
     [HarmonyPatch(typeof(HarvestablePOIStates.Instance), "RechargePOI")]
     internal static class HarvestablePOIStates_RechargePOI_Patch
     {

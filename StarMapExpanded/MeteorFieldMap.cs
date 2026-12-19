@@ -253,56 +253,56 @@ namespace StarMapExpanded
             return Normalized[Normalized.Length - 1];
         }
 
-        internal static void Validate(List<string> problems)
-        {
-            for (int i = 0; i < Normalized.Length; i++)
-            {
-                string[] keys = Normalized[i].Keys;
-                if (keys == null) continue;
+        // internal static void Validate(List<string> problems)
+        // {
+        //     for (int i = 0; i < Normalized.Length; i++)
+        //     {
+        //         string[] keys = Normalized[i].Keys;
+        //         if (keys == null) continue;
 
-                for (int k = 0; k < keys.Length; k++)
-                {
-                    for (int j = 0; j < Normalized.Length; j++)
-                    {
-                        if (j == i) continue;
-                        string[] other = Normalized[j].Keys;
-                        if (other == null) continue;
+        //         for (int k = 0; k < keys.Length; k++)
+        //         {
+        //             for (int j = 0; j < Normalized.Length; j++)
+        //             {
+        //                 if (j == i) continue;
+        //                 string[] other = Normalized[j].Keys;
+        //                 if (other == null) continue;
 
-                        for (int m = 0; m < other.Length; m++)
-                        {
-                            if (other[m] != keys[k]) continue;
-                            problems.Add("chave '" + keys[k] + "' aparece nas entradas "
-                                + i + " e " + j + "; a segunda nunca será sorteada");
-                        }
-                    }
-                }
-            }
+        //                 for (int m = 0; m < other.Length; m++)
+        //                 {
+        //                     if (other[m] != keys[k]) continue;
+        //                     problems.Add("chave '" + keys[k] + "' aparece nas entradas "
+        //                         + i + " e " + j + "; a segunda nunca será sorteada");
+        //                 }
+        //             }
+        //         }
+        //     }
 
-            // Colisao de Contains: chave curta que apareceria dentro de outra mais longa.
-            for (int i = 0; i < Normalized.Length; i++)
-            {
-                string[] a = Normalized[i].Keys;
-                if (a == null) continue;
+        //     // Colisao de Contains: chave curta que apareceria dentro de outra mais longa.
+        //     for (int i = 0; i < Normalized.Length; i++)
+        //     {
+        //         string[] a = Normalized[i].Keys;
+        //         if (a == null) continue;
 
-                for (int k = 0; k < a.Length; k++)
-                {
-                    for (int j = 0; j < i; j++)
-                    {
-                        string[] b = Normalized[j].Keys;
-                        if (b == null) continue;
+        //         for (int k = 0; k < a.Length; k++)
+        //         {
+        //             for (int j = 0; j < i; j++)
+        //             {
+        //                 string[] b = Normalized[j].Keys;
+        //                 if (b == null) continue;
 
-                        for (int m = 0; m < b.Length; m++)
-                        {
-                            if (a[k] == b[m]) continue;
-                            if (!a[k].Contains(b[m])) continue;
-                            problems.Add("chave '" + b[m] + "' (entrada " + j
-                                + ") tambem casa com '" + a[k] + "' (entrada " + i
-                                + "); a entrada " + j + " vence por vir antes");
-                        }
-                    }
-                }
-            }
-        }
+        //                 for (int m = 0; m < b.Length; m++)
+        //                 {
+        //                     if (a[k] == b[m]) continue;
+        //                     if (!a[k].Contains(b[m])) continue;
+        //                     problems.Add("chave '" + b[m] + "' (entrada " + j
+        //                         + ") tambem casa com '" + a[k] + "' (entrada " + i
+        //                         + "); a entrada " + j + " vence por vir antes");
+        //                 }
+        //             }
+        //         }
+        //     }
+        // }
 
         private static string Normalize(string s)
         {

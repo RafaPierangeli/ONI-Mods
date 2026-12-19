@@ -14,18 +14,6 @@ namespace StarMapExpanded
         }
     }
 
-    /// <summary>
-    /// Avisa quando um foguete para em órbita sem destino definido. Clicar abre o mapa
-    /// estelar no foguete.
-    ///
-    /// POR QUE COMPONENTE E NÃO VARREDURA: uma varredura no PlanetMover roda só com
-    /// EnablePlanetMotion ligado. O aviso desapareceria justamente para quem desligou o
-    /// movimento. Cada foguete cuida de si, a cada 4 s.
-    ///
-    /// MINERAÇÃO: detectada por tag (GameTags.RocketDrilling / RocketCollectingResources),
-    /// que é o mesmo critério do vanilla e do mod de referência. CanRocketDrill() do
-    /// RocketClusterDestinationSelector é PRIVADO e não pode ser chamado daqui.
-    /// </summary>
     public sealed class RocketIdleWatcher : KMonoBehaviour, ISim4000ms
     {
         private Clustercraft craft;
@@ -92,7 +80,7 @@ namespace StarMapExpanded
             string name = craft.GetProperName();
 
             notification = new Notification(
-                string.Format((string)RocketIdleStrings.TITLE, name),
+                string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.ROCKET_IDLE_TITLE, name),
                 NotificationType.MessageImportant,
                 Tooltip,
                 craft,                                     // tooltip_data
@@ -138,23 +126,9 @@ namespace StarMapExpanded
         private static string Tooltip(List<Notification> notifications, object data)
         {
             Clustercraft c = data as Clustercraft;
-            if (c.IsNullOrDestroyed()) return (string)RocketIdleStrings.TOOLTIP_FALLBACK;
+            if (c.IsNullOrDestroyed()) return MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.ROCKET_IDLE_FALLBACK;
 
-            return string.Format((string)RocketIdleStrings.TOOLTIP, c.GetProperName());
+            return string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.ROCKET_IDLE_TOOLTIP, c.GetProperName());
         }
-    }
-
-    /// <summary>
-    /// Strings próprias para não depender da estrutura do MODSTRINGS. Ao migrar para o
-    /// PLib, basta trocar a classe por MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY — e rodar uma
-    /// vez para o .po ser gerado.
-    /// </summary>
-    public static class RocketIdleStrings
-    {
-        public static LocString TITLE = "Awaiting orders: {0}";
-        public static LocString TOOLTIP =
-            "<b>{0}</b> is parked in orbit with no destination set. Click to open the star map.";
-        public static LocString TOOLTIP_FALLBACK =
-            "A rocket is awaiting orders in orbit.";
     }
 }

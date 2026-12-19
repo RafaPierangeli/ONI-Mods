@@ -8,7 +8,6 @@ namespace StarMapExpanded
     {
         private const float FallbackLeadSeconds = 60f;
         private const float UnitsPerCell = 600f;
-        private const float DiagInterval = 10f;
 
         private sealed class Alert
         {
@@ -17,7 +16,6 @@ namespace StarMapExpanded
             public ClusterMapMeteorShower.Instance Smi;
             public float ArrivalTime;
             public Notification Notice;
-            public float NextDiag;
         }
 
         private enum Source { None = 0, Real = 1, Prazo = 2 }
@@ -25,20 +23,15 @@ namespace StarMapExpanded
         private struct Take
         {
             public double Prazo;
-            public double OneCell;
-            public double Real;
             public double Adopted;
             public Source From;
-            public int PathCount;
-            public float Speed;
         }
 
         private static readonly Dictionary<int, Alert> active = new Dictionary<int, Alert>(4);
-        private static readonly Dictionary<int, float> diagNext = new Dictionary<int, float>(4);
+
         private static readonly List<int> scratch = new List<int>(4);
         private static bool loggedDisabled;
 
-        /// <summary>Base das chuvas. Nunca GameClock.GetTime().</summary>
         private static double CycleSeconds()
         {
             return (double)GameUtil.GetCurrentTimeInCycles() * UnitsPerCell;
@@ -64,7 +57,6 @@ namespace StarMapExpanded
 
             int id = shower.GetInstanceID();
             Take t = Measure(smi);
-            Diag(shower, planet, id, t);
 
             if (t.From == Source.None || t.Adopted <= 0.0) { Remove(id); return; }
 
@@ -113,36 +105,12 @@ namespace StarMapExpanded
             scratch.Clear();
         }
 
-        // ==================================================================
-
         private static Take Measure(ClusterMapMeteorShower.Instance smi)
         {
             Take t = new Take();
-
             t.Prazo = (double)smi.ArrivalTime - CycleSeconds();
-            t.Speed = smi.GetSpeed();
-
-            ClusterTraveler trav = smi.GetComponent<ClusterTraveler>();
-            List<AxialI> path = (trav != null) ? trav.CurrentPath : null;
-            t.PathCount = (path != null) ? path.Count : -1;
-
-            if (t.Speed > 0.001f)
-            {
-                t.OneCell = (double)UnitsPerCell / t.Speed;
-                t.Real = t.Prazo - t.OneCell;
-
-                if (t.Real > 0.0) { t.Adopted = t.Real; t.From = Source.Real; }
-                else if (t.Prazo > 0.0) { t.Adopted = t.Prazo; t.From = Source.Prazo; }
-                else { t.Adopted = 0.0; t.From = Source.None; }
-            }
-            else
-            {
-                t.OneCell = 0.0;
-                t.Real = 0.0;
-                t.Adopted = (t.Prazo > 0.0) ? t.Prazo : 0.0;
-                t.From = (t.Prazo > 0.0) ? Source.Prazo : Source.None;
-            }
-
+            t.Adopted = (t.Prazo > 0.0) ? t.Prazo : 0.0;
+            t.From = (t.Prazo > 0.0) ? Source.Prazo : Source.None;
             return t;
         }
 
@@ -183,36 +151,81 @@ namespace StarMapExpanded
 
             if (notifier == null)
             {
-                UnityEngine.Debug.LogError(StarMapExpandedMod.LOG_PREFIX
-                    + "[METEOR] Notifier não encontrado; nenhum alerta exibido.");
                 return;
             }
 
-            notifier.Add(alert.Notice, "");
+            notifier.Add(alert.Notice, planetName);
             active[id] = alert;
 
-            UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[METEOR] ALERTA: "
-                + shower.GetProperName() + " -> " + planetName
-                + " | fonte=" + t.From
-                + " real=" + Fmt(t.Adopted)
-                + " | prazo=" + Fmt(t.Prazo) + " celula=" + Fmt(t.OneCell)
-                + " | path=" + t.PathCount + " speed=" + t.Speed.ToString("0.00")
-                + " | lead=" + lead.ToString("0")
-                + " | world=" + smi.DestinationWorldID);
         }
 
+        /// <summary>
+        /// Tooltip recebe a LISTA do grupo (Func&lt;List&lt;Notification&gt;, object, string&gt;).
+        /// O NotificationScreen funde as notificacoes por titleText; com duas chuvas no
+        /// mesmo planeta existe UM card e este metodo e' chamado uma vez com as duas.
+        ///
+        /// NAO usar ReduceMessages: ele devolve NotifierName + contagem, nunca o ETA.
+        /// Cada Notification carrega o proprio Alert em tooltipData, entao montamos
+        /// uma linha por chuva com o tempo recalculado agora.
+        ///
+        /// Nenhuma LocString nova: o cabecalho reutiliza METEOR_TITLE e as linhas usam
+        /// o nome proprio da chuva + GetFormattedCycles (que ja vem localizado).
+        /// </summary>
         private static string Tooltip(List<Notification> notifications, object data)
         {
-            Alert a = data as Alert;
+            Alert dataAlert = data as Alert;
+            string planetName = (dataAlert != null && dataAlert.Planet != null)
+                ? dataAlert.Planet.GetProperName()
+                : "?";
+
+            if (notifications == null || notifications.Count == 0)
+                return string.Format(
+                    (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_FALLBACK, planetName);
+
+            // Caso normal: uma chuva, texto de sempre.
+            if (notifications.Count == 1)
+                return Single(notifications[0].tooltipData as Alert, planetName);
+
+            // Caso agrupado: cabecalho com o planeta + uma linha por chuva.
+            string text = string.Format(
+                (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_TITLE, planetName) + ":";
+
+            int lines = 0;
+            for (int i = 0; i < notifications.Count; i++)
+            {
+                Alert a = notifications[i].tooltipData as Alert;
+                if (a == null || a.Smi == null) continue;
+
+                float eta = (float)Measure(a.Smi).Adopted;
+                if (eta <= 0f) continue;
+
+                string showerName = (a.Shower != null) ? a.Shower.GetProperName() : "?";
+                text += "\n• " + showerName + ": "
+                        + GameUtil.GetFormattedCycles(eta, "F1", false);
+                lines++;
+            }
+
+            if (lines == 0)
+                return string.Format(
+                    (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_FALLBACK, planetName);
+
+            return text;
+        }
+
+        /// <summary>Texto de uma unica chuva.</summary>
+        private static string Single(Alert a, string planetName)
+        {
             if (a == null || a.Shower == null || a.Smi == null)
-                return (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_FALLBACK;
+                return string.Format(
+                    (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_FALLBACK, planetName);
 
-            Take t = Measure(a.Smi);
-            int secs = Mathf.Max(1, Mathf.RoundToInt((float)t.Adopted));
-            string planetName = (a.Planet != null) ? a.Planet.GetProperName() : "?";
+            float eta = (float)Measure(a.Smi).Adopted;
+            if (eta <= 0f)
+                return string.Format(
+                    (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_FALLBACK, planetName);
 
-            return string.Format(
-                (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_TOOLTIP, planetName, secs);
+            return string.Format((string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.METEOR_TOOLTIP,
+                                 planetName, GameUtil.GetFormattedCycles(eta, "F1", false));
         }
 
         private static void OnClick(object data)
@@ -226,43 +239,12 @@ namespace StarMapExpanded
             ClusterFocus.Focus(target);
         }
 
-        /// <summary>Timer POR CHUVA. O global suprimia o log das demais.</summary>
-        private static void Diag(ClusterGridEntity shower, ClusterGridEntity planet, int id, Take t)
-        {
-            float nowU = Time.unscaledTime;
-
-            Alert a;
-            active.TryGetValue(id, out a);
-
-            float next;
-            if (a != null) next = a.NextDiag;
-            else if (!diagNext.TryGetValue(id, out next)) next = 0f;
-
-            if (nowU < next) return;
-
-            if (a != null) a.NextDiag = nowU + DiagInterval;
-            else diagNext[id] = nowU + DiagInterval;
-
-            UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[METEOR] diag: "
-                + shower.GetProperName() + " -> " + planet.GetProperName()
-                + " | real=" + Fmt(t.Adopted) + " (" + t.From + ")"
-                + " | prazo=" + Fmt(t.Prazo) + " celula=" + Fmt(t.OneCell)
-                + " | path=" + t.PathCount + " speed=" + t.Speed.ToString("0.00"));
-        }
-
-        private static string Fmt(double v)
-        {
-            if (v <= 0.0) return "n/d";
-            return v.ToString("0") + "s";
-        }
-
         private static void Remove(int id)
         {
             Alert a;
             if (!active.TryGetValue(id, out a)) return;
             if (a != null && a.Notice != null) a.Notice.Clear();
             active.Remove(id);
-            diagNext.Remove(id);
         }
 
         private static void ClearAll()
@@ -271,7 +253,6 @@ namespace StarMapExpanded
             foreach (KeyValuePair<int, Alert> kv in active) scratch.Add(kv.Key);
             for (int i = 0; i < scratch.Count; i++) Remove(scratch[i]);
             scratch.Clear();
-            diagNext.Clear();
         }
     }
 }

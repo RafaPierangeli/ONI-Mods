@@ -88,6 +88,12 @@ namespace StarMapExpanded
                 public float DebugImpactorEta { get; set; }
 
                 [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.DEBUG.RESTORE_TITLE",
+                "MODSTRINGS.MODOPTIONS.DEBUG.RESTORE_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
+                public bool DebugRestorePlanetsToBirth { get; set; }
+
+                [JsonProperty]
                 [Option("MODSTRINGS.MODOPTIONS.DEBUG.VERBOSE_LOGS_TITLE",
                         "MODSTRINGS.MODOPTIONS.DEBUG.VERBOSE_LOGS_TOOLTIP",
                         "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
@@ -307,6 +313,7 @@ namespace StarMapExpanded
                         MiniDemoliorImpactTempMaxC = 2000f;
 
                         DebugImpactorEta = 0f;
+                        DebugRestorePlanetsToBirth = false;
                         VerboseLogs = false;
 
                         NotifyIdleRockets = true;

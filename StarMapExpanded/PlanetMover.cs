@@ -24,6 +24,9 @@ namespace StarMapExpanded
             (a, b) => a.id.CompareTo(b.id);
 
         private static bool rerolledThisSession;
+
+        private static bool restoreApplied;
+        private static bool restorePending;
         private static bool warnedNoDb;
 
         // ==================================================================
@@ -41,6 +44,8 @@ namespace StarMapExpanded
         {
             Motions.Clear();
             rerolledThisSession = false;
+            restoreApplied = false;
+            restorePending = false;
             warnedNoDb = false;
             appliedDebugEta = -1f;
             DestinationAnchor.Reset();
@@ -78,6 +83,9 @@ namespace StarMapExpanded
             {
                 appliedDebugEta = -1f;
             }
+
+            if (cfg != null) HandleRestore(grid, cm, cfg);
+
             if (cfg == null || !cfg.EnablePlanetMotion) return;
 
             Sorted.Clear();
@@ -273,6 +281,10 @@ namespace StarMapExpanded
                         + " celulas=" + d.Cells.Count);
                 }
             }
+
+            // Nascimento: gravado uma vez e nunca mais. Cobre tambem saves antigos,
+            // cujo d.Birth ja era a posicao correta no momento da captura.
+            db.SetBirth(key, d.Birth);
 
             PlanetMotionOverride ov = null;
             bool hasOv = false;
@@ -783,6 +795,102 @@ namespace StarMapExpanded
             }
 
             return best;
+        }
+
+                /// <summary>
+        /// Devolve os planetas a celula de nascimento.
+        ///
+        /// Roda no tick, e nao na hora do clique, por dois motivos: (a) precisa do banco
+        /// de rotas ja lido, (b) um planeta pode estar com a celula de nascimento ocupada
+        /// por outro que ainda nao voltou — entao repetimos ate todos chegarem.
+        ///
+        /// Fica FORA do portao EnablePlanetMotion: um save que teve movimento ligado
+        /// antes continua com os planetas deslocados mesmo com a opcao desligada.
+        /// </summary>
+        private static void HandleRestore(ClusterGrid grid, ClusterManager cm, ModOptions cfg)
+        {
+            if (cfg.DebugRestorePlanetsToBirth)
+            {
+                if (!restoreApplied)
+                {
+                    restoreApplied = true;
+                    restorePending = true;
+                    UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                        + "[RESTORE] devolvendo planetas ao nascimento...");
+                }
+            }
+            else
+            {
+                restoreApplied = false;
+            }
+
+            if (!restorePending) return;
+
+            PlanetRouteDatabase db = PlanetRouteDatabase.Get();
+            if (db == null || !db.Ready) return;   // espera o Parse()
+
+            int pending = 0;
+            int moved = 0;
+            int total = 0;
+
+            Sorted.Clear();
+            for (int i = 0; i < cm.WorldContainers.Count; i++)
+            {
+                WorldContainer w = cm.WorldContainers[i];
+                if (w == null || w.IsModuleInterior) continue;
+                if (w.GetComponent<AsteroidGridEntity>() == null) continue;
+                Sorted.Add(w);
+                total++;
+            }
+            Sorted.Sort(ById);
+
+            for (int i = 0; i < Sorted.Count; i++)
+            {
+                WorldContainer world = Sorted[i];
+                AsteroidGridEntity planet = world.GetComponent<AsteroidGridEntity>();
+                if (planet == null) continue;
+
+                string key = KeyFor(world);
+                AxialI birth = db.GetBirth(key);
+                if (birth == AxialI.INVALID) continue;
+
+                if (planet.Location == birth) { Reanchor(world.id, birth); continue; }
+
+                if (!CanPlanetBeAt(grid, planet.Location, birth, world.id))
+                {
+                    pending++;
+                    continue;
+                }
+
+                Commit(grid, planet, birth);
+                Reanchor(world.id, birth);
+                moved++;
+            }
+            Sorted.Clear();
+
+            if (pending == 0)
+            {
+                restorePending = false;
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                    + "[RESTORE] concluido. movidos nesta passada=" + moved
+                    + " | total de mundos=" + total);
+            }
+        }
+
+        /// <summary>Reancora o indice na celula de nascimento, sem deixar mover no tick seguinte.</summary>
+        private static void Reanchor(int worldId, AxialI birth)
+        {
+            PlanetMotion m;
+            if (!Motions.TryGetValue(worldId, out m) || m == null) return;
+            if (m.Route == null || m.Route.Count == 0) return;
+
+            int i = IndexOfCell(m.Route, birth);
+            m.Index = i >= 0 ? i : 0;
+            m.Cooldown = 0;
+
+            GameClock clock = GameClock.Instance;
+            if (clock != null && m.SecondsPerStep > 0f)
+                m.LastStep = (long)Math.Floor(clock.GetTime() / m.SecondsPerStep + m.Phase);
         }
     }
 }

@@ -49,7 +49,7 @@ namespace StarMapExpanded
                         "Harvestable mass: {1} t.\n" +
                         "Click to open the star map on the field.";
 
-                        public static LocString FIELD_TITLE_NO_PLANET = "Mining field detected";
+                    public static LocString FIELD_TITLE_NO_PLANET = "Mining field detected";
 
 
                     // ---- Mini-demolidor -------------------------------------------------
@@ -170,6 +170,10 @@ namespace StarMapExpanded
                 public static LocString IMPACTOR_ETA_TITLE = "Debug: impactor Mini Demolior/Demolior (s)";
                 public static LocString IMPACTOR_ETA_TOOLTIP =
                     "Testing only. Any value above 0 applies this ETA to the impactor in flight \non the next second. Change the value to fire it again. 0 = off.";
+
+
+                public static LocString RESTORE_TITLE = "Backup planet positions to birth";
+                public static LocString RESTORE_TOOLTIP = "Backs up the current positions of all planets to their birth locations.\nUse to unlock a route or before uninstalling the mod.\nUncheck afterwards: the option applies only once activated.";
 
                 public static LocString VERBOSE_LOGS_TITLE = "Verbose logging";
                 public static LocString VERBOSE_LOGS_TOOLTIP =

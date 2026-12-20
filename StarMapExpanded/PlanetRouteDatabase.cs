@@ -39,6 +39,18 @@ namespace StarMapExpanded
         [Serialize] private string blob = "";
 
         private readonly Dictionary<string, string> map = new Dictionary<string, string>();
+
+        /// <summary>
+        /// Nascimentos (key -> "r,q"). NUNCA e' apagado por Clear().
+        ///
+        /// E' a unica memoria da posicao original do planeta e a base do "voltar ao
+        /// inicio". ForceRerollRoutes limpa as ROTAS; se limpasse isto tambem, o
+        /// nascimento seria recapturado na posicao ATUAL (ja deslocada) e a original
+        /// se perderia para sempre.
+        /// </summary>
+        [Serialize] private string birthBlob = "";
+
+        private readonly Dictionary<string, AxialI> births = new Dictionary<string, AxialI>();
         private bool parsed;
 
                 /// <summary>Falso até OnSpawn rodar e Parse() ler o blob.</summary>
@@ -139,6 +151,8 @@ namespace StarMapExpanded
                 map[key] = payload;
             }
 
+            ParseBirths();
+
             if (map.Count > 0)
             {
                 Debug.Log(StarMapExpandedMod.LOG_PREFIX
@@ -212,6 +226,62 @@ namespace StarMapExpanded
             }
 
             return d;
+        }
+
+        //Novo metodo de nascimento salvo e recuperado, para que o planeta saiba onde nasceu mesmo que a rota seja alterada.
+        /// <summary>Nascimento gravado. INVALID se nunca foi visto neste save.</summary>
+        public AxialI GetBirth(string key)
+        {
+            AxialI a;
+            if (key != null && births.TryGetValue(key, out a)) return a;
+            return AxialI.INVALID;
+        }
+
+        /// <summary>Grava o nascimento. IMUTAVEL: a primeira escrita vence, sempre.</summary>
+        public void SetBirth(string key, AxialI cell)
+        {
+            if (key == null || cell == AxialI.INVALID) return;
+            if (births.ContainsKey(key)) return;
+            births[key] = cell;
+            FlushBirths();
+        }
+
+        private void FlushBirths()
+        {
+            StringBuilder sb = new StringBuilder();
+            foreach (KeyValuePair<string, AxialI> kv in births)
+                sb.Append(kv.Key).Append('\t')
+                  .Append(kv.Value.r).Append(',')
+                  .Append(kv.Value.q).Append('\n');
+            birthBlob = sb.ToString();
+        }
+
+        private void ParseBirths()
+        {
+            births.Clear();
+            if (string.IsNullOrEmpty(birthBlob)) return;
+
+            string[] lines = birthBlob.Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i];
+                if (line.Length == 0) continue;
+                int tab = line.IndexOf('\t');
+                if (tab <= 0 || tab >= line.Length - 1) continue;
+
+                string key = line.Substring(0, tab);
+                string[] pq = line.Substring(tab + 1).Split(',');
+                if (pq.Length != 2) continue;
+
+                int r, q;
+                if (!int.TryParse(pq[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out r)) continue;
+                if (!int.TryParse(pq[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out q)) continue;
+
+                AxialI a = new AxialI();
+                a.r = r;
+                a.q = q;
+                births[key] = a;
+            }
         }
     }
 }

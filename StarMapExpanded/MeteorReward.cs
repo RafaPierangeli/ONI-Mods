@@ -272,38 +272,30 @@ namespace StarMapExpanded
             }
         }
 
-        /// <summary>
-        /// Massa exibida vem do PROPRIO campo. Sem massa configuravel nao ha numero a
-        /// inventar: le GetMaxCapacity() quando a SMI ja inicializou.
+                /// <summary>
+        /// Massa e nome sao lidos no TOOLTIP, nao no spawn.
+        ///
+        /// Motivo: Notify roda logo apos SetActive(true), e a SMI de HarvestablePOI
+        /// ainda nao executou StartSM — configuration e' null nesse instante, que era
+        /// a origem do "Harvestable mass: ? t.". O delegate do tooltip e' chamado
+        /// quando o jogador abre o card, quando a SMI ja esta pronta.
         /// </summary>
         private static void Notify(ClusterGridEntity field, int worldId)
         {
             try
             {
-                KSelectable sel = field.GetComponent<KSelectable>();
-                string name = sel != null ? sel.GetName() : field.Name;
+                string planet = ResolveWorldName(field, worldId);
 
-                string planet = "?";
-                WorldContainer w = (ClusterManager.Instance != null)
-                                    ? ClusterManager.Instance.GetWorld(worldId) : null;
-                if (w != null) planet = w.GetProperName();
-
-                float tons = -1f;
-                HarvestablePOIStates.Instance poi = field.GetSMI<HarvestablePOIStates.Instance>();
-                if (poi != null && poi.configuration != null)
-                    tons = poi.configuration.GetMaxCapacity() / 1000f;
-
-                string mass = (tons > 0f) ? tons.ToString("0.#") : "?";
-
-                string title = string.Format(
-                    (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TITLE, planet);
+                // Sem asteroide na celula nao existe "near X" honesto: usa o titulo neutro.
+                string title = (planet != null)
+                    ? string.Format(
+                        (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TITLE, planet)
+                    : (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TITLE_NO_PLANET;
 
                 Notification n = new Notification(
                     title: title,
                     type: NotificationType.MessageImportant,
-                    tooltip: (list, data) => string.Format(
-                        (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TOOLTIP,
-                        name, planet, mass),
+                    tooltip: FieldTooltip,
                     tooltip_data: field,
                     expires: false,
                     delay: 0f,
@@ -317,7 +309,6 @@ namespace StarMapExpanded
                 Notifier notifier = (Game.Instance != null)
                     ? Game.Instance.GetComponent<Notifier>() : null;
                 if (notifier == null) return;
-
                 notifier.Add(n, "");
             }
             catch (System.Exception ex)
@@ -325,6 +316,75 @@ namespace StarMapExpanded
                 UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
                     + "[REWARD] falha ao notificar: " + ex.Message);
             }
+        }
+
+        /// <summary>Tooltip montado na abertura do card: SMI ja inicializada.</summary>
+        private static string FieldTooltip(List<Notification> list, object data)
+        {
+            ClusterGridEntity field = data as ClusterGridEntity;
+            if (field == null)
+                return (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TITLE_NO_PLANET;
+
+            string name = FieldName(field);
+
+        
+
+            float tons = FieldTons(field);
+            string mass = (tons > 0f) ? tons.ToString("0.#") : "?";
+
+            return string.Format(
+                (string)MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.FIELD_TOOLTIP,
+                name, mass);
+        }
+
+        /// <summary>
+        /// Nome proprio do campo. KSelectable.GetName() devolve o prefab id
+        /// (HarvestableSpacePOI_...) porque ninguem chamou SetName; o nome do jogo
+        /// esta em HarvestablePOIClusterGridEntity.m_name.
+        /// </summary>
+        private static string FieldName(ClusterGridEntity field)
+        {
+            HarvestablePOIClusterGridEntity poi = field.GetComponent<HarvestablePOIClusterGridEntity>();
+            if (poi != null && !string.IsNullOrEmpty(poi.m_name)) return poi.m_name;
+
+            KSelectable sel = field.GetComponent<KSelectable>();
+            if (sel != null)
+            {
+                string n = sel.GetName();
+                if (!string.IsNullOrEmpty(n)
+                    && !n.StartsWith("HarvestableSpacePOI_",
+                                     System.StringComparison.OrdinalIgnoreCase))
+                    return n;
+            }
+            return field.GetProperName();
+        }
+
+        /// <summary>Capacidade maxima do campo em toneladas. -1 quando a SMI ainda nao existe.</summary>
+        private static float FieldTons(ClusterGridEntity field)
+        {
+            HarvestablePOIStates.Instance poi = field.GetSMI<HarvestablePOIStates.Instance>();
+            if (poi == null || poi.configuration == null) return -1f;
+            return poi.poiCapacity / 1000f;
+        }
+
+        /// <summary>Mundo dono da celula do campo; null quando esta no vazio entre planetas.</summary>
+        private static string ResolveWorldName(ClusterGridEntity field, int worldId)
+        {
+            int byCell = (field != null)
+                ? ClusterUtil.GetAsteroidWorldIdAtLocation(field.Location)
+                : -1;
+
+            string name = WorldName(byCell);
+            if (name != null) return name;
+            return WorldName(worldId);
+        }
+
+        private static string WorldName(int worldId)
+        {
+            if (worldId < 0) return null;
+            if (ClusterManager.Instance == null) return null;
+            WorldContainer w = ClusterManager.Instance.GetWorld(worldId);
+            return (w != null) ? w.GetProperName() : null;
         }
 
         private static void OnClick(object data)

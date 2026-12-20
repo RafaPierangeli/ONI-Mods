@@ -163,22 +163,59 @@ namespace StarMapExpanded
             GameUtil.FocusCameraOnWorld(worldId, Grid.CellToPos(s.Cell), 8f);
         }
 
+                // ==================================================================
+        // Tooltips
+        // ==================================================================
+
+        /// <summary>
+        /// Tooltip do spawn. Recebe a LISTA do grupo: NotificationScreen funde as
+        /// notificacoes por titleText, entao dois mini-demolidores indo para o mesmo
+        /// planeta caem num card so e este metodo e' chamado uma vez com os dois.
+        ///
+        /// NAO usar ReduceMessages: ele devolve NotifierName + contagem, nunca o ETA.
+        /// Pior aqui: Add(n, "") grava NotifierName vazio, entao ReduceMessages(false)
+        /// anexava linhas em branco ao texto.
+        /// </summary>
         private static string SpawnTooltip(List<Notification> list, object data)
         {
-            DemoliorSite s = data as DemoliorSite;
-            if (s == null) return "";
+            DemoliorSite own = data as DemoliorSite;
+            if (own == null && list != null && list.Count > 0)
+                own = list[0].tooltipData as DemoliorSite;
 
-            // Lido na hora da exibição: se o planeta se moveu, o número já vem atualizado.
+            if (own == null) return "";
 
+            // Caso normal: um demolidor, o texto de sempre.
+            if (list == null || list.Count <= 1) return FormatSpawn(own);
+
+            // Agrupado: uma linha por demolidor, cada uma com o proprio ETA.
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            int lines = 0;
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                DemoliorSite s = list[i].tooltipData as DemoliorSite;
+                if (s == null) continue;
+
+                if (lines > 0) sb.Append('\n');
+                sb.Append("- ").Append(FormatSpawn(s));
+                lines++;
+            }
+
+            return (lines > 0) ? sb.ToString() : FormatSpawn(own);
+        }
+
+        /// <summary>Uma linha do texto de spawn, com o ETA lido agora.</summary>
+        private static string FormatSpawn(DemoliorSite s)
+        {
+            // Lido na hora da exibicao: se o planeta se moveu, o numero ja vem atualizado.
             float secs = ClusterEta.SecondsLeft(s.Craft);
-            if (secs <= 0f)
-                return string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_SPAWN_TOOLTIP,
-                                     s.WorldName, s.Radius, secs)
-                     + list.ReduceMessages(false);
 
-            return string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_SPAWN_TOOLTIP,
-                                 s.WorldName, s.Radius, GameUtil.GetFormattedCycles(secs, "F1", false))
-                 + list.ReduceMessages(false);
+            // Sempre formatado. O ramo antigo passava o float cru quando secs <= 0 e o
+            // card mostrava "0" sem unidade no slot de ciclos.
+            return string.Format(
+                MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_SPAWN_TOOLTIP,
+                s.WorldName, s.Radius,
+                GameUtil.GetFormattedCycles(Mathf.Max(0f, secs), "F1", false));
         }
 
         private static string ImpactTooltip(List<Notification> list, object data)
@@ -188,10 +225,42 @@ namespace StarMapExpanded
                 return MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_IMPACT_TOOLTIP_PLAIN;
 
             int worldId = Grid.WorldIdx[s.Cell];
-            return string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_IMPACT_TOOLTIP,
-                                 WorldName(worldId), s.Radius)
-                 + list.ReduceMessages(true);
+
+            // Impacto nunca agrupa: 'craters' guarda UM por mundo e o titleText inclui o
+            // nome do planeta, entao dois avisos de impacto tem titulos distintos.
+            // ReduceMessages(true) aqui so acrescentava "\n(1)" com nome vazio.
+            return string.Format(
+                MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_IMPACT_TOOLTIP,
+                WorldName(worldId), s.Radius);
         }
+
+        // private static string SpawnTooltip(List<Notification> list, object data)
+        // {
+        //     DemoliorSite s = data as DemoliorSite;
+        //     if (s == null) return "";
+
+        //     // Lido na hora da exibição: se o planeta se moveu, o número já vem atualizado.
+
+        //     float secs = ClusterEta.SecondsLeft(s.Craft);
+        //     if (secs <= 0f)
+        //         return string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_SPAWN_TOOLTIP,
+        //                              s.WorldName, s.Radius);
+
+        //     return string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_SPAWN_TOOLTIP,
+        //                          s.WorldName, s.Radius, GameUtil.GetFormattedCycles(secs, "F1", false));
+        // }
+
+        // private static string ImpactTooltip(List<Notification> list, object data)
+        // {
+        //     CraterSite s = data as CraterSite;
+        //     if (s == null || !Grid.IsValidCell(s.Cell))
+        //         return MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_IMPACT_TOOLTIP_PLAIN;
+
+        //     int worldId = Grid.WorldIdx[s.Cell];
+        //     return string.Format(MODSTRINGS.UI.STARMAPEXPANDED.NOTIFY.MINIDEMOLIOR_IMPACT_TOOLTIP,
+        //                          WorldName(worldId), s.Radius)
+        //          + list.ReduceMessages(true);
+        // }
 
         private static string WorldName(int worldId)
         {

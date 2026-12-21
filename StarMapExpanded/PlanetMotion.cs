@@ -6,7 +6,7 @@ namespace StarMapExpanded
     {
         public int WorldId;
 
-        /// <summary>0 = vai e volta, 1 = anel.</summary>
+        /// <summary>0 = ping-pong, 1 = anel r1, 2 = anel r2, 3 = oval.</summary>
         public int Pattern;
 
         /// <summary>Celulas ABSOLUTAS da rota. Independe de direcao.</summary>
@@ -46,6 +46,7 @@ namespace StarMapExpanded
         public bool Discovered;
         public float SecondsToNextStep;
         public bool IsRing;
+        public int Pattern;
         public int StepIndex;
         public int Total;
         public bool BlockedNow;

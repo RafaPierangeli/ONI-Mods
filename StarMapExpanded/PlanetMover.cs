@@ -261,22 +261,36 @@ namespace StarMapExpanded
             // O banco existe mas ainda não leu o blob: NÃO recapturar. TryGet falharia,
             // exists viraria false e Capture sobrescreveria a rota salva com o padrão do
             // hash — que é justamente o ping-pong aleatório que apareceu.
-            if (!db.Ready) return;
+                        if (!db.Ready) return;
             bool exists = db.TryGet(key, out d) && d.Valid;
-            bool schemaOk = exists && d.Schema == RouteVersion;
 
+            // NASCIMENTO: autoridade e o birthBlob, NUNCA a rota.
+            //
+            // RouteData.Birth e derivado de Cells[BirthIndex]. Se a rota corromper ou for
+            // apagada (ForceRerollRoutes), essa derivacao devolve a posicao ATUAL do
+            // planeta e o nascimento original se perde para sempre. O blob e independente
+            // e sobrevive a Clear(), entao ele e a unica fonte confiavel.
+            AxialI birth = db.GetBirth(key);
+            if (birth == AxialI.INVALID)
+            {
+                // Primeira vez neste save: d.Birth e o valor correto (save antigo),
+                // planet.Location e o correto (save novo, planeta ainda nao andou).
+                birth = exists ? d.Birth : planet.Location;
+                db.SetBirth(key, birth);
+            }
+
+            bool schemaOk = exists && d.Schema == RouteVersion;
             if (!schemaOk)
             {
-                AxialI birth = exists ? d.Birth : planet.Location;
                 d = Capture(h, birth);
                 db.Set(key, d);
                 if (OrbitMotor.Diagnostics)
                 {
                     UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[ROUTE] "
                         + (exists ? "schema " + RouteVersion + " (nascimento preservado)" : "captura")
-                        + " world=" + m.WorldId + " '" + key + "' nascimento=" + Fmt(d.Birth)
+                        + " world=" + m.WorldId + " '" + key + "' nascimento=" + Fmt(birth)
                         + " nascimentoNoIndice=" + d.BirthIndex
-                        + " padrao=" + (d.Pattern == 1 ? "anel" : "ping-pong")
+                        + " padrao=" + PlanetRoutes.Name(d.Pattern)
                         + " eixo=" + d.Axis
                         + " celulas=" + d.Cells.Count);
                 }
@@ -293,9 +307,18 @@ namespace StarMapExpanded
 
             int wantPattern = d.Pattern;
             int wantAxis = d.Axis;
-            if (hasOv)
+                        if (hasOv)
             {
-                if (ov.Pattern >= 0) wantPattern = ov.Pattern == 1 ? 1 : 0;
+                if (ov.Pattern >= 0)
+                {
+                    if (ov.Pattern <= PlanetRoutes.MaxPattern) wantPattern = ov.Pattern;
+                    else
+                    {
+                        UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
+                            + "[ROUTE] Pattern " + ov.Pattern + " invalido em '" + key
+                            + "'; use 0..3. Ignorado.");
+                    }
+                }
                 if (ov.Axis >= 0 && ov.Axis <= 5) wantAxis = ov.Axis;
             }
 
@@ -303,11 +326,11 @@ namespace StarMapExpanded
             // a celula de nascimento, entao isto nao pode "perder" o planeta.
             if (wantPattern != d.Pattern || wantAxis != d.Axis)
             {
-                d = Regenerate(d, wantPattern, wantAxis);
+                d = Regenerate(d, wantPattern, wantAxis, birth);
                 db.Set(key, d);
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[ROUTE] geometria alterada '"
                     + key + "' nascimento=" + Fmt(d.Birth)
-                    + " padrao=" + (d.Pattern == 1 ? "anel" : "ping-pong")
+                    + " padrao=" + PlanetRoutes.Name(d.Pattern)
                     + " eixo=" + d.Axis
                     + " celulas=" + d.Cells.Count);
             }
@@ -316,7 +339,7 @@ namespace StarMapExpanded
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX + "[ROUTE] save world="
                     + m.WorldId + " '" + key + "' nascimento=" + Fmt(d.Birth)
                     + " nascimentoNoIndice=" + d.BirthIndex
-                    + " padrao=" + (d.Pattern == 1 ? "anel" : "ping-pong")
+                    + " padrao=" + PlanetRoutes.Name(d.Pattern)
                     + " eixo=" + d.Axis
                     + " celulas=" + d.Cells.Count);
             }
@@ -373,42 +396,170 @@ namespace StarMapExpanded
             }
         }
 
+        // private static RouteData Capture(uint h, AxialI birth)
+        // {
+        //     RouteData d = new RouteData();
+        //     d.Schema = RouteVersion;
+        //     d.Pattern = (int)(h % 2u);
+        //     d.Direction = ((h >> 16) & 1u) == 0u ? 1 : -1;
+        //     d.Phase = ((h >> 24) & 0xFFu) / 256f;
+        //     d.SecondsPerStep = StepTable[(int)(h % (uint)StepTable.Length)];
+
+        //     int axis = (int)((h >> 8) % 6u);
+        //     d.Axis = axis;
+
+        //     List<AxialI> dirs = AxialI.DIRECTIONS;
+
+        //     if (d.Pattern == 1)
+        //     {
+        //         AxialI center = birth + dirs[axis];
+        //         for (int i = 0; i < 6; i++)
+        //             d.Cells.Add(center + dirs[(axis + i) % 6]);
+        //         // o anel gerado contem o nascimento em (axis+3)%6
+        //         d.BirthIndex = 3;
+        //     }
+        //     else
+        //     {
+        //         AxialI a = dirs[axis];
+        //         for (int i = 0; i <= Amplitude; i++) d.Cells.Add(birth + Scaled(a, i));
+        //         for (int i = Amplitude - 1; i >= 1; i--) d.Cells.Add(birth + Scaled(a, i));
+        //         d.BirthIndex = 0;
+        //     }
+        //     return d;
+        // }
+
+        // private static RouteData Regenerate(RouteData old, int pattern, int axis)
+        // {
+        //     AxialI birth = old.Birth;
+
+        //     RouteData d = new RouteData();
+        //     d.Schema = RouteVersion;
+        //     d.Pattern = pattern;
+        //     d.Axis = axis;
+        //     d.Direction = old.Direction;
+        //     d.Phase = old.Phase;
+        //     d.SecondsPerStep = old.SecondsPerStep;
+
+        //     axis = ((axis % 6) + 6) % 6;
+        //     List<AxialI> dirs = AxialI.DIRECTIONS;
+
+        //     if (pattern == 1)
+        //     {
+        //         AxialI center = birth + dirs[axis];
+        //         for (int i = 0; i < 6; i++)
+        //             d.Cells.Add(center + dirs[(axis + i) % 6]);
+        //         d.BirthIndex = 3;
+        //     }
+        //     else
+        //     {
+        //         AxialI a = dirs[axis];
+        //         for (int i = 0; i <= Amplitude; i++) d.Cells.Add(birth + Scaled(a, i));
+        //         for (int i = Amplitude - 1; i >= 1; i--) d.Cells.Add(birth + Scaled(a, i));
+        //         d.BirthIndex = 0;
+        //     }
+        //     return d;
+        // }
+
+        // private static AxialI Scaled(AxialI dir, int times)
+        // {
+        //     AxialI v = new AxialI();
+        //     v.r = dir.r * times;
+        //     v.q = dir.q * times;
+        //     return v;
+        // }
+
+
+        // ==================================================================
+        // GEOMETRIA
+        // ==================================================================
+
+        /// <summary>
+        /// Preenche d.Cells a partir de d.Pattern / d.Axis.
+        ///
+        /// O NASCIMENTO fica sempre SOBRE a rota, em todos os padroes — por isso o
+        /// BirthIndex e BUSCADO, nunca hardcoded. Para o anel de raio 1 ele encontra o
+        /// indice 3, o mesmo valor fixo que o codigo antigo usava.
+        /// </summary>
+        private static void FillCells(RouteData d, AxialI birth)
+        {
+            d.Cells.Clear();
+            PlanetRoutes.VerifyDirections();
+
+            int axis = ((d.Axis % 6) + 6) % 6;
+            AxialI axisDir = AxialI.DIRECTIONS[axis];
+
+            if (d.Pattern == PlanetRoutes.Ring)
+            {
+                // identico a hoje: centro a 1 passo, anel de raio 1.
+                PlanetRoutes.BuildRing(d.Cells, birth + axisDir, 1, axis);
+                return;
+            }
+
+            if (d.Pattern == PlanetRoutes.RingWide)
+            {
+                // centro a 2 passos: o nascimento continua SOBRE o anel (raio 2).
+                // Com centro a 1 passo, o nascimento cairia DENTRO do anel.
+                PlanetRoutes.BuildRing(d.Cells, birth + axisDir * 2, 2, axis);
+                return;
+            }
+
+            if (d.Pattern == PlanetRoutes.Oval)
+            {
+                PlanetRoutes.BuildOval(d.Cells, birth + axisDir, axis);
+                return;
+            }
+
+            // ping-pong (identico a hoje: 4 celulas)
+            for (int i = 0; i <= Amplitude; i++) d.Cells.Add(birth + axisDir * i);
+            for (int i = Amplitude - 1; i >= 1; i--) d.Cells.Add(birth + axisDir * i);
+        }
+
+        /// <summary>
+        /// Sorteio DETERMINISTICO a partir do hash da chave.
+        ///
+        /// Sem Random: a descricao do mod promete "sempre o mesmo em qualquer save",
+        /// e o hash da chave garante isso. O hash e misturado antes de reduzir porque
+        /// (h % n) correlacionaria com os outros usos de h em Capture().
+        /// </summary>
+        private static readonly int[] PatternBuf = new int[4];
+
+        private static int RollPattern(uint h)
+        {
+            ModOptions cfg = ModSettings.Current;
+            bool wide = (cfg != null && cfg.AutoIncludeExpandedRing);
+
+            int n = 0;
+            PatternBuf[n++] = PlanetRoutes.PingPong;
+            PatternBuf[n++] = PlanetRoutes.Ring;
+            PatternBuf[n++] = PlanetRoutes.Oval;
+            if (wide) PatternBuf[n++] = PlanetRoutes.RingWide;
+
+            uint x = h;
+            x ^= x >> 16;
+            x *= 0x7feb352d;
+            x ^= x >> 15;
+
+            return PatternBuf[(int)(x % (uint)n)];
+        }
+
         private static RouteData Capture(uint h, AxialI birth)
         {
             RouteData d = new RouteData();
             d.Schema = RouteVersion;
-            d.Pattern = (int)(h % 2u);
+            d.Pattern = RollPattern(h);
             d.Direction = ((h >> 16) & 1u) == 0u ? 1 : -1;
             d.Phase = ((h >> 24) & 0xFFu) / 256f;
             d.SecondsPerStep = StepTable[(int)(h % (uint)StepTable.Length)];
+            d.Axis = (int)((h >> 8) % 6u);
 
-            int axis = (int)((h >> 8) % 6u);
-            d.Axis = axis;
+            FillCells(d, birth);
 
-            List<AxialI> dirs = AxialI.DIRECTIONS;
-
-            if (d.Pattern == 1)
-            {
-                AxialI center = birth + dirs[axis];
-                for (int i = 0; i < 6; i++)
-                    d.Cells.Add(center + dirs[(axis + i) % 6]);
-                // o anel gerado contem o nascimento em (axis+3)%6
-                d.BirthIndex = 3;
-            }
-            else
-            {
-                AxialI a = dirs[axis];
-                for (int i = 0; i <= Amplitude; i++) d.Cells.Add(birth + Scaled(a, i));
-                for (int i = Amplitude - 1; i >= 1; i--) d.Cells.Add(birth + Scaled(a, i));
-                d.BirthIndex = 0;
-            }
+            d.BirthIndex = BirthIndexOrFallback(d, birth);
             return d;
         }
 
-        private static RouteData Regenerate(RouteData old, int pattern, int axis)
+        private static RouteData Regenerate(RouteData old, int pattern, int axis, AxialI birth)
         {
-            AxialI birth = old.Birth;
-
             RouteData d = new RouteData();
             d.Schema = RouteVersion;
             d.Pattern = pattern;
@@ -417,32 +568,34 @@ namespace StarMapExpanded
             d.Phase = old.Phase;
             d.SecondsPerStep = old.SecondsPerStep;
 
-            axis = ((axis % 6) + 6) % 6;
-            List<AxialI> dirs = AxialI.DIRECTIONS;
+            FillCells(d, birth);
 
-            if (pattern == 1)
-            {
-                AxialI center = birth + dirs[axis];
-                for (int i = 0; i < 6; i++)
-                    d.Cells.Add(center + dirs[(axis + i) % 6]);
-                d.BirthIndex = 3;
-            }
-            else
-            {
-                AxialI a = dirs[axis];
-                for (int i = 0; i <= Amplitude; i++) d.Cells.Add(birth + Scaled(a, i));
-                for (int i = Amplitude - 1; i >= 1; i--) d.Cells.Add(birth + Scaled(a, i));
-                d.BirthIndex = 0;
-            }
+            d.BirthIndex = BirthIndexOrFallback(d, birth);
             return d;
         }
 
-        private static AxialI Scaled(AxialI dir, int times)
+                /// <summary>
+        /// Indice do nascimento na rota. Se faltar, a invariante foi violada: cai para
+        /// anel de raio 1 (que sempre contem o nascimento) e LOGA. Nunca falha calado —
+        /// um fallback silencioso aqui viraria "o planeta escapou do nascimento" sem
+        /// nenhuma pista no Player.log.
+        /// </summary>
+        private static int BirthIndexOrFallback(RouteData d, AxialI birth)
         {
-            AxialI v = new AxialI();
-            v.r = dir.r * times;
-            v.q = dir.q * times;
-            return v;
+            int i = IndexOfCell(d.Cells, birth);
+            if (i >= 0) return i;
+
+            UnityEngine.Debug.LogError(StarMapExpandedMod.LOG_PREFIX
+                + "[ROUTE] INVARIANTE VIOLADA: padrao " + PlanetRoutes.Name(d.Pattern)
+                + " nao contem o nascimento " + Fmt(birth) + ". Caindo para anel raio 1.");
+
+            d.Cells.Clear();
+            d.Pattern = PlanetRoutes.Ring;
+            int axis = ((d.Axis % 6) + 6) % 6;
+            PlanetRoutes.BuildRing(d.Cells, birth + AxialI.DIRECTIONS[axis], 1, axis);
+
+            i = IndexOfCell(d.Cells, birth);
+            return (i >= 0) ? i : 0;
         }
 
         private static int IndexOfCell(List<AxialI> route, AxialI cell)
@@ -694,7 +847,8 @@ namespace StarMapExpanded
 
             st.Discovered = world.IsDiscovered;
             st.SecondsToNextStep = (float)((1.0 - frac) * m.SecondsPerStep);
-            st.IsRing = m.Pattern == 1;
+            st.IsRing = PlanetRoutes.IsLoop(m.Pattern);
+            st.Pattern = m.Pattern;
             st.StepIndex = next;
             st.Total = len;
             st.BlockedNow = !CanPlanetBeAt(grid, planet.Location, m.Route[next], world.id);
@@ -717,7 +871,7 @@ namespace StarMapExpanded
             if (!Motions.TryGetValue(world.id, out m) || !m.Ready) return false;
             if (m.Route == null || m.Route.Count < 3) return false;
 
-            isRing = m.Pattern == 1;
+            isRing = PlanetRoutes.IsLoop(m.Pattern);
             int len = m.Route.Count;
             route = new List<AxialI>(len + 2);
 

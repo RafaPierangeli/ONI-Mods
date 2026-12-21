@@ -55,6 +55,12 @@ namespace StarMapExpanded
                 public bool EnablePlanetMotion { get; set; }
 
                 [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.PLANETAS.AUTO_INCLUDE_EXPANDED_RING_TITLE",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.AUTO_INCLUDE_EXPANDED_RING_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
+                public bool AutoIncludeExpandedRing { get; set; }
+
+                [JsonProperty]
                 [Option("MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TITLE",
                         "MODSTRINGS.MODOPTIONS.PLANETAS.UNIFORM_SPEED_TOOLTIP",
                         "MODSTRINGS.MODOPTIONS.PLANETAS.CATEGORY")]
@@ -277,6 +283,9 @@ namespace StarMapExpanded
                 public bool RescueTearCrew { get; set; }
 
                 [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.DEBUG.REROLL_TITLE",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.REROLL_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.DEBUG.CATEGORY")]
                 public bool ForceRerollRoutes { get; set; }
 
 
@@ -289,6 +298,7 @@ namespace StarMapExpanded
                         UniformDirection = OrbitDirection.Clockwise;
 
                         EnablePlanetMotion = true;
+                        AutoIncludeExpandedRing = true;
                         PlanetUseUniformSpeed = false;
                         PlanetStepSeconds = 1800;
                         PlanetUseUniformDirection = false;
@@ -314,6 +324,7 @@ namespace StarMapExpanded
 
                         DebugImpactorEta = 0f;
                         DebugRestorePlanetsToBirth = false;
+                        ForceRerollRoutes = false;
                         VerboseLogs = false;
 
                         NotifyIdleRockets = true;
@@ -330,7 +341,7 @@ namespace StarMapExpanded
 
                         PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();
                         PlanetMotions = new Dictionary<string, PlanetMotionOverride>();
-                        ForceRerollRoutes = false;
+                        
 
                 }
         }

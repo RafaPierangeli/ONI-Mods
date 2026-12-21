@@ -146,6 +146,10 @@ namespace StarMapExpanded
                 public static LocString ENABLE_MOTION_TOOLTIP =
                     "On: planets drift slowly across the star map, carrying orbiting rockets \nwith them. Off: planets stay still.";
 
+                public static LocString AUTO_INCLUDE_EXPANDED_RING_TITLE = "Auto-include expanded ring";
+                public static LocString AUTO_INCLUDE_EXPANDED_RING_TOOLTIP =
+                    "On: planets route includes the expanded ring.";
+
                 public static LocString UNIFORM_SPEED_TITLE = "Same speed for every planet";
                 public static LocString UNIFORM_SPEED_TOOLTIP =
                     "On: every planet uses 'Seconds per planet step'. Off: each planet gets its \nown timing, always the same in any save.";
@@ -171,6 +175,15 @@ namespace StarMapExpanded
                 public static LocString IMPACTOR_ETA_TOOLTIP =
                     "Testing only. Any value above 0 applies this ETA to the impactor in flight \non the next second. Change the value to fire it again. 0 = off.";
 
+                public static LocString REROLL_TITLE = "Reroll planet routes";
+
+                public static LocString REROLL_TOOLTIP =
+                    "Apaga as rotas gravadas e sorteia novas para todos os planetas.\n" +
+                                "A posicao de nascimento de cada planeta e PRESERVADA: as rotas novas " +
+                                "sempre passam por ela.\n\n" +
+                                "Use quando mudar as regras de sorteio (por exemplo, ligar o anel " +
+                                "expandido) e quiser que os planetas existentes sigam a regra nova.\n\n" +
+                                "Desmarque depois: a opcao age uma vez por ativacao.";
 
                 public static LocString RESTORE_TITLE = "Backup planet positions to birth";
                 public static LocString RESTORE_TOOLTIP = "Backs up the current positions of all planets to their birth locations.\nUse to unlock a route or before uninstalling the mod.\nUncheck afterwards: the option applies only once activated.";

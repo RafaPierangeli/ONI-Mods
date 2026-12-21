@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\NewSkillsU59\\ReachSkill.csproj",
+      "projectUniqueName": "C:\\Users\\rafae\\ONI-Mods\\NewSkills\\ReachSkill.csproj",
       "projectName": "NewSkills",
-      "projectPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\NewSkillsU59\\ReachSkill.csproj",
+      "projectPath": "C:\\Users\\rafae\\ONI-Mods\\NewSkills\\ReachSkill.csproj",
       "packagesPath": "C:\\Users\\rafae\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\NewSkillsU59\\obj\\",
+      "outputPath": "C:\\Users\\rafae\\ONI-Mods\\NewSkills\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\rafae\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -47,7 +47,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "netstandard2.1": {
@@ -69,7 +69,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
       }
     }
   }

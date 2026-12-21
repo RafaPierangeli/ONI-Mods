@@ -276,6 +276,13 @@ namespace StarMapExpanded
                 [Limit(500f, 2500f)]
                 public float MiniDemoliorImpactTempMaxC { get; set; }
 
+                // ---------------- Mapa estelar (StarMap Expanded) ----------------
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.STARMAP.SUN_TITLE",
+                        "MODSTRINGS.MODOPTIONS.STARMAP.SUN_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
+                public bool EnableSun { get; set; }
+
                 [JsonProperty]
                 [Option("MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TITLE",
                         "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TOOLTIP",
@@ -337,11 +344,12 @@ namespace StarMapExpanded
                         NotifyMiniDemoliorSpawn = true;
                         NotifyMiniDemoliorImpact = true;
 
+                        EnableSun = false;
                         RescueTearCrew = true;
 
                         PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();
                         PlanetMotions = new Dictionary<string, PlanetMotionOverride>();
-                        
+
 
                 }
         }

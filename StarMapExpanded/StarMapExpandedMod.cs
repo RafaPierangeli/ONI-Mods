@@ -44,6 +44,16 @@ namespace StarMapExpanded
     
     }
 
+    [HarmonyPatch(typeof(Db), "Initialize")]
+internal static class Db_Initialize_LoadImages_Patch
+{
+    public static void Postfix()
+    {
+        CustomImages.LoadImages();
+        //SunConfig.CreatePrefab();
+    }
+}
+
     [HarmonyPatch(typeof(Localization), "Initialize")]
     public static class Localization_Initialize_Patch
     {

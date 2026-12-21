@@ -8,6 +8,12 @@ namespace StarMapExpanded
         {
             public static class STARMAPEXPANDED
             {
+                public static class SUN
+        {
+            // Inglês na fonte. O .po traz o pt-BR — mesma lógica do bloco NOTIFY.
+            public static LocString NAME = "Sun";
+            public static LocString DESCRIPTION = "A star at the centre of the starmap.";
+        }
 
                 public static class NOTIFY
                 {
@@ -315,6 +321,16 @@ namespace StarMapExpanded
                     "On: a Temporal Tear does not kill the Duplicants. \n Off: game default, Duplicants are killed and the Rocket is destroyed.";
             }
 
+            public static class STARMAP
+            {
+                public static LocString CATEGORY = "Mapa estelar";
+
+                public static LocString SUN_TITLE = (LocString)"Gerar sol no centro";
+                public static LocString SUN_TOOLTIP =
+                    (LocString)("Coloca uma estrela no centro do mapa estelar e afasta os planetas do centro.\n" +
+                                "So vale para mapas novos: saves existentes nao mudam.\n" +
+                                "Foguetes, meteoros e mini-demolidores nao atravessam o sol.");
+            }
         }
     }
 }

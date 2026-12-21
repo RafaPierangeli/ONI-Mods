@@ -1,0 +1,11 @@
+C:\Users\rafae\ONI-Mods\StarMapExpanded\bin\Release\netstandard2.1\StarMapExpanded.deps.json
+C:\Users\rafae\ONI-Mods\StarMapExpanded\bin\Release\netstandard2.1\StarMapExpanded.dll
+C:\Users\rafae\ONI-Mods\StarMapExpanded\bin\Release\netstandard2.1\StarMapExpanded.pdb
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.csproj.AssemblyReference.cache
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.AssemblyInfoInputs.cache
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.AssemblyInfo.cs
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.csproj.CoreCompileInputs.cache
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.sourcelink.json
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.dll
+C:\Users\rafae\ONI-Mods\StarMapExpanded\obj\Release\netstandard2.1\StarMapExpanded.pdb

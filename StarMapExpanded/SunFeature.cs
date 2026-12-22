@@ -18,20 +18,8 @@ namespace StarMapExpanded
 
         internal static readonly AxialI Cell = AxialI.ZERO;
 
-        /// <summary>
-        /// O jogador controla o layout? Se sim, o layout dele manda: nao injetamos nada.
-        ///
-        /// Compara pelo ID do cluster customizado do CGM sem referenciar a assembly dele,
-        /// entao o mod continua carregando mesmo sem o Sgt instalado.
-        /// </summary>
-        private static bool PlayerControlsLayout()
-        {
-            string id = CustomGameSettings.Instance?
-                .GetCurrentQualitySetting(CustomGameSettingConfigs.ClusterLayout)?.id;
-            return id == "expansion1::clusters/CGMCluster";
-        }
 
-                internal static bool ShouldInjectIntoWorldGen()
+        internal static bool ShouldInjectIntoWorldGen()
         {
             if (!Enabled) return false;
 

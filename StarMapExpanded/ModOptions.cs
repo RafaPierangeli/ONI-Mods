@@ -283,10 +283,21 @@ namespace StarMapExpanded
                         "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
                 public bool EnableSun { get; set; }
 
+                [Option("MODSTRINGS.MODOPTIONS.STARMAP.SKYREADINGS_TITLE",
+        "MODSTRINGS.MODOPTIONS.STARMAP.SKYREADINGS_TOOLTIP",
+        "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]   // use a categoria que você já tem
+                public bool ShowSkyReadings { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.STARMAP.FLARES_TITLE",
+        "MODSTRINGS.MODOPTIONS.STARMAP.FLARES_TOOLTIP",
+        "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
+                public bool EnableSolarFlares { get; set; }
+
                 [JsonProperty]
                 [Option("MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TITLE",
                         "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TOOLTIP",
-                        "MODSTRINGS.MODOPTIONS.TEMPORALTEAR.CATEGORY")]
+                        "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
                 public bool RescueTearCrew { get; set; }
 
                 [JsonProperty]
@@ -345,6 +356,8 @@ namespace StarMapExpanded
                         NotifyMiniDemoliorImpact = true;
 
                         EnableSun = false;
+                        ShowSkyReadings = true;
+                        EnableSolarFlares = true;
                         RescueTearCrew = true;
 
                         PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();

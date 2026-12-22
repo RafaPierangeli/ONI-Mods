@@ -25,6 +25,10 @@ namespace StarMapExpanded
         /// <summary>Largura em unidades do mapa. Vizinho de celula fica a ~1.73.</summary>
         private const float Diameter = 2.9f;
 
+        internal static float VisualScale = 1f;
+
+        private static readonly Color FlareTint = new Color(1f, 0.72f, 0.42f);
+
         private static readonly List<AnimConfig> NoAnims = new List<AnimConfig>();
 
         /// <summary>O sol esta no grid agora. Lido pelo pathfinding — precisa ser barato.</summary>
@@ -46,6 +50,9 @@ namespace StarMapExpanded
         }
 
         public override Sprite GetUISprite() => SunSprite;
+
+        public static SunEntity Instance { get; private set; }
+
 
         // ------------------------------------------------------------------
 
@@ -87,9 +94,10 @@ namespace StarMapExpanded
                 // Escala junto com a resolucao do PNG: arquivo de 302px vira 2.9 unidades,
                 // um de 604px tambem 2.9 (so tem mais detalhe).
                 float basis = 604f;
-                float d = Diameter * (sprite.rect.width / basis);
+                float d = Diameter * VisualScale * (sprite.rect.width / basis);
                 picture.rectTransform.sizeDelta =
                     new Vector2(d, d * sprite.rect.height / sprite.rect.width);
+                picture.color = VisualScale > 1f ? FlareTint : Color.white;
             }
             catch (Exception e)
             {
@@ -100,6 +108,7 @@ namespace StarMapExpanded
         protected override void OnSpawn()
         {
             base.OnSpawn();
+            Instance = this;
             Present = true;
             RevealOwnCell();
         }
@@ -128,6 +137,25 @@ namespace StarMapExpanded
             }
             fow.RevealLocation(Location, 0, 0);
             
+        }
+
+        /// <summary>Avermelha e cresce de leve durante a explosão. Reaproveita o Image.</summary>
+        internal static void RefreshVisual()
+        {
+            SunEntity sun = Instance;
+            if (sun == null || sun.picture == null) return;
+
+            VisualScale = SunFlare.IsFlaring ? 1.22f : 1f;
+            sun.picture.color = VisualScale > 1f ? FlareTint : Color.white;
+
+            Sprite sprite = sun.picture.sprite;
+            if (sprite == null || sprite.rect.width <= 0f) return;
+
+            float d = Diameter * VisualScale * (sprite.rect.width / 604f);
+            sun.picture.rectTransform.sizeDelta =
+                new Vector2(d, d * sprite.rect.height / sprite.rect.width);
+
+            SunLabel.RefreshAll();
         }
     }
 }

@@ -9,11 +9,11 @@ namespace StarMapExpanded
             public static class STARMAPEXPANDED
             {
                 public static class SUN
-        {
-            // Inglês na fonte. O .po traz o pt-BR — mesma lógica do bloco NOTIFY.
-            public static LocString NAME = "Sun";
-            public static LocString DESCRIPTION = "A star at the centre of the starmap.";
-        }
+                {
+                    // Inglês na fonte. O .po traz o pt-BR — mesma lógica do bloco NOTIFY.
+                    public static LocString NAME = "Sun";
+                    public static LocString DESCRIPTION = "A star at the centre of the starmap.";
+                }
 
                 public static class NOTIFY
                 {
@@ -37,8 +37,7 @@ namespace StarMapExpanded
                     public static LocString PLANET_ORBIT_TITLE =
                         "Planet {0}: orbit just rotated";
                     public static LocString PLANET_ORBIT_TOOLTIP =
-                        "A rocket orbit around <b>{0}</b> advanced one cell. " +
-                        "Click to open the star map on the planet.";
+                        "A rocket orbit around <b>{0}</b> advanced one cell. Click to open the star map on the planet.";
                     // ---- Chuva de meteoros a caminho ----
                     public static LocString METEOR_TITLE =
                         "Meteor shower approaching {0}";
@@ -51,9 +50,7 @@ namespace StarMapExpanded
                     public static LocString FIELD_TITLE = "Mining field detected near {0}";
 
                     public static LocString FIELD_TOOLTIP =
-                        "<b>{0}</b> was left behind by an intercepted meteor.\n" +
-                        "Harvestable mass: {1} t.\n" +
-                        "Click to open the star map on the field.";
+                        "<b>{0}</b> was left behind by an intercepted meteor.\n Harvestable mass: {1} t.\nClick to open the star map on the field.";
 
                     public static LocString FIELD_TITLE_NO_PLANET = "Mining field detected";
 
@@ -74,6 +71,10 @@ namespace StarMapExpanded
                     public static LocString ROCKET_IDLE_TITLE = "RocketAwaiting orders: {0}";
                     public static LocString ROCKET_IDLE_TOOLTIP = "<b>{0}</b> is parked in orbit with no destination set. Click to open the star map on the rocket.";
                     public static LocString ROCKET_IDLE_FALLBACK = "A rocket is awaiting orders in orbit.";
+
+                    public static LocString FLARES_TITLE = "Solar flares";
+                    public static LocString FLARES_TOOLTIP =
+                        "Every few cycles the sun flares up and worlds closer to it get more sunlight for a short while.\n The light set in the cluster editor is the baseline; flares only multiply it and write nothing.";
 
                 }
                 public static class HOVER
@@ -182,21 +183,11 @@ namespace StarMapExpanded
                     "Testing only. Any value above 0 applies this ETA to the impactor in flight \non the next second. Change the value to fire it again. 0 = off.";
 
                 public static LocString REROLL_TITLE = "Reroll planet routes";
-
-                public static LocString REROLL_TOOLTIP =
-                    "Apaga as rotas gravadas e sorteia novas para todos os planetas.\n" +
-                                "A posicao de nascimento de cada planeta e PRESERVADA: as rotas novas " +
-                                "sempre passam por ela.\n\n" +
-                                "Use quando mudar as regras de sorteio (por exemplo, ligar o anel " +
-                                "expandido) e quiser que os planetas existentes sigam a regra nova.\n\n" +
-                                "Desmarque depois: a opcao age uma vez por ativacao.";
-
+                public static LocString REROLL_TOOLTIP = "Deletes recorded routes and randomly generates new ones for all planets.\nThe starting position of each planet is PRESERVED: the new routes will always pass through it.\n\nUse this when changing the generation rules (for example, enabling the expanded ring) and you want existing planets to follow the new rules.\n\nDisable it afterward: this option only takes effect once per activation.";
                 public static LocString RESTORE_TITLE = "Backup planet positions to birth";
                 public static LocString RESTORE_TOOLTIP = "Backs up the current positions of all planets to their birth locations.\nUse to unlock a route or before uninstalling the mod.\nUncheck afterwards: the option applies only once activated.";
-
                 public static LocString VERBOSE_LOGS_TITLE = "Verbose logging";
-                public static LocString VERBOSE_LOGS_TOOLTIP =
-                    "Writes diagnostic messages to the Player.log. Leave this off unless you are \nreporting a bug — it is the first thing support will ask you to enable.";
+                public static LocString VERBOSE_LOGS_TOOLTIP = "Writes diagnostic messages to the Player.log. Leave this off unless you are \nreporting a bug — it is the first thing support will ask you to enable.";
             }
 
             public static class NOTIFICATIONS
@@ -323,13 +314,20 @@ namespace StarMapExpanded
 
             public static class STARMAP
             {
-                public static LocString CATEGORY = "Mapa estelar";
+                public static LocString CATEGORY = "StarMap";
 
-                public static LocString SUN_TITLE = (LocString)"Gerar sol no centro";
-                public static LocString SUN_TOOLTIP =
-                    (LocString)("Coloca uma estrela no centro do mapa estelar e afasta os planetas do centro.\n" +
-                                "So vale para mapas novos: saves existentes nao mudam.\n" +
-                                "Foguetes, meteoros e mini-demolidores nao atravessam o sol.");
+                public static LocString SUN_TITLE = "Generate a Sun in center of starmap";
+                public static LocString SUN_TOOLTIP = "Place a solar star at the center of the star map and move the planets away from the center.\nThis only applies to new maps: existing saves will not change.\nRockets, meteors, and mini-demolishers do not pass through the sun.";
+
+                public static LocString SKYREADINGS_TITLE = "Starmap sky readings";
+                public static LocString SKYREADINGS_TOOLTIP =
+                    "Shows each world's peak sunlight and cosmic radiation under its name on the starmap.";
+
+                public static LocString FLARES_TITLE = "Solar flares";
+                public static LocString FLARES_TOOLTIP =
+                    "Every few cycles the sun flares up: worlds closer to it get more sunlight for a short while.\n" +
+                    "The light you set in the cluster editor is the baseline; flares multiply on top of it and write nothing.\n" +
+                    "Save-safe: turning it off or removing the mod leaves no trace.";
             }
         }
     }

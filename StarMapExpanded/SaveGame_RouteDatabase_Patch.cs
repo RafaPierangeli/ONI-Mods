@@ -12,6 +12,9 @@ namespace StarMapExpanded
             if (grid == null) return;
 
             MeteorReward.Audit(grid);
+
+        //     if (ClusterMapScreen.Instance != null)
+        // SunLabel.RefreshAll();
         }
     }
 

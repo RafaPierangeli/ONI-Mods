@@ -12,14 +12,11 @@ namespace StarMapExpanded
             if (grid == null) return;
 
             MeteorReward.Audit(grid);
-
-        //     if (ClusterMapScreen.Instance != null)
-        // SunLabel.RefreshAll();
         }
     }
 
     [HarmonyPatch(typeof(SaveGame), "OnPrefabInit")]
-    internal static class SaveGame_RouteDatabase_Patch
+    internal static class SaveGame_Patch
     {
         public static void Postfix(SaveGame __instance)
         {
@@ -28,6 +25,7 @@ namespace StarMapExpanded
             try
             {
                 __instance.gameObject.AddOrGet<PlanetRouteDatabase>();
+                __instance.gameObject.AddOrGet<WormholeData>();
                 __instance.gameObject.AddOrGet<MeteorRewardTicker>();
                 MeteorNavigator.OnSaveLoaded();
                 PayloadNavigator.OnSaveLoaded();

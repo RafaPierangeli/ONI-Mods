@@ -32,8 +32,8 @@ namespace StarMapExpanded
         internal const float Amplitude = 1.0f;
 
         /// <summary>Intervalo entre explosões, em ciclos (sorteado nesta faixa).</summary>
-        internal const float MinGap = 1f;
-        internal const float MaxGap = 6f;
+        internal const float MinGap = 0.1f;
+        internal const float MaxGap = 2f;
 
         private static Notification notice;
 
@@ -163,7 +163,9 @@ namespace StarMapExpanded
                 base.OnCleanUp();
             }
 
-            public void Sim1000ms(float dt) => SunFlare.Tick();
+            public void Sim1000ms(float dt) {
+            SunFlare.Tick();
+            }
 
             internal void Schedule(float now)
             {

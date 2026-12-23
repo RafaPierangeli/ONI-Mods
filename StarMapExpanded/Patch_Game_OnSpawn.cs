@@ -12,6 +12,7 @@ namespace StarMapExpanded
             try
             {
                 StarMapTick.Install();
+                Wormholes.Install();
             }
             catch (Exception e)
             {

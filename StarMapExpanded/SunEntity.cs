@@ -135,7 +135,7 @@ namespace StarMapExpanded
                 Debug.LogWarning("[StarMapExpanded] [SUN] FOW indisponivel neste spawn.");
                 return;
             }
-            fow.RevealLocation(Location, 0, 0);
+            fow.RevealLocation(Location, 1, 2);
             
         }
 

@@ -30,8 +30,8 @@ namespace StarMapExpanded
     [HarmonyPatch(typeof(Cluster), nameof(Cluster.AssignClusterLocations))]
     internal static class Cluster_AssignClusterLocations_RingGuard_Patch
     {
-        private const int SunInnerRing = 2;    // nada gerado nos aneis 0 e 1
-        private const int StartInnerRing = 3;  // o start sai do centro
+        private const int SunInnerRing = SunGeo.InnerRing;    // nada gerado nos aneis 0 e 1
+        private const int StartInnerRing = SunGeo.StartRing;  // o start sai do centro
 
                 private static ClusterLayout touched;
         private static List<MinMaxI> backup;

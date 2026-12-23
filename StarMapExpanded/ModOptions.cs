@@ -283,6 +283,11 @@ namespace StarMapExpanded
                         "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
                 public bool EnableSun { get; set; }
 
+                [Option("MODSTRINGS.MODOPTIONS.STARMAP.WORMHOLES_TITLE",
+                "MODSTRINGS.MODOPTIONS.STARMAP.WORMHOLES_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
+        public bool EnableWormholes { get; set; }
+
                 [Option("MODSTRINGS.MODOPTIONS.STARMAP.SKYREADINGS_TITLE",
         "MODSTRINGS.MODOPTIONS.STARMAP.SKYREADINGS_TOOLTIP",
         "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]   // use a categoria que você já tem
@@ -356,6 +361,7 @@ namespace StarMapExpanded
                         NotifyMiniDemoliorImpact = true;
 
                         EnableSun = false;
+                        EnableWormholes = true;
                         ShowSkyReadings = true;
                         EnableSolarFlares = true;
                         RescueTearCrew = true;

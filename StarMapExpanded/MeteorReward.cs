@@ -51,57 +51,12 @@ namespace StarMapExpanded
             tracked.Clear();
             scratch.Clear();
             buffer.Clear();
-
-            //readyLogged = false;
             resolveFailedLogged = false;
             spawnedThisSession = 0;
             removedThisSession = 0;
             skippedByChance = 0;
             nextDiscover = 0f;
         }
-
-        // ==================================================================
-        // public static void EnsureReady()
-        // {
-        //     if (readyLogged) return;
-        //     readyLogged = true;
-
-        //     ModOptions cfg = ModSettings.Current;
-        //     if (cfg == null) return;
-
-        //     List<string> problems = new List<string>();
-        //     MeteorFieldMap.Validate(problems);
-        //     for (int i = 0; i < problems.Count; i++)
-        //         UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX
-        //             + "[REWARD] tabela: " + problems[i]);
-
-        //     UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-        //         + "[REWARD] sistema pronto | gerar=" + (cfg.SpawnMiningFieldOnKill ? "SIM" : "NAO")
-        //         + " chance=" + cfg.SpawnChancePercent.ToString("0") + "%"
-        //         + " finitos=" + (cfg.FinitePOIs ? "SIM" : "NAO")
-        //         + " removemCriados=" + (cfg.RemoveExhaustedFields ? "SIM" : "NAO")
-        //         + " removemNaturais=" + (cfg.RemoveExhaustedNaturalFields ? "SIM" : "NAO")
-        //         + " notifica=" + (cfg.NotifyNewMiningField ? "SIM" : "NAO")
-        //         + " | massa = do prefab (vanilla)");
-
-        //     Tabela();
-        // }
-
-        // private static void Tabela()
-        // {
-        //     string[] keys =
-        //     {
-        //         "gold", "biological", "copper", "iron", "snow", "oxylite", "regolith", "lightdust", "heavydust",
-        //         "ice", "iceandtrees",
-        //         "bleachstone", "generico"
-        //     };
-
-        //     for (int i = 0; i < keys.Length; i++)
-        //     {
-        //         UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
-        //             + "[REWARD] tabela '" + keys[i] + "' -> " + MeteorFieldMap.DescribePool(keys[i]));
-        //     }
-        // }
 
         public static void OnShotDown(ClusterMapMeteorShower.Instance smi)
         {

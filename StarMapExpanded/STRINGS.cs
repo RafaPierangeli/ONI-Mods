@@ -8,6 +8,38 @@ namespace StarMapExpanded
         {
             public static class STARMAPEXPANDED
             {
+                public static class WORMHOLE
+                {
+                    public static LocString NAME_LIGHT = "Wormhole";
+                    public static LocString NAME_DARK = "Wormhole";
+
+                    /// <summary>{0}: alcance máximo do mapa.</summary>
+                    public static LocString DESC_UNKNOWN_LIGHT =
+                        "A tear in space. Where it leads is unknown.\n\n"
+                        + "A rocket carrying an Orbit Anchor can enter and comes out at its twin, "
+                        + "as far as {0} hexes away, without burning fuel.";
+
+                    public static LocString DESC_UNKNOWN_DARK = DESC_UNKNOWN_LIGHT;
+
+                    /// <summary>{0}: distância até a boca gêmea.</summary>
+                    public static LocString DESC_KNOWN_LIGHT =
+                        "A tear in space. It leads to its twin, {0} hexes away.\n\n"
+                        + "Travel is free and instant; the twin works the same way back.";
+
+                    public static LocString DESC_KNOWN_DARK = DESC_KNOWN_LIGHT;
+
+                    public static LocString NOTIFY_BLOCKED = "The rocket cannot enter a wormhole";
+
+                    /// <summary>{0}: o foguete.</summary>
+                    public static LocString NOTIFY_ARRIVED = "{0} came out of a wormhole";
+
+                    public static LocString BUTTON_SHOW_TWIN = "Show the other mouth";
+                    public static LocString BUTTON_SHOW_TWIN_TOOLTIP =
+                        "Selects the wormhole this one leads to.";
+
+                    public static LocString BUTTON_LOCKED_TOOLTIP =
+                        "Send a rocket through first.";
+                }
                 public static class SUN
                 {
                     // Inglês na fonte. O .po traz o pt-BR — mesma lógica do bloco NOTIFY.

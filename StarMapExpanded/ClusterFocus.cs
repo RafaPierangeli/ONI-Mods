@@ -25,7 +25,7 @@ namespace StarMapExpanded
         screen.StartCoroutine(Release(screen, 1.5f));
     }
 
-    private static IEnumerator Release(ClusterMapScreen screen, float seconds)
+    public static IEnumerator Release(ClusterMapScreen screen, float seconds)
     {
         yield return new WaitForSecondsRealtime(seconds);
         if (screen != null) Moving.SetValue(screen, false);

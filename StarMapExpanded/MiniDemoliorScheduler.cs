@@ -62,13 +62,4 @@ namespace StarMapExpanded
             }
         }
     }
-
-    [HarmonyPatch(typeof(SaveGame), "OnPrefabInit")]
-    internal static class SaveGame_MiniDemoliorAttach
-    {
-        private static void Postfix(SaveGame __instance)
-        {
-            __instance.gameObject.AddOrGet<MiniDemoliorScheduler>();
-        }
-    }
 }

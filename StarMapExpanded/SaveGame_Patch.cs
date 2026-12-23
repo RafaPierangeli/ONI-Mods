@@ -4,17 +4,6 @@ using HarmonyLib;
 namespace StarMapExpanded
 {
 
-    public sealed class MeteorRewardTicker : KMonoBehaviour, ISim1000ms
-    {
-        public void Sim1000ms(float dt)
-        {
-            ClusterGrid grid = ClusterGrid.Instance;
-            if (grid == null) return;
-
-            MeteorReward.Audit(grid);
-        }
-    }
-
     [HarmonyPatch(typeof(SaveGame), "OnPrefabInit")]
     internal static class SaveGame_Patch
     {
@@ -27,6 +16,8 @@ namespace StarMapExpanded
                 __instance.gameObject.AddOrGet<PlanetRouteDatabase>();
                 __instance.gameObject.AddOrGet<WormholeData>();
                 __instance.gameObject.AddOrGet<MeteorRewardTicker>();
+                __instance.gameObject.AddOrGet<SunFlare.SunFlareState>();
+                __instance.gameObject.AddOrGet<MiniDemoliorScheduler>();
                 MeteorNavigator.OnSaveLoaded();
                 PayloadNavigator.OnSaveLoaded();
                 PlanetMover.OnSaveLoaded();       // novo
@@ -34,8 +25,8 @@ namespace StarMapExpanded
                 PlanetActivityNotifier.OnSaveLoaded();
                 MeteorReward.OnSaveLoaded();
                 MeteorAlert.OnSaveLoaded();
-                
-                MeteorSetupDiagnostics.Reset();
+
+                //MeteorSetupDiagnostics.Reset();
 
                 UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
                     + "banco de rotas instalado no save.");

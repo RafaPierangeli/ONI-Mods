@@ -13,6 +13,17 @@ namespace StarMapExpanded
         }
     }
 
+    public sealed class MeteorRewardTicker : KMonoBehaviour, ISim1000ms
+    {
+        public void Sim1000ms(float dt)
+        {
+            ClusterGrid grid = ClusterGrid.Instance;
+            if (grid == null) return;
+
+            MeteorReward.Audit(grid);
+        }
+    }
+
     internal static class MeteorReward
     {
         private const float EmptyThresholdKg = 0.01f;

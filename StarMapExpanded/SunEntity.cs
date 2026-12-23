@@ -155,7 +155,7 @@ namespace StarMapExpanded
             sun.picture.rectTransform.sizeDelta =
                 new Vector2(d, d * sprite.rect.height / sprite.rect.width);
 
-            SunLabel.RefreshAll();
+            // SunLabel.RefreshAll();
         }
     }
 }

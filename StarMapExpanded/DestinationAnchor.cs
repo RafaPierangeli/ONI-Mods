@@ -44,7 +44,32 @@ namespace StarMapExpanded
                 // Perfurando/colhendo: o destino é o POI e está sob controle do módulo.
                 if (OrbitMotor.IsBusy(grid, c)) continue;
 
+                // ==========================================================
+                // (0.a) SEM REPEAT NÃO HÁ O QUE REPARAR.
+                //
+                // A escrita crua de m_destination só existe em um lugar do jogo:
+                // RocketClusterDestinationSelector.SetUpReturnTrip, que só roda com
+                // Repeat ligado. Sem Repeat, todo destino chegou por SetDestination —
+                // então nada aqui pode estar órfão.
+                //
+                // Isto reduz a superfície do oráculo: foguete normal nunca passa pelas
+                // heurísticas de rota, nem o de órbita, nem o que o jogador mandou para
+                // uma célula qualquer.
+                // ==========================================================
+                RocketClusterDestinationSelector rocket = sel as RocketClusterDestinationSelector;
+                if (rocket == null || !rocket.Repeat) continue;
+
                 AxialI d = sel.GetDestination();
+
+                // ==========================================================
+                // (0.b) INTENÇÃO EXPLÍCITA.
+                //
+                // Este destino veio de SetDestination (jogador ou correção nossa):
+                // é uma escolha, não resíduo. WorldOfRouteCell responderia "é rota do
+                // planeta" para qualquer célula da rota, e o passo (4) reescreveria para
+                // o centro — cancelando a seleção e fazendo o foguete pousar.
+                // ==========================================================
+                if (DestinationIntent.IsIntent(sel, d)) continue;
 
                 // (1) destino vivo: célula com mundo.
                 if (ClusterUtil.GetAsteroidWorldIdAtLocation(d) >= 0) continue;
@@ -56,6 +81,24 @@ namespace StarMapExpanded
                 // Location == Destination, e células do anel (padrão "anel") ESTÃO na rota.
                 // Sem esta linha, todo foguete orbitando seria arrancado do anel.
                 if (c.Location == d) continue;
+
+                // ==========================================================
+                // (3.5) POSIÇÃO DE ÓRBITA — e a peça que faltava.
+                //
+                // Célula vazia com asteroide ao lado NUNCA é destino morto: é onde o
+                // foguete estaciona para girar em torno do planeta. O jogador que
+                // clica aqui quer ÓRBITA, não pouso.
+                //
+                // Sem esta guarda, WorldOfRouteCell reconhece a célula como pertencente
+                // à rota do planeta (as rotas andam de centro em centro adjacente, então
+                // ~2 das 6 células do anel SÃO células de rota) e reescreve o destino
+                // para p.Location — o centro — que é o pouso automático.
+                //
+                // A guarda (3) acima só cobre quem JÁ está parado. Quem está em voo para
+                // o anel não é protegido por ela; é este teste que o salva.
+                // ==========================================================
+                if (grid.GetVisibleEntityOfLayerAtAdjacentCell(d, EntityLayer.Asteroid) != null)
+                    continue;
 
                 // (4) a célula morta pertence a algum planeta?
                 int worldId = PlanetMover.WorldOfRouteCell(d, c.Location);

@@ -282,7 +282,7 @@ namespace StarMapExpanded
             bool schemaOk = exists && d.Schema == RouteVersion;
             if (!schemaOk)
             {
-                d = Capture(h, birth);
+                d = Capture(h, birth, key);
                 db.Set(key, d);
                 if (OrbitMotor.Diagnostics)
                 {
@@ -523,37 +523,52 @@ namespace StarMapExpanded
         /// </summary>
         private static readonly int[] PatternBuf = new int[4];
 
-        private static int RollPattern(uint h)
+        private static int RollPattern(uint hs)
         {
             ModOptions cfg = ModSettings.Current;
             bool wide = (cfg != null && cfg.AutoIncludeExpandedRing);
-
             int n = 0;
             PatternBuf[n++] = PlanetRoutes.PingPong;
             PatternBuf[n++] = PlanetRoutes.Ring;
             PatternBuf[n++] = PlanetRoutes.Oval;
             if (wide) PatternBuf[n++] = PlanetRoutes.RingWide;
-
-            uint x = h;
-            x ^= x >> 16;
-            x *= 0x7feb352d;
-            x ^= x >> 15;
-
-            return PatternBuf[(int)(x % (uint)n)];
+            return PatternBuf[(int)(hs % (uint)n)];
         }
 
-        private static RouteData Capture(uint h, AxialI birth)
+        /// <summary>
+        /// Hash da rota, salgado com o NASCIMENTO.
+        ///
+        /// A chave (nome do mundo) e identica em toda colonia: o asteroide inicial e
+        /// sempre o mesmo mundo, entao o hash puro dava sempre o mesmo padrao, a mesma
+        /// velocidade e o mesmo eixo — para todos os planetas e para todos os saves.
+        ///
+        /// O nascimento e por save (posicao sorteada na geracao) e ja fica gravado em
+        /// PlanetRouteDatabase, entao salgar com ele varia entre colonias SEM perder a
+        /// estabilidade dentro do save e SEM Random.
+        /// </summary>
+        private static uint Salt(uint h, AxialI birth)
         {
+            uint x = h;
+            x ^= (uint)(birth.r * 73856093);
+            x ^= (uint)(birth.q * 19349663);
+            x ^= x >> 15;
+            x *= 0x2545f491;
+            x ^= x >> 13;
+            return x;
+        }
+
+        private static RouteData Capture(uint h, AxialI birth, string key)
+        {
+            uint hs = Salt(h, birth);
+
             RouteData d = new RouteData();
             d.Schema = RouteVersion;
-            d.Pattern = RollPattern(h);
-            d.Direction = ((h >> 16) & 1u) == 0u ? 1 : -1;
-            d.Phase = ((h >> 24) & 0xFFu) / 256f;
-            d.SecondsPerStep = StepTable[(int)(h % (uint)StepTable.Length)];
-            d.Axis = (int)((h >> 8) % 6u);
-
+            d.Pattern = RollPattern(hs);
+            d.Direction = ((hs >> 16) & 1u) == 0u ? 1 : -1;
+            d.Phase = ((hs >> 24) & 0xFFu) / 256f;
+            d.SecondsPerStep = StepTable[(int)(hs % (uint)StepTable.Length)];
+            d.Axis = (int)((hs >> 8) % 6u);
             FillCells(d, birth);
-
             d.BirthIndex = BirthIndexOrFallback(d, birth);
             return d;
         }
@@ -710,7 +725,7 @@ namespace StarMapExpanded
             WorldContainer pw = planet.GetComponent<WorldContainer>();
             int worldId = (pw != null) ? pw.id : -1;
 
-            SyncDockedCrafts(grid, dest, worldId);
+            SyncDockedCrafts(grid, oldCenter, dest, worldId);
 
             planet.Location = dest;
             planet.positionDirty = true;
@@ -785,25 +800,91 @@ namespace StarMapExpanded
                 }
             }
         }
-        private static void SyncDockedCrafts(ClusterGrid grid, AxialI dest, int worldId)
+        // private static void SyncDockedCrafts(ClusterGrid grid, AxialI dest, int worldId)
+        // {
+        //     if (worldId < 0) return;
+
+        //     foreach (Clustercraft c in Components.Clustercrafts)
+        //     {
+        //         if (c == null) continue;
+        //         if (c.Status != Clustercraft.CraftStatus.Grounded) continue;
+
+        //         LaunchPad pad = c.ModuleInterface != null ? c.ModuleInterface.CurrentPad : null;
+        //         if (pad == null || pad.GetMyWorldId() != worldId) continue;
+
+        //         if (c.Location == dest) continue;
+
+        //         if (OrbitMotor.Diagnostics)
+        //         {
+        //             UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[SYNC] "
+        //                 + c.Name + " defasado: " + Fmt(c.Location) + " -> " + Fmt(dest));
+        //         }
+
+        //         AxialI wasIn = c.Location;
+        //         c.Location = dest;
+        //         c.positionDirty = true;
+
+        //         ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
+        //         if (sel != null)
+        //         {
+        //             if (sel.GetDestination() == wasIn) sel.SetDestination(dest);
+        //         }
+
+        //         ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
+        //     }
+        // }
+
+
+
+
+
+        // ==================================================================
+        
+                /// <summary>
+        /// Traz para a célula nova do planeta os foguetes já presos a ele.
+        ///
+        /// DOIS estados, e o segundo faltava:
+        ///
+        ///   Grounded — pousado no pad. É o caso que sempre funcionou.
+        ///
+        ///   Landing  — a janela entre o contato e o "Grounded". Clustercraft.Land grava
+        ///              m_location = pad.GetMyWorldLocation() UMA única vez, no contato, e
+        ///              o jogo nunca reescreve esse campo. Se o planeta anda nessa janela:
+        ///                - ClusterGrid.GetPosition desenha o foguete na célula ANTIGA;
+        ///                - UpdateStatusItem / GetOrbitAsteroid / GetPOIAtCurrentLocation
+        ///                  consultam m_location e erram;
+        ///                - Clustercraft.Launch → AdvancePathOneStep parte de
+        ///                  CurrentLocation = m_location, isto é, da célula velha.
+        ///              Só o próximo movimento do planeta consertava.
+        ///
+        /// A detecção do Landing não usa CurrentPad (que pode não estar preenchido nesse
+        /// estado): compara a Location com o centro ANTIGO, que é a célula onde o pouso
+        /// foi registrado.
+        /// </summary>
+        private static void SyncDockedCrafts(ClusterGrid grid, AxialI oldCenter, AxialI dest, int worldId)
         {
             if (worldId < 0) return;
 
             foreach (Clustercraft c in Components.Clustercrafts)
             {
                 if (c == null) continue;
-                if (c.Status != Clustercraft.CraftStatus.Grounded) continue;
 
-                LaunchPad pad = c.ModuleInterface != null ? c.ModuleInterface.CurrentPad : null;
-                if (pad == null || pad.GetMyWorldId() != worldId) continue;
+                bool grounded = c.Status == Clustercraft.CraftStatus.Grounded;
+                bool landing = c.Status == Clustercraft.CraftStatus.Landing;
+                if (!grounded && !landing) continue;
+
+                if (grounded)
+                {
+                    LaunchPad pad = c.ModuleInterface != null ? c.ModuleInterface.CurrentPad : null;
+                    if (pad == null || pad.GetMyWorldId() != worldId) continue;
+                }
+                else if (c.Location != oldCenter)
+                {
+                    // Pousando: só pertence a este planeta quem foi registrado nele.
+                    continue;
+                }
 
                 if (c.Location == dest) continue;
-
-                if (OrbitMotor.Diagnostics)
-                {
-                    UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[SYNC] "
-                        + c.Name + " defasado: " + Fmt(c.Location) + " -> " + Fmt(dest));
-                }
 
                 AxialI wasIn = c.Location;
                 c.Location = dest;
@@ -812,14 +893,21 @@ namespace StarMapExpanded
                 ClusterDestinationSelector sel = c.GetComponent<ClusterDestinationSelector>();
                 if (sel != null)
                 {
-                    if (sel.GetDestination() == wasIn) sel.SetDestination(dest);
+                    AxialI d = sel.GetDestination();
+                    if (d == wasIn || d == oldCenter) sel.SetDestination(dest);
                 }
 
                 ClusterPathTools.Recompute(c.GetComponent<ClusterTraveler>(), true);
+
+                if (OrbitMotor.Diagnostics)
+                {
+                    UnityEngine.Debug.LogWarning(StarMapExpandedMod.LOG_PREFIX + "[SYNC] "
+                        + c.Name + " " + c.Status + ": " + Fmt(wasIn) + " -> " + Fmt(dest));
+                }
             }
         }
-
-        // ==================================================================
+        
+        
         public static bool TryGetStatus(AsteroidGridEntity planet, out PlanetMotionStatus st)
         {
             st = default(PlanetMotionStatus);

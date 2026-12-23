@@ -260,9 +260,9 @@ namespace StarMapExpanded
                 if (from == null || ClusterMapScreen.Instance == null) return;
 
                 AxialI twin = from.Twin;
-                ClusterMapScreen.Instance.SetTargetFocusPosition(twin);
-                ClusterMapScreen.Instance.SelectEntity(from, frameDelay: true);
-                ClusterMapScreen.Instance.StartCoroutine(ClusterFocus.Release(ClusterMapScreen.Instance, 1.5f));
+                //ClusterMapScreen.Instance.SetTargetFocusPosition(twin);
+                ClusterMapScreen.Instance.SelectEntity(from, false);
+                //ClusterMapScreen.Instance.StartCoroutine(ClusterFocus.Release(ClusterMapScreen.Instance, 1.5f));
 
                 DrawLine(from.Location, twin);
             }
@@ -419,11 +419,11 @@ namespace StarMapExpanded
         // ------------------------------------------------------------------
 
         /// <summary>Ligue/desligue aqui. Vira false quando o CGM entrar.</summary>
-        internal const bool DebugAutoPlace = true;
+        //internal const bool DebugAutoPlace = true;
 
         private static void DebugPlace(WormholeData data)
         {
-            if (!DebugAutoPlace) return;
+            //if (!DebugAutoPlace) return;
             if (data.Count > 0) return;          // já tem par: nada a fazer
 
             AxialI a;

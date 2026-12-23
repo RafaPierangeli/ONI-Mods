@@ -7,6 +7,23 @@ namespace StarMapExpanded
 {
     internal static class OrbitMotor
     {
+
+        /// <summary>
+        /// A opção do menu, exatamente como o Tick a lê.
+        ///
+        /// As funções de CONSULTA não tinham este portão, então cards e tooltips
+        /// continuavam contando tempo de órbita com a órbita desligada: o Tick não gira
+        /// nada, mas a UI prometia um passo que nunca chega.
+        /// </summary>
+        private static bool OrbitOn
+        {
+            get
+            {
+                ModOptions cfg = ModSettings.Current;
+                return cfg == null || cfg.EnableOrbit;
+            }
+        }
+
         public static bool Diagnostics
         {
             get
@@ -625,6 +642,7 @@ namespace StarMapExpanded
 
         public static float SecondsToNextStep(ClusterGridEntity planet)
         {
+            if (!OrbitOn) return 0f;
             GameClock clock = GameClock.Instance;
             if (clock == null || planet == null) return 0f;
 
@@ -650,6 +668,8 @@ namespace StarMapExpanded
             direction = 1;
             secondsToNextStep = 0f;
             planet = null;
+
+            if (!OrbitOn) return false;
 
             if (craft.IsNullOrDestroyed()) return false;
             if (craft.Status != Clustercraft.CraftStatus.InFlight) return false;

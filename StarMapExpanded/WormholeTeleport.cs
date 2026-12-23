@@ -132,6 +132,7 @@ private static void Reveal(AxialI hex)
 
         public static void Postfix(bool show)
         {
+            //SunLabel.RefreshAll();
             if (!show) Wormholes.ClearLine();
         }
     }

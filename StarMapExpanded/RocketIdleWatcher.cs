@@ -11,6 +11,7 @@ namespace StarMapExpanded
         {
             if (__instance == null) return;
             __instance.gameObject.AddOrGet<RocketIdleWatcher>();
+            __instance.gameObject.AddOrGet<WormholeCraftButton>();
         }
     }
 

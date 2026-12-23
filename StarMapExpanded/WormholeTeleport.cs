@@ -6,71 +6,34 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-    /// <summary>
-    /// Move o foguete de uma boca para a gêmea.
-    ///
-    /// Clustercraft.Sim4000ms compara m_location com o destino e chama
-    /// OnClusterDestinationReached, que tem Debug.Assert — mover a Location sem
-    /// mover o destino gera assert. Por isso SetDestination é obrigatório.
-    ///
-    /// </summary>
     internal static class WormholeTeleport
     {
 
-
-
-internal static void Send(Clustercraft craft, AxialI entry)
-{
-    try
-    {
-        if (craft == null) return;
-
-        int pair = Wormholes.PairAt(entry);
-        if (pair < 0) return;
-
-        AxialI exit = Wormholes.TwinOf(entry);
-        if (exit == entry) return;
-
-        if (!OrbitAnchorModule.AnyOn(craft))
+        internal static void Send(Clustercraft craft, AxialI entry)
         {
-            Debug.Log("[StarMapExpanded] [WORMHOLE] " + craft.Name + " sem Orbit Anchor");
-            return;
+            try
+            {
+                if (craft == null) return;
+                if (!WormholeOptions.Enabled) return;
+
+                int pair = Wormholes.PairAt(entry);
+                if (pair < 0) return;
+
+                AxialI exit = Wormholes.TwinOf(entry);
+                if (exit == entry) return;
+
+                Reveal(exit);
+                Wormholes.MoveCraft(craft, entry, exit);
+                Wormholes.MarkKnown(pair);
+
+                Debug.Log("[StarMapExpanded] [WORMHOLE] " + craft.Name + ": "
+                    + entry.r + "," + entry.q + " -> " + exit.r + "," + exit.q);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[StarMapExpanded] [WORMHOLE] teleporte: " + e.Message);
+            }
         }
-
-        // 1) Suprimir ANTES de mover.
-        //    O setter de Location dispara ClusterLocationChanged, e a gêmea
-        //    também é boca. Sem a flag levantada primeiro, o foguete volta para
-        //    a fila e teleporta em loop entre as duas bocas.
-        Wormholes.Suppress(craft);
-
-        // 2) Revelar ANTES de mover.
-        //    Com o raio de revelação em 1, a célula e os seis vizinhos ficam
-        //    visíveis. Sem isso, ClusterDestinationSideScreen.OnClickChangeDestination
-        //    monta lista vazia em GetRandomVisibleAdjacentCellLocation e estoura
-        //    em Util.GetRandom.
-        Reveal(exit);
-
-        // 3) Destino antes da posição.
-        //    Clustercraft.Sim4000ms compara m_location com GetDestination e chama
-        //    OnClusterDestinationReached, que tem Debug.Assert. Invertido, o
-        //    primeiro tick de 4 s acusaria assert.
-        RocketClusterDestinationSelector selector =
-            craft.GetComponent<RocketClusterDestinationSelector>();
-        if (selector != null) selector.SetDestination(exit);
-
-        // 4) Mover pelo setter público — o resto é consequência.
-        craft.Location = exit;
-
-        MarkKnown(pair);
-
-        Debug.Log("[StarMapExpanded] [WORMHOLE] " + craft.Name + ": "
-            + entry.r + "," + entry.q + " -> " + exit.r + "," + exit.q);
-    }
-    catch (Exception e)
-    {
-        Debug.LogWarning("[StarMapExpanded] [WORMHOLE] teleporte: " + e.Message);
-    }
-}
 
 /// <summary>
 /// D8. RevealLocation(location, revealRadius, peekRadius).
@@ -97,17 +60,6 @@ private static void Reveal(AxialI hex)
         Debug.LogWarning("[StarMapExpanded] [WORMHOLE] fow: " + e.Message);
     }
 }
-
-
-        private static void MarkKnown(int pair)
-        {
-            WormholeData data = WormholeData.Instance;
-            if (data == null || pair < 0 || pair >= data.Count) return;
-            if (data.known[pair]) return;
-
-            data.known[pair] = true;
-        }
-    }
 
     // ----------------------------------------------------------------------
 
@@ -183,4 +135,4 @@ private static void Reveal(AxialI hex)
             if (!show) Wormholes.ClearLine();
         }
     }
-}
+}}

@@ -39,6 +39,12 @@ namespace StarMapExpanded
 
                     public static LocString BUTTON_LOCKED_TOOLTIP =
                         "Send a rocket through first.";
+
+                        public static LocString ENTER = "Enter the wormhole";
+        public static LocString ENTER_TOOLTIP =
+            "Sends the rocket through to the other mouth. Instant, and it burns no fuel.";
+        public static LocString ENTER_LOCKED =
+            "Needs an Orbit Anchor on the rocket, and the rocket must be on a wormhole.";
                 }
                 public static class SUN
                 {

@@ -7,33 +7,46 @@ namespace StarMapExpanded
     /// <summary>
     /// Os pares de buraco de minhoca de uma colônia, no SaveGame.
     ///
-    /// Listas paralelas (o padrão do jogo): struct serializável em List é frágil.
-    /// Só dados — os marcadores são recriados a cada load (D17).
+    /// Campos PUBLIC com [Serialize]: é o padrão vanilla (WorldContainer) e o único
+    /// que serializa sem dúvida. Com 'internal' o reload devolvia listas vazias.
+    ///
+    /// Não usar 'placed' como fonte de verdade: derivar de Count. Um 'placed'
+    /// salvo sozinho, com as listas vazias, bloqueava a auto-cura para sempre.
     /// </summary>
     [SerializationConfig(MemberSerialization.OptIn)]
     internal sealed class WormholeData : KMonoBehaviour, ISim1000ms
     {
         internal static WormholeData Instance { get; private set; }
 
-        [Serialize] internal bool placed;
-
-        [Serialize] internal List<int> aR = new List<int>();
-        [Serialize] internal List<int> aQ = new List<int>();
-        [Serialize] internal List<int> bR = new List<int>();
-        [Serialize] internal List<int> bQ = new List<int>();
+        [Serialize] public List<int> aR = new List<int>();
+        [Serialize] public List<int> aQ = new List<int>();
+        [Serialize] public List<int> bR = new List<int>();
+        [Serialize] public List<int> bQ = new List<int>();
 
         /// <summary>0 = claro (par 0), 1 = escuro (par 1).</summary>
-        [Serialize] internal List<int> variant = new List<int>();
+        [Serialize] public List<int> variant = new List<int>();
 
         /// <summary>Um foguete já atravessou.</summary>
-        [Serialize] internal List<bool> known = new List<bool>();
+        [Serialize] public List<bool> known = new List<bool>();
 
-        internal int Count => Mathf.Min(
-            Mathf.Min(aR.Count, aQ.Count),
-            Mathf.Min(Mathf.Min(bR.Count, bQ.Count), Mathf.Min(variant.Count, known.Count)));
+        internal int Count
+        {
+            get
+            {
+                int n = aR.Count;
+                if (aQ.Count < n) n = aQ.Count;
+                if (bR.Count < n) n = bR.Count;
+                if (bQ.Count < n) n = bQ.Count;
+                if (variant.Count < n) n = variant.Count;
+                if (known.Count < n) n = known.Count;
+                return n;
+            }
+        }
 
         internal AxialI A(int i) => new AxialI(aR[i], aQ[i]);
         internal AxialI B(int i) => new AxialI(bR[i], bQ[i]);
+
+        internal void Bind() => Instance = this;
 
         internal int IndexOfMouth(AxialI hex)
         {
@@ -72,19 +85,28 @@ namespace StarMapExpanded
             aR.Clear(); aQ.Clear();
             bR.Clear(); bQ.Clear();
             variant.Clear(); known.Clear();
-            placed = false;
         }
 
-        protected override void OnSpawn() { base.OnSpawn(); Instance = this; }
+        /// <summary>
+        /// Auto-cura de reconstrução: se os marcadores sumiram (ordem de load),
+        /// são recriados no próximo segundo. Barato: uma comparação por segundo.
+        /// </summary>
+        public void Sim1000ms(float dt) => Wormholes.EnsureBuilt();
+
+        protected override void OnSpawn()
+        {
+            base.OnSpawn();
+            Instance = this;
+
+            Debug.Log("[StarMapExpanded] [WORMHOLE] data onspawn: count=" + Count
+                + " a=" + aR.Count + " b=" + bR.Count
+                + " variant=" + variant.Count + " known=" + known.Count);
+        }
 
         protected override void OnCleanUp()
         {
             if (Instance == this) Instance = null;
             base.OnCleanUp();
         }
-
-        public void Sim1000ms(float dt) {
-            Wormholes.Tick(dt);
-            }
     }
 }

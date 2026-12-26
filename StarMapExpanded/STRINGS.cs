@@ -10,8 +10,11 @@ namespace StarMapExpanded
             {
                 public static class WORMHOLE
                 {
-                    public static LocString NAME_LIGHT = "Wormhole";
+                    public static LocString NAME_LIGHT = "Wormhole White";
                     public static LocString NAME_DARK = "Wormhole";
+
+                    public static LocString NAME_LIGHT2 = "Wormhole White 2";
+                    public static LocString NAME_DARK2 = "Wormhole 2";
 
                     /// <summary>{0}: alcance máximo do mapa.</summary>
                     public static LocString DESC_UNKNOWN_LIGHT =
@@ -40,11 +43,11 @@ namespace StarMapExpanded
                     public static LocString BUTTON_LOCKED_TOOLTIP =
                         "Send a rocket through first.";
 
-                        public static LocString ENTER = "Enter the wormhole";
-        public static LocString ENTER_TOOLTIP =
-            "Sends the rocket through to the other mouth. Instant, and it burns no fuel.";
-        public static LocString ENTER_LOCKED =
-            "Needs an Orbit Anchor on the rocket, and the rocket must be on a wormhole.";
+                    public static LocString ENTER = "Enter the wormhole";
+                    public static LocString ENTER_TOOLTIP =
+                        "Sends the rocket through to the other mouth. Instant, and it burns no fuel.";
+                    public static LocString ENTER_LOCKED =
+                        "Needs an Orbit Anchor on the rocket, and the rocket must be on a wormhole.";
                 }
                 public static class SUN
                 {
@@ -366,6 +369,16 @@ namespace StarMapExpanded
                     "Every few cycles the sun flares up: worlds closer to it get more sunlight for a short while.\n" +
                     "The light you set in the cluster editor is the baseline; flares multiply on top of it and write nothing.\n" +
                     "Save-safe: turning it off or removing the mod leaves no trace.";
+
+                    public static LocString WORMHOLES_TITLE = "Enable Worm Holes";
+                    public static LocString WORMHOLES_TOOLTIP = "Enable Worm Holes";
+
+
+                public static LocString WORMHOLE_PAIRS_TITLE = "Wormhole pairs";
+                public static LocString WORMHOLE_PAIRS_TOOLTIP =
+                    "How many wormhole pairs a new colony starts with. 1: one light pair. "
+                    + "2: one light and one dark pair. Also seeds the Cluster Generation "
+                    + "Manager starmap so you can move or delete them there.";
             }
         }
     }

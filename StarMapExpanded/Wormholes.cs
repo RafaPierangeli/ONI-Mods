@@ -1,212 +1,100 @@
 using System;
 using System.Collections.Generic;
-using HarmonyLib;
 using UnityEngine;
 
 namespace StarMapExpanded
 {
     /// <summary>
-    /// Pares de buraco de minhoca: marcadores, teleporte, bloqueio e linha.
+    /// Índice das bocas vivas e o que se faz com elas.
     ///
-    /// Os marcadores NÃO são salvos (D17): recriados a cada load a partir do
-    /// WormholeData. Elimina por construção o risco de duplicata.
+    /// SEM migração e SEM geração em runtime: as bocas nascem nos prefabs (vanilla) ou
+    /// no editor do CGM (OverridePlacements). O índice é DERIVADO do ClusterGrid —
+    /// montado no OnSpawn/OnCleanUp e reafirmado por Rebuild (1 Hz).
     /// </summary>
     internal static class Wormholes
     {
-        internal const int MinDistance = 5;
-        internal const int MaxDistance = 14;
-
-        private static readonly List<WormholeMarker> markers = new List<WormholeMarker>();
         private static readonly Dictionary<AxialI, WormholeMarker> byHex =
             new Dictionary<AxialI, WormholeMarker>();
 
-        /// <summary>Anti-loop (D11): foguete que acabou de atravessar.</summary>
-        // private static readonly HashSet<Clustercraft> suppress = new HashSet<Clustercraft>();
+        /// <summary>byVariant[v][0] = A, [1] = B.</summary>
+        private static readonly Dictionary<int, WormholeMarker[]> byVariant =
+            new Dictionary<int, WormholeMarker[]>(2);
 
-        // private static readonly List<Clustercraft> queued = new List<Clustercraft>();
-        //private static float sinceScan;
         private static ClusterMapPath line;
-       // private static int subscription = -1;
+
+        internal static int RegistrySize => byHex.Count;
 
         // ------------------------------------------------------------------
-        // Ciclo de vida — chamado do Game.OnSpawn que você já tem
+        // Registro e índice
         // ------------------------------------------------------------------
 
-        /// <summary>
-        /// Prepara o sistema para o save carregado. Idempotente: limpa o estado
-        /// estático antes de reconstruir, porque um novo OnSpawn pode vir de um
-        /// load com os GameObjects antigos já destruídos.
-        /// </summary>
-        internal static void Install()
+        internal static void Register(WormholeMarker m) => Index(m);
+
+        private static void Index(WormholeMarker m)
         {
-            ClearMarkers();
+            if (m == null) return;
 
-            if (!WormholeOptions.Enabled) return;
-            if (Game.Instance == null) return;
-            if (ClusterGrid.Instance == null) return;
-            if (SaveGame.Instance == null) return;
+            byHex[m.Location] = m;
 
-            Refresh();
-        }
-
-        /// <summary>
-        /// Reconstrói os marcadores a partir dos dados. NUNCA retorna em silêncio:
-        /// todo caminho termina em log, porque um retorno mudo foi exatamente o que
-        /// escondeu o bug de serialização por várias sessões.
-        /// </summary>
-        internal static void Refresh()
-        {
-            ClearMarkers();
-
-            if (!WormholeOptions.Enabled)
+            WormholeMarker[] mouths;
+            if (!byVariant.TryGetValue(m.Variant, out mouths))
             {
-                Debug.Log("[StarMapExpanded] [WORMHOLE] desligado");
-                return;
+                mouths = new WormholeMarker[2];
+                byVariant[m.Variant] = mouths;
             }
+            mouths[m.IsSecond ? 1 : 0] = m;
+        }
 
-            if (ClusterGrid.Instance == null || SaveGame.Instance == null)
+        internal static void Unregister(WormholeMarker m)
+        {
+            if (m == null) return;
+
+            WormholeMarker current;
+            if (byHex.TryGetValue(m.Location, out current) && current == m)
+                byHex.Remove(m.Location);
+
+            WormholeMarker[] mouths;
+            if (byVariant.TryGetValue(m.Variant, out mouths) && mouths != null)
             {
-                Debug.Log("[StarMapExpanded] [WORMHOLE] grid/save indisponível");
-                return;
+                int i = m.IsSecond ? 1 : 0;
+                if (mouths[i] == m) mouths[i] = null;
             }
-
-            WormholeData data = SaveGame.Instance.GetComponent<WormholeData>();
-            if (data == null)
-            {
-                data = SaveGame.Instance.gameObject.AddOrGet<WormholeData>();
-            }
-
-            data.Bind();
-
-            // Count é a única fonte de verdade. Sem par, tenta colocar (debug).
-            if (data.Count == 0) DebugPlace(data);
-
-            Debug.Log("[StarMapExpanded] [WORMHOLE] refresh: count=" + data.Count);
-
-            for (int i = 0; i < data.Count; i++)
-            {
-                AddMarker(data, i, false);
-                AddMarker(data, i, true);
-            }
-
-            Debug.Log("[StarMapExpanded] [WORMHOLE] " + markers.Count + " marcador(es)");
         }
 
-        /// <summary>Recria os marcadores se os dados existem mas o desenho não.</summary>
-        internal static void EnsureBuilt()
+        internal static void ClearAll()
         {
-            if (markers.Count > 0) return;
-            if (!WormholeOptions.Enabled) return;
-            if (ClusterGrid.Instance == null || SaveGame.Instance == null) return;
-
-            Refresh();
+            byHex.Clear();
+            byVariant.Clear();
+            ClearLine();
         }
 
-                /// <summary>
-        /// Move uma entidade de hex. Os quatro passos são obrigatórios:
-        ///
-        ///   Location          — a posição lógica (o setter já dispara o evento e
-        ///                       marca positionDirty; não há setter private).
-        ///   positionDirty     — o ClusterMapScreen reposiciona o desenho.
-        ///   SetDestination    — sem isso o Clustercraft.Sim4000ms vê m_location
-        ///                       diferente do destino e dispara o Debug.Assert de
-        ///                       OnClusterDestinationReached.
-        ///   ClusterPathTools  — sem isso o ClusterTraveler mantém o m_cachedPath
-        ///   .Recompute          antigo, que começa no hex de ORIGEM, e o foguete
-        ///                       executa o trajeto velho: é o "andar o mapa devagar".
-        ///
-        /// O Recompute é o mesmo padrão do OrbitMotor e dos mini demolidores.
-        /// </summary>
-        internal static void MoveCraft(Clustercraft craft, AxialI from, AxialI to)
-        {
-            if (craft == null) return;
-
-            RocketClusterDestinationSelector selector =
-                craft.GetComponent<RocketClusterDestinationSelector>();
-
-            if (selector != null) selector.SetDestination(to);
-
-            craft.Location = to;
-            craft.positionDirty = true;
-
-            ClusterTraveler traveler = craft.GetComponent<ClusterTraveler>();
-            if (traveler != null) ClusterPathTools.Recompute(traveler, false);
-
-            Debug.Log("[StarMapExpanded] [WORMHOLE] move "
-                + from.r + "," + from.q + " -> " + to.r + "," + to.q);
-        }
-
-        public static void MarkKnown(int pair)
-        {
-            WormholeData data = WormholeData.Instance;
-            if (data == null || pair < 0 || pair >= data.Count) return;
-            if (data.known[pair]) return;
-
-            data.known[pair] = true;
-        }
-
-        /// <summary>
-        /// Um foguete pode entrar por esta boca agora?
-        ///
-        /// Usado pelo botão do painel e pelo patch que recusa o destino. Uma
-        /// função só, para os dois nunca discordarem.
-        /// </summary>
-        internal static bool CanEnter(Clustercraft craft, AxialI hex)
-        {
-            if (craft == null) return false;
-            if (craft.Status != Clustercraft.CraftStatus.InFlight) return false;
-            if (craft.IsFlightInProgress()) return false;      // ainda viajando
-            if (!IsMouth(hex)) return false;
-            if (!OrbitAnchorModule.AnyOn(craft)) return false;
-            return true;
-        }
-    
-
-        private static void AddMarker(WormholeData data, int pair, bool isB)
+        /// <summary>Reconstrói o índice a partir do ClusterGrid. 1x por segundo.</summary>
+        internal static void Rebuild()
         {
             try
             {
-                AxialI hex = isB ? data.B(pair) : data.A(pair);
-                int variant = data.variant[pair];
+                ClusterGrid grid = ClusterGrid.Instance;
+                if (grid == null || grid.cellContents == null) return;
 
-                GameObject go = new GameObject("SMEWormhole_" + pair + (isB ? "_B" : "_A"));
-                go.SetActive(false);
+                byHex.Clear();
+                byVariant.Clear();
 
-                go.AddComponent<KPrefabID>().PrefabTag =
-                    new Tag(isB ? "SMEWormholeB" : "SMEWormholeA");
-                go.AddComponent<KSelectable>();
+                foreach (KeyValuePair<AxialI, List<ClusterGridEntity>> cell in grid.cellContents)
+                {
+                    List<ClusterGridEntity> list = cell.Value;
+                    if (list == null) continue;
 
-                go.AddComponent<InfoDescription>().description = data.known[pair]
-                    ? WormholeText.DescriptionKnown(variant, AxialUtil.GetDistance(hex, data.Twin(pair, hex)))
-                    : WormholeText.DescriptionUnknown(variant, ClusterGrid.Instance.numRings);
-
-                WormholeMarker m = go.AddComponent<WormholeMarker>();
-                m.Init(pair, isB, variant, hex);
-
-                go.SetActive(true);
-
-                markers.Add(m);
-                byHex[hex] = m;
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        WormholeMarker m = list[i] as WormholeMarker;
+                        if (m != null) Index(m);
+                    }
+                }
             }
             catch (Exception e)
             {
-                Debug.LogError("[StarMapExpanded] [WORMHOLE] marcador: " + e);
+                Debug.LogWarning("[StarMapExpanded] [WORMHOLE] rebuild: " + e.Message);
             }
-        }
-
-        private static void ClearMarkers()
-        {
-            ClearLine();
-
-            for (int i = 0; i < markers.Count; i++)
-            {
-                if (markers[i] != null) UnityEngine.Object.Destroy(markers[i].gameObject);
-            }
-
-            markers.Clear();
-            byHex.Clear();
-            //queued.Clear();
-            //suppress.Clear();
         }
 
         // ------------------------------------------------------------------
@@ -227,16 +115,47 @@ namespace StarMapExpanded
             return byHex.TryGetValue(hex, out m) && m != null ? m.Twin : hex;
         }
 
-        // internal static void Suppress(Clustercraft craft)
-        // {
-        //     if (craft != null) suppress.Add(craft);
-        // }
+        internal static WormholeMarker TwinOf(WormholeMarker m)
+        {
+            if (m == null) return null;
 
-        /// <summary>Um mundo ocupa esta célula? Guarda herdada do bug do demolidor.</summary>
-        private static bool HasWorldAt(AxialI hex)
+            WormholeMarker[] mouths;
+            if (!byVariant.TryGetValue(m.Variant, out mouths) || mouths == null) return null;
+
+            WormholeMarker twin = mouths[m.IsSecond ? 0 : 1];
+            return twin != null && twin != m ? twin : null;
+        }
+
+        internal static void MarkKnown(int variant)
+        {
+            WormholeData data = WormholeData.Instance;
+            if (data == null) return;
+            if (data.Known(variant)) return;
+
+            data.SetKnown(variant);
+
+            WormholeMarker[] mouths;
+            if (byVariant.TryGetValue(variant, out mouths) && mouths != null)
+            {
+                if (mouths[0] != null) mouths[0].RefreshDescription();
+                if (mouths[1] != null) mouths[1].RefreshDescription();
+            }
+        }
+
+        internal static bool CanEnter(Clustercraft craft, AxialI hex)
+        {
+            if (craft == null) return false;
+            if (craft.Status != Clustercraft.CraftStatus.InFlight) return false;
+            if (craft.IsFlightInProgress()) return false;
+            if (!IsMouth(hex)) return false;
+            return OrbitAnchorModule.AnyOn(craft);
+        }
+
+        /// <summary>Guarda herdada do bug do demolidor: célula com mundo não é boca.</summary>
+        internal static bool HasWorldAt(AxialI hex)
         {
             ClusterGrid grid = ClusterGrid.Instance;
-            if (grid == null) return false;
+            if (grid == null || grid.cellContents == null) return false;
 
             List<ClusterGridEntity> list;
             if (!grid.cellContents.TryGetValue(hex, out list) || list == null) return false;
@@ -250,6 +169,25 @@ namespace StarMapExpanded
         }
 
         // ------------------------------------------------------------------
+        // Movimento
+        // ------------------------------------------------------------------
+
+        internal static void MoveCraft(Clustercraft craft, AxialI from, AxialI to)
+        {
+            if (craft == null) return;
+
+            RocketClusterDestinationSelector selector =
+                craft.GetComponent<RocketClusterDestinationSelector>();
+            if (selector != null) selector.SetDestination(to);
+
+            craft.Location = to;
+            craft.positionDirty = true;
+
+            ClusterTraveler traveler = craft.GetComponent<ClusterTraveler>();
+            if (traveler != null) ClusterPathTools.Recompute(traveler, false);
+        }
+
+        // ------------------------------------------------------------------
         // Apresentação
         // ------------------------------------------------------------------
 
@@ -259,12 +197,19 @@ namespace StarMapExpanded
             {
                 if (from == null || ClusterMapScreen.Instance == null) return;
 
-                AxialI twin = from.Twin;
-                //ClusterMapScreen.Instance.SetTargetFocusPosition(twin);
-                ClusterMapScreen.Instance.SelectEntity(from, false);
-                //ClusterMapScreen.Instance.StartCoroutine(ClusterFocus.Release(ClusterMapScreen.Instance, 1.5f));
+                WormholeMarker twin = from.TwinMark;
+                if (twin == null)
+                {
+                    Debug.LogWarning("[StarMapExpanded] [WORMHOLE] sem gêmea (variante "
+                        + from.Variant + ", segunda=" + from.IsSecond + ")");
+                    return;
+                }
 
-                DrawLine(from.Location, twin);
+                
+                ClusterMapScreen.Instance.SelectEntity(from, frameDelay: true);
+                //ClusterMapScreen.Instance.SetTargetFocusPosition(twin.Location);
+                DrawLine(from, twin);
+                //ClusterMapScreen.Instance.StartCoroutine(ClusterFocus.Release(ClusterMapScreen.Instance, 1.5f));
             }
             catch (Exception e)
             {
@@ -272,12 +217,7 @@ namespace StarMapExpanded
             }
         }
 
-        /// <summary>
-        /// Reta entre as duas bocas. Sem GetPath de propósito: uma fenda no
-        /// espaço não segue a malha de rotas, e isso evita bater na nossa
-        /// própria guarda de destino bloqueado.
-        /// </summary>
-        private static void DrawLine(AxialI from, AxialI to)
+        private static void DrawLine(WormholeMarker from, WormholeMarker to)
         {
             ClearLine();
 
@@ -286,13 +226,13 @@ namespace StarMapExpanded
 
             try
             {
-                Vector3 a = AxialUtil.AxialToWorld(from.r, from.q);
-                Vector3 b = AxialUtil.AxialToWorld(to.r, to.q);
+                ClusterMapVisualizer vis = screen.GetEntityVisAnim(from);
+                if (vis == null) return;
 
-                List<Vector2> points = new List<Vector2>(2) { a, b };
+                List<AxialI> path = new List<AxialI>(1) { to.Location };
 
                 line = screen.pathDrawer.AddPath();
-                line.SetPoints(points);
+                line.SetPoints(ClusterMapPathDrawer.GetDrawPathList(vis.transform.localPosition, path));
                 line.SetColor(screen.rocketPreviewPathColor);
             }
             catch (Exception e)
@@ -313,224 +253,9 @@ namespace StarMapExpanded
             line = null;
         }
 
-        // ------------------------------------------------------------------
-        // Relógio (chamar no seu StarMapTick de 1 s)
-        // ------------------------------------------------------------------
-
-        // internal static void Tick(float dt)
-        // {
-        //     if (!WormholeOptions.Enabled || byHex.Count == 0) return;
-
-        //     try
-        //     {
-        //         sinceScan += dt;
-        //         if (sinceScan >= 1f)
-        //         {
-        //             sinceScan = 0f;
-        //             Scan();
-        //         }
-
-        //         if (queued.Count > 0) ProcessQueue();
-        //     }
-        //     catch (Exception e)
-        //     {
-        //         Debug.LogWarning("[StarMapExpanded] [WORMHOLE] tick: " + e.Message);
-        //     }
-        // }
-
-        /// <summary>Varredura: foguetes parados na boca, e limpeza da flag anti-loop.</summary>
-        // private static void Scan()
-        // {
-        //     HashSet<Clustercraft> leaving = null;
-
-        //     foreach (Clustercraft craft in Components.Clustercrafts.Items)
-        //     {
-        //         if (craft == null) continue;
-
-        //         bool atMouth = IsMouth(craft.Location);
-
-        //         if (atMouth && !suppress.Contains(craft) && !queued.Contains(craft))
-        //             queued.Add(craft);
-
-        //         if (!atMouth && suppress.Contains(craft))
-        //         {
-        //             if (leaving == null) leaving = new HashSet<Clustercraft>();
-        //             leaving.Add(craft);
-        //         }
-        //     }
-
-        //     if (leaving != null)
-        //     {
-        //         foreach (Clustercraft c in leaving) suppress.Remove(c);
-        //     }
-        // }
-
-        // private static void ProcessQueue()
-        // {
-        //     for (int i = queued.Count - 1; i >= 0; i--)
-        //     {
-        //         Clustercraft craft = queued[i];
-        //         queued.RemoveAt(i);
-
-        //         if (craft == null) continue;
-        //         if (craft.Status != Clustercraft.CraftStatus.InFlight) continue;
-        //         if (!IsMouth(craft.Location)) continue;
-
-        //         WormholeTeleport.Send(craft, craft.Location);
-        //     }
-        // }
-
-        // ------------------------------------------------------------------
-        // Evento do jogo
-        // ------------------------------------------------------------------
-
-        // private static void OnClusterLocationChanged(object data)
-        // {
-        //     try
-        //     {
-        //         ClusterLocationChangedEvent move = data as ClusterLocationChangedEvent;
-        //         if (move == null) return;
-
-        //         Clustercraft craft = move.entity as Clustercraft;
-        //         if (craft == null) return;
-
-        //         if (IsMouth(move.newLocation)
-        //             && !suppress.Contains(craft)
-        //             && !queued.Contains(craft))
-        //         {
-        //             queued.Add(craft);
-        //         }
-        //     }
-        //     catch (Exception e)
-        //     {
-        //         Debug.LogWarning("[StarMapExpanded] [WORMHOLE] evento: " + e.Message);
-        //     }
-        // }
-
-        // private static void Subscribe()
-        // {
-        //     if (subscription >= 0 || Game.Instance == null) return;
-        //     subscription = Game.Instance.Subscribe(
-        //         (int)GameHashes.ClusterLocationChanged, OnClusterLocationChanged);
-        // }
-
-        // ------------------------------------------------------------------
-        // TEMPORÁRIO: colocação de teste até CGM/vanilla entrarem
-        // ------------------------------------------------------------------
-
-        /// <summary>Ligue/desligue aqui. Vira false quando o CGM entrar.</summary>
-        //internal const bool DebugAutoPlace = true;
-
-        private static void DebugPlace(WormholeData data)
+        internal static string Fmt(AxialI v)
         {
-            //if (!DebugAutoPlace) return;
-            if (data.Count > 0) return;          // já tem par: nada a fazer
-
-            AxialI a;
-            if (!TryFindFreeHex(out a))
-            {
-                Debug.LogWarning("[StarMapExpanded] [WORMHOLE] sem hex livre para a entrada");
-                return;
-            }
-
-            AxialI b;
-            if (!TryFindFreeHexAwayFrom(a, out b))
-            {
-                Debug.LogWarning("[StarMapExpanded] [WORMHOLE] sem hex livre a " + MinDistance + "+");
-                return;
-            }
-
-            data.Add(0, a, b);
-
-            Debug.Log("[StarMapExpanded] [WORMHOLE] par de teste "
-                + a.r + "," + a.q + " <-> " + b.r + "," + b.q
-                + " (" + AxialUtil.GetDistance(a, b) + " hexes)");
-        }
-
-        private static bool TryFindFreeHex(out AxialI hex)
-        {
-            int rim = ClusterGrid.Instance.numRings - 1;
-
-            for (int attempt = 0; attempt < 300; attempt++)
-            {
-                AxialI c = new AxialI(
-                    UnityEngine.Random.Range(-rim, rim + 1),
-                    UnityEngine.Random.Range(-rim, rim + 1));
-
-                if (AxialUtil.GetDistance(AxialI.ZERO, c) > rim) continue;
-                if (AxialUtil.GetDistance(AxialI.ZERO, c) < SunGeo.InnerRing) continue;
-                if (!IsFree(c)) continue;
-
-                hex = c;
-                return true;
-            }
-
-            hex = AxialI.ZERO;
-            return false;
-        }
-
-        private static bool TryFindFreeHexAwayFrom(AxialI from, out AxialI hex)
-        {
-            int rim = ClusterGrid.Instance.numRings - 1;
-            AxialI best = AxialI.ZERO;
-            int bestDistance = -1;
-
-            for (int attempt = 0; attempt < 600; attempt++)
-            {
-                AxialI c = new AxialI(
-                    UnityEngine.Random.Range(-rim, rim + 1),
-                    UnityEngine.Random.Range(-rim, rim + 1));
-
-                if (AxialUtil.GetDistance(AxialI.ZERO, c) > rim) continue;
-                if (AxialUtil.GetDistance(AxialI.ZERO, c) < SunGeo.InnerRing) continue;
-                if (!IsFree(c)) continue;
-
-                int d = AxialUtil.GetDistance(from, c);
-                if (d < MinDistance || d > MaxDistance) continue;
-
-                if (d > bestDistance)
-                {
-                    bestDistance = d;
-                    best = c;
-                }
-            }
-
-            hex = best;
-            return bestDistance >= 0;
-        }
-
-        private static bool IsFree(AxialI hex)
-        {
-            if (IsMouth(hex)) return false;
-            if (HasWorldAt(hex)) return false;
-
-            List<ClusterGridEntity> list;
-            if (ClusterGrid.Instance.cellContents.TryGetValue(hex, out list)
-                && list != null && list.Count > 0)
-            {
-                return false;
-            }
-
-            return true;
-        }
-    }
-
-    /// <summary>
-    /// Interruptor do sistema, escrito pelo ModOptions.
-    ///
-    /// Deliberadamente separado do ModSettings: o resto do código não depende de
-    /// nenhum campo da classe de configuração, então compilar não exige que a
-    /// opção exista no menu.
-    /// </summary>
-    internal static class WormholeOptions
-    {
-        internal static bool Enabled
-        {
-            get
-            {
-                ModOptions cfg = ModSettings.Current;
-                return cfg != null && cfg.EnableWormholes;
-            }
+            return v == AxialI.INVALID ? "n/a" : "(" + v.R + "," + v.Q + ")";
         }
     }
 }

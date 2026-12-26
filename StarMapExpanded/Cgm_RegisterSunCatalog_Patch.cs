@@ -8,74 +8,6 @@ using UnityEngine;
 
 namespace StarMapExpanded
 {
-        internal static class SunToolboxLimiter
-    {
-        private static FieldInfo toolboxField;
-        private static bool resolved;
-
-        internal static void Apply(object toolkit)
-        {
-            try
-            {
-                if (!SunFeature.Enabled || toolkit == null) return;
-
-                if (!resolved)
-                {
-                    resolved = true;
-                    Type t = toolkit.GetType();
-                    toolboxField = AccessTools.Field(t, "ToolboxItems");
-                }
-                if (toolboxField == null) return;
-
-                IDictionary items = toolboxField.GetValue(toolkit) as IDictionary;
-                if (items == null || !items.Contains(SunEntity.ID)) return;
-
-                Component entry = items[SunEntity.ID] as Component;   // ToolkitItem : KMonoBehaviour
-                if (entry == null) return;
-
-                // Mesma regra do Teapot/Tear: já tem um no mapa → sai do toolbox.
-                bool onMap = CgmBridge.IsSunPlacedByPlayer();
-                bool shouldShow = !onMap;
-                if (entry.gameObject.activeSelf != shouldShow)
-                    entry.gameObject.SetActive(shouldShow);
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning("[StarMapExpanded] [CGM] limite de 1 Sol: " + e.Message);
-            }
-        }
-    }
-
-    [HarmonyPatch]
-    internal static class Cgm_SunLimitOne_OnMissingChanged_Patch
-    {
-        private static MethodBase TargetMethod()
-        {
-            CgmBridge.Init();
-            return CgmBridge.ToolkitTypeRef == null ? null
-                : AccessTools.Method(CgmBridge.ToolkitTypeRef, "OnMissingChanged");
-        }
-
-        public static bool Prepare() => TargetMethod() != null;
-        public static void Postfix(object __instance) => SunToolboxLimiter.Apply(__instance);
-    }
-
-    [HarmonyPatch]
-    internal static class Cgm_SunLimitOne_Show_Patch
-    {
-        private static MethodBase TargetMethod()
-        {
-            CgmBridge.Init();
-            return CgmBridge.ToolkitTypeRef == null ? null
-                : AccessTools.Method(CgmBridge.ToolkitTypeRef, "Show", new[] { typeof(bool) });
-        }
-
-        public static bool Prepare() => TargetMethod() != null;
-
-        // OnMissingChanged não é chamado na abertura da aba (Show só faz ClearFilter),
-        // então a entrada pode reaparecer ao trocar de categoria. Este postfix fecha isso.
-        public static void Postfix(object __instance) => SunToolboxLimiter.Apply(__instance);
-    }
     
     /// <summary>Catálogo: faz o Sol existir como tipo de POI para o CGM.</summary>
     [HarmonyPatch]
@@ -95,8 +27,12 @@ namespace StarMapExpanded
             {
                 if (__result == null || !SunFeature.Enabled) return;
                 if (__result.Contains(SunEntity.ID)) return;
-
-                object data = CgmBridge.MakeSunPoiData();
+                object data = CgmBridge.MakePoiData(
+                    SunEntity.ID,
+                    "Sun",
+                    "A star at the centre of the starmap.",
+                    SunEntity.SunSprite);
+                // object data = CgmBridge.MakeSunPoiData();
                 if (data == null) return;
                 __result[SunEntity.ID] = data;
 

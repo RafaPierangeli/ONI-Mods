@@ -10,7 +10,9 @@ namespace StarMapExpanded
 		public static void LoadImages()
 		{
 			CustomImages.AddImages("sun_yellow", "space/sun_yellow.png");
-			
+			CustomImages.AddImages("worm_white_hole", "space/worm_white_hole.png");
+			CustomImages.AddImages("worm_black_hole", "space/worm_black_hole.png");
+
 		}
 
 		private static void AddImages(string id, string filePath)

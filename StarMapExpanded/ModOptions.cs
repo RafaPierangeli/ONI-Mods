@@ -278,15 +278,18 @@ namespace StarMapExpanded
 
                 // ---------------- Mapa estelar (StarMap Expanded) ----------------
                 [JsonProperty]
+                [RestartRequired]
                 [Option("MODSTRINGS.MODOPTIONS.STARMAP.SUN_TITLE",
                         "MODSTRINGS.MODOPTIONS.STARMAP.SUN_TOOLTIP",
                         "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
                 public bool EnableSun { get; set; }
 
+                [JsonProperty]
+                [RestartRequired]
                 [Option("MODSTRINGS.MODOPTIONS.STARMAP.WORMHOLES_TITLE",
-                "MODSTRINGS.MODOPTIONS.STARMAP.WORMHOLES_TOOLTIP",
-                "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
-        public bool EnableWormholes { get; set; }
+                        "MODSTRINGS.MODOPTIONS.STARMAP.WORMHOLES_TOOLTIP",
+                        "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
+                public bool EnableWormholes { get; set; }
 
                 [Option("MODSTRINGS.MODOPTIONS.STARMAP.SKYREADINGS_TITLE",
         "MODSTRINGS.MODOPTIONS.STARMAP.SKYREADINGS_TOOLTIP",
@@ -298,6 +301,13 @@ namespace StarMapExpanded
         "MODSTRINGS.MODOPTIONS.STARMAP.FLARES_TOOLTIP",
         "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
                 public bool EnableSolarFlares { get; set; }
+
+                [JsonProperty]
+                [Option("MODSTRINGS.MODOPTIONS.STARMAP.WORMHOLE_PAIRS_TITLE",
+                "MODSTRINGS.MODOPTIONS.STARMAP.WORMHOLE_PAIRS_TOOLTIP",
+                "MODSTRINGS.MODOPTIONS.STARMAP.CATEGORY")]
+                [Limit(1f, 2f, 1f)]
+                public int WormholePairs { get; set; }
 
                 [JsonProperty]
                 [Option("MODSTRINGS.MODOPTIONS.TEMPORALTEAR.RESCUE_CREW_TITLE",
@@ -364,6 +374,7 @@ namespace StarMapExpanded
                         EnableWormholes = true;
                         ShowSkyReadings = true;
                         EnableSolarFlares = true;
+                        WormholePairs = 1;
                         RescueTearCrew = true;
 
                         PlanetOverrides = new Dictionary<string, PlanetOrbitOverride>();

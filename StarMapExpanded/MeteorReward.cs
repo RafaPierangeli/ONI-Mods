@@ -21,6 +21,7 @@ namespace StarMapExpanded
             if (grid == null) return;
 
             MeteorReward.Audit(grid);
+            Wormholes.Rebuild();              // índice derivado do grid
         }
     }
 

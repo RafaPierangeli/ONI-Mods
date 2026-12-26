@@ -7,8 +7,24 @@ namespace StarMapExpanded
     /// </summary>
     internal static class WormholeText
     {
-        internal static string Name(int variant) =>
-            variant == 0 ? MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_LIGHT : MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_DARK;
+        /// <summary>
+        /// Nome de cada boca. Distinto por VARIANTE e por LADO, porque no toolbox do CGM
+        /// as quatro aparecem como POIs separados e precisam de nomes distinguíveis.
+        ///
+        /// Variante 0 = par claro ("White"). Variante 1 = par escuro, sem a palavra
+        /// "black" — usado apenas "1" e "2". Se preferir simetria sem cor, troque aqui por
+        /// "Wormhole Deep 1/2"; o resto do código não depende do texto.
+        /// </summary>
+        internal static string Name(int variant, bool isSecond)
+        {
+            if (variant == 0) return isSecond ? MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_LIGHT2 : MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_LIGHT;
+            return isSecond ? MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_DARK2 : MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_DARK;
+        }
+
+        /// <summary>Compatibilidade com chamadas que não conhecem o lado.</summary>
+        internal static string Name(int variant) => Name(variant, false);
+        // internal static string Name(int variant) =>
+        //     variant == 0 ? MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_LIGHT : MODSTRINGS.UI.STARMAPEXPANDED.WORMHOLE.NAME_DARK;
 
             internal static string Description(int variant, bool known, int hexes) =>
             string.Format((string)(known

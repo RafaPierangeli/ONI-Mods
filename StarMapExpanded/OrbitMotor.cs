@@ -102,10 +102,23 @@ namespace StarMapExpanded
 
             string via = byConfig ? "config" : "modulo";
 
-            // ---- 1) Acoplado a algo do mapa ----
-            if (grid.GetVisibleEntityOfLayerAtCell(c.Location, EntityLayer.POI) != null)
+            // // ---- 1) Acoplado a algo do mapa ----
+            // if (grid.GetVisibleEntityOfLayerAtCell(c.Location, EntityLayer.POI) != null)
+            // {
+            //     reason = "acoplado a POI (" + via + ")";
+            //     return true;
+            // }
+
+            // ---- 1) Acoplado a uma estação espacial do SGT ----
+            //
+            // NÃO É MAIS "qualquer POI". O Sol e os buracos de minhoca nossos também
+            // ocupam EntityLayer.POI, e prender o foguete neles congela a órbita e deixa
+            // o planeta seguir sem ele (o anel passa pela célula do sol e o foguete
+            // fica para trás). O bloqueio agora é por PREFAB ID: só as estações.
+            ClusterGridEntity poi = grid.GetVisibleEntityOfLayerAtCell(c.Location, EntityLayer.POI);
+            if (poi != null && IsDockedWorkPoi(poi))
             {
-                reason = "acoplado a POI (" + via + ")";
+                reason = "acoplado a " + poi.PrefabID() + " (" + via + ")";
                 return true;
             }
 
@@ -124,6 +137,44 @@ namespace StarMapExpanded
                     reason = "colhendo (" + via + ")";
                     return true;
                 }
+            }
+
+            return false;
+        }
+
+                /// <summary>
+        /// POIs que prendem o foguete e bloqueiam a órbita: as estações espaciais do mod
+        /// Rocket Expanded (SGT). Lista por prefab id, e não por camada, porque o Sol e os
+        /// buracos de minhoca nossos também são EntityLayer.POI — e NÃO podem prender.
+        ///
+        /// Se a estação do SGT usar outro id, o log (VerboseLogs) mostra o id real na
+        /// primeira vez que um foguete parar em cima dela: é só acrescentar aqui.
+        /// </summary>
+        private static readonly HashSet<string> DockedWorkPoiIds = new HashSet<string>
+        {
+            "RTB_SpaceStationOrbitalSmall",
+            "RTB_StationConstructionSite",
+        };
+
+        /// <summary>Ids de POI já vistos sob um foguete, para não repetir o log.</summary>
+        private static readonly HashSet<string> LoggedPoiIds = new HashSet<string>();
+
+        private static bool IsDockedWorkPoi(ClusterGridEntity e)
+        {
+            if (e == null) return false;
+
+            // Nossos: nunca prendem (o anel de órbita pode passar por eles).
+            if (e is SunEntity) return false;
+            if (e is WormholeMarker) return false;
+
+            string id = e.PrefabID().ToString();
+            if (DockedWorkPoiIds.Contains(id)) return true;
+
+            if (Diagnostics && LoggedPoiIds.Add(id))
+            {
+                UnityEngine.Debug.Log(StarMapExpandedMod.LOG_PREFIX
+                    + "[ORB] POI sob foguete que NAO bloqueia: '" + id
+                    + "' — se for uma estação do SGT, acrescente em DockedWorkPoiIds.");
             }
 
             return false;

@@ -162,6 +162,21 @@ namespace MoreResourceList
             base.OnLoad(harmony); //tell ONI my mod exists
         }
 
+        [HarmonyPatch(typeof(SaveLoadRoot), "LoadInternal")]
+public static class SaveLoadRoot_LoadInternal_Patch
+{
+    // O Clustercraft cria o WorldInventory só depois do snapshot de componentes do SaveLoadRoot.
+    // Adiciona o componente antes da desserialização para o jogo aplicar os dados salvos do foguete.
+    public static void Prefix(GameObject gameObject)
+    {
+        if (gameObject == null || gameObject.GetComponent<Clustercraft>() == null)
+        {
+            return;
+        }
+        gameObject.AddOrGet<MoreResourceList.DazRscListSortData>();
+    }
+}
+
         // [HarmonyPatch(typeof(PinnedResourcesPanel))]
         // [HarmonyPatch("OnSpawn")]
         // public class PinnedRscPanelPatchOnSpawn

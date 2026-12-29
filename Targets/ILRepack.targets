@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
 
-  <!-- Módulos PLib a mesclar. Adicione só o que o código realmente usar. -->
-  <ItemGroup>
-    <PLibModule Include="PLibCore" />
-    <PLibModule Include="PLibUI" />
-    <PLibModule Include="PLibOptions" />
-  </ItemGroup>
-
-  <Target Name="ILRepackPLib" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+  <Target Name="ILRepackPLib" Condition="'$(Configuration)' == 'Release' And '@(PLibModule)' != ''">
 
     <Error Condition="!Exists('$(PLibDir)\%(PLibModule.Identity).dll')"
            Text="Módulo PLib não encontrado: $(PLibDir)\%(PLibModule.Identity).dll" />
 
-    <!-- Entrada SEMPRE o assembly recém-compilado em obj\, nunca o já mesclado em bin\ -->
     <PropertyGroup>
       <PristineAssembly>$(IntermediateOutputPath)$(TargetName)$(TargetExt)</PristineAssembly>
     </PropertyGroup>

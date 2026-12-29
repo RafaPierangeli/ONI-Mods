@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+
+  <PropertyGroup>
+    <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed</GameManaged>
+    <PLibDir>C:\Users\rafae\ONI-Mods\PLib</PLibDir>
+    <ReleasesRoot>$(MSBuildThisFileDirectory)Releases</ReleasesRoot>
+
+    <!-- Diz ao pacote ILRepack para usar o nosso arquivo em vez do target padrão -->
+    <ILRepackTargetsFile>$(MSBuildThisFileDirectory)Targets\ILRepack.targets</ILRepackTargetsFile>
+  </PropertyGroup>
+
+</Project>

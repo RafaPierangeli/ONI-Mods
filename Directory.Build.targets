@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+
+  <PropertyGroup>
+    <IsOniMod Condition="'$(IsOniMod)' == ''">false</IsOniMod>
+    <UsesPLib Condition="'$(UsesPLib)' == ''">false</UsesPLib>
+    <StageDependsOn Condition="'$(UsesPLib)' == 'true'">ILRepackPLib</StageDependsOn>
+    <LocalModDir Condition="'$(LocalModDir)' == ''">$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods\local\$(AssemblyName)</LocalModDir>
+  </PropertyGroup>
+
+  <!-- ===================== Só para mods migrados ===================== -->
+  <ItemGroup Condition="'$(IsOniMod)' == 'true'">
+
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameManaged)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GameManaged)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManaged)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameManaged)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameManaged)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- 0Harmony do jogo: só para mods SEM PLib -->
+    <Reference Include="0Harmony" Condition="'$(UsesPLib)' != 'true'">
+      <HintPath>$(GameManaged)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- ===================== Só para mods COM PLib ===================== -->
+  <ItemGroup Condition="'$(IsOniMod)' == 'true' And '$(UsesPLib)' == 'true'">
+
+    <!-- CORRIGIDO: transform resolve o caminho completo de cada módulo -->
+    <Reference Include="@(PLibModule->'$(PLibDir)\%(Identity).dll')">
+      <Private>false</Private>
+    </Reference>
+
+    <PackageReference Include="Lib.Harmony.Ref" Version="2.4.2">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- ===================== Targets ===================== -->
+
+  <Target Name="WriteModYaml" BeforeTargets="PreBuildEvent"
+          Condition="'$(IsOniMod)' == 'true' And '$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <ModYamlFile>$(IntermediateOutputPath)mod.yaml</ModYamlFile>
+      <ModInfoYamlFile>$(IntermediateOutputPath)mod_info.yaml</ModInfoYamlFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ModYamlLines Include="title: &quot;$(ModTitle)&quot;" />
+      <ModYamlLines Include="description: &quot;$(ModDescription)&quot;" />
+      <ModYamlLines Include="staticID: &quot;$(ModStaticId)&quot;" />
+
+      <ModInfoLines Include="supportedContent: $(ModSupportedContent)" />
+      <ModInfoLines Include="minimumSupportedBuild: $(ModMinBuild)" />
+      <ModInfoLines Include="version: $(Version)" />
+      <ModInfoLines Include="APIVersion: 2" />
+    </ItemGroup>
+
+    <WriteLinesToFile File="$(ModYamlFile)" Lines="@(ModYamlLines)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(ModInfoYamlFile)" Lines="@(ModInfoLines)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <Target Name="StageRelease" AfterTargets="Build" DependsOnTargets="$(StageDependsOn)"
+          Condition="'$(IsOniMod)' == 'true' And '$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <StageDir>$(ReleasesRoot)\$(AssemblyName)</StageDir>
+    </PropertyGroup>
+
+    <RemoveDir Directories="$(StageDir)" />
+    <MakeDir Directories="$(StageDir)" />
+
+    <ItemGroup>
+      <StageFiles Include="$(TargetPath)" />
+      <StageFiles Include="$(ModYamlFile)" />
+      <StageFiles Include="$(ModInfoYamlFile)" />
+      <StageFiles Include="$(MSBuildProjectDirectory)\preview.png"
+                  Condition="Exists('$(MSBuildProjectDirectory)\preview.png')" />
+      <StageFiles Include="$(MSBuildProjectDirectory)\README.md"
+                  Condition="Exists('$(MSBuildProjectDirectory)\README.md')" />
+
+      <StageAnim Include="$(MSBuildProjectDirectory)\anim\**\*.*" />
+      <StageTrans Include="$(MSBuildProjectDirectory)\translations\**\*.*" />
+      <StageAssets Include="$(MSBuildProjectDirectory)\assets\**\*.*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(StageFiles)" DestinationFolder="$(StageDir)" />
+
+    <Copy SourceFiles="@(StageAnim)"
+          DestinationFiles="@(StageAnim->'$(StageDir)\anim\%(RecursiveDir)%(Filename)%(Extension)')"
+          Condition="'@(StageAnim)' != ''" />
+    <Copy SourceFiles="@(StageTrans)"
+          DestinationFiles="@(StageTrans->'$(StageDir)\translations\%(RecursiveDir)%(Filename)%(Extension)')"
+          Condition="'@(StageTrans)' != ''" />
+    <Copy SourceFiles="@(StageAssets)"
+          DestinationFiles="@(StageAssets->'$(StageDir)\assets\%(RecursiveDir)%(Filename)%(Extension)')"
+          Condition="'@(StageAssets)' != ''" />
+  </Target>
+
+  <Target Name="DeployToLocal" AfterTargets="StageRelease"
+          Condition="'$(IsOniMod)' == 'true' And '$(Configuration)' == 'Release' And '$(DeployLocal)' == 'true'">
+    <ItemGroup>
+      <DeployFiles Include="$(StageDir)\**\*.*" />
+    </ItemGroup>
+    <MakeDir Directories="$(LocalModDir)" />
+    <Copy SourceFiles="@(DeployFiles)"
+          DestinationFiles="@(DeployFiles->'$(LocalModDir)\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

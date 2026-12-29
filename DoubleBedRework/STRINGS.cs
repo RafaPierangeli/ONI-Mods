@@ -46,6 +46,15 @@ namespace DoubleBed
 
 					public static LocString EFFECT = "Provides a place for two Duplicants to sleep. At night, Duplicants will occupy an empty bed, and in the morning, it will remain assigned to them for future cycles.";
 				}
+
+				public class DOUBLEBEDROCK
+				{
+					public static LocString NAME = UI.FormatAsLink("Double Cot Rock", "DOUBLEBED");
+
+					public static LocString DESC = "The more the merrier.";
+
+					public static LocString EFFECT = "Provides a place for two Duplicants to sleep. At night, Duplicants will occupy an empty bed, and in the morning, it will remain assigned to them for future cycles.";
+				}
 			}
 		}
 

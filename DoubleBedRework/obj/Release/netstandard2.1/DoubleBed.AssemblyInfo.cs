@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DoubleBed")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+face367e28a0f663ecfc2bc46f2c16fe677cfb67")]
 [assembly: System.Reflection.AssemblyProductAttribute("DoubleBed")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DoubleBed")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

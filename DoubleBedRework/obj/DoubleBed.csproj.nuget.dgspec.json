@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\DoubleBed - v4\\DoubleBed.csproj": {}
+    "C:\\Users\\rafae\\ONI-Mods\\DoubleBedRework\\DoubleBed.csproj": {}
   },
   "projects": {
-    "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\DoubleBed - v4\\DoubleBed.csproj": {
+    "C:\\Users\\rafae\\ONI-Mods\\DoubleBedRework\\DoubleBed.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\DoubleBed - v4\\DoubleBed.csproj",
+        "projectUniqueName": "C:\\Users\\rafae\\ONI-Mods\\DoubleBedRework\\DoubleBed.csproj",
         "projectName": "DoubleBed",
-        "projectPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\DoubleBed - v4\\DoubleBed.csproj",
+        "projectPath": "C:\\Users\\rafae\\ONI-Mods\\DoubleBedRework\\DoubleBed.csproj",
         "packagesPath": "C:\\Users\\rafae\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rafae\\Codigos Mods Oxygen Not Included\\DoubleBed - v4\\obj\\",
+        "outputPath": "C:\\Users\\rafae\\ONI-Mods\\DoubleBedRework\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\rafae\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -41,7 +41,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "netstandard2.1": {
@@ -63,7 +63,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
         }
       }
     }

@@ -367,7 +367,10 @@ public static class WorldDamage_OnDigComplete_Patch
         float digging = digger.GetAttributes().Get(Db.Get().Attributes.Digging).GetTotalValue();
         int pct = DigEfficiency.TotalPct(digger, digging);
         mass *= (pct / 100f) * VanillaYieldFactor;
+        if(NewSkillsMod.Config.EnableMassPopUp)
+        {
         DigEfficiencyPopup.Show(digger, pct);
+        }
     }
 }
 

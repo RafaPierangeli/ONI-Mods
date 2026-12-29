@@ -1,0 +1,11 @@
+C:\Users\rafae\ONI-Mods\NewSkills\bin\Release\netstandard2.1\NewSkills.deps.json
+C:\Users\rafae\ONI-Mods\NewSkills\bin\Release\netstandard2.1\NewSkills.dll
+C:\Users\rafae\ONI-Mods\NewSkills\bin\Release\netstandard2.1\NewSkills.pdb
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.csproj.AssemblyReference.cache
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.AssemblyInfoInputs.cache
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.AssemblyInfo.cs
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.csproj.CoreCompileInputs.cache
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.sourcelink.json
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.dll
+C:\Users\rafae\ONI-Mods\NewSkills\obj\Release\netstandard2.1\NewSkills.pdb

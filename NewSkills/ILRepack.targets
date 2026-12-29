@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+
+  <!-- ============================================================
+       LISTA DE MÓDULOS PLib A MESCLAR.
+       Adicione um módulo aqui somente se o seu código usar algo dele:
+         PLibCore (obrigatório), PLibUI (obrigatório p/ Options),
+         PLibOptions, PLibActions, PLibDatabase, PLibBuildings,
+         PLibLighting, PLibAVC
+       ============================================================ -->
+  <ItemGroup>
+    <PLibModule Include="PLibCore" />
+    <PLibModule Include="PLibUI" />
+    <PLibModule Include="PLibOptions" />
+  </ItemGroup>
+
+  <Target Name="ILRepackPLib" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+
+    <!-- Falha claro se algum módulo listado não estiver em libs\ -->
+    <Error Condition="!Exists('$(PLibDir)\%(PLibModule.Identity).dll')"
+           Text="Módulo PLib não encontrado: $(PLibDir)\%(PLibModule.Identity).dll" />
+
+    <ItemGroup>
+      <RepackInputs Include="$(TargetPath)" />
+      <RepackInputs Include="$(PLibDir)\%(PLibModule.Identity).dll" />
+    </ItemGroup>
+
+    <ILRepack
+      TargetKind="SameAsPrimaryAssembly"
+      OutputFile="$(TargetPath)"
+      InputAssemblies="@(RepackInputs)"
+      Internalize="true"
+      XmlDocumentation="true"
+      LibraryPath="$(PLibDir);$(GameManaged)" />
+  </Target>
+
+</Project>

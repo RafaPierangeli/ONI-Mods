@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
 
-  <!-- ============================================================
-       LISTA DE MÓDULOS PLib A MESCLAR.
-       Adicione um módulo aqui somente se o seu código usar algo dele:
-         PLibCore (obrigatório), PLibUI (obrigatório p/ Options),
-         PLibOptions, PLibActions, PLibDatabase, PLibBuildings,
-         PLibLighting, PLibAVC
-       ============================================================ -->
+  <!-- Módulos PLib a mesclar. Adicione só o que o código realmente usar. -->
   <ItemGroup>
     <PLibModule Include="PLibCore" />
     <PLibModule Include="PLibUI" />
@@ -16,12 +10,16 @@
 
   <Target Name="ILRepackPLib" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
 
-    <!-- Falha claro se algum módulo listado não estiver em libs\ -->
     <Error Condition="!Exists('$(PLibDir)\%(PLibModule.Identity).dll')"
            Text="Módulo PLib não encontrado: $(PLibDir)\%(PLibModule.Identity).dll" />
 
+    <!-- Entrada SEMPRE o assembly recém-compilado em obj\, nunca o já mesclado em bin\ -->
+    <PropertyGroup>
+      <PristineAssembly>$(IntermediateOutputPath)$(TargetName)$(TargetExt)</PristineAssembly>
+    </PropertyGroup>
+
     <ItemGroup>
-      <RepackInputs Include="$(TargetPath)" />
+      <RepackInputs Include="$(PristineAssembly)" />
       <RepackInputs Include="$(PLibDir)\%(PLibModule.Identity).dll" />
     </ItemGroup>
 

@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included"
+"POT Version: 2.0"
+
+#. NewSkills.ModStrings.CHORE.DESCRIPTION
+msgctxt "NewSkills.ModStrings.CHORE.DESCRIPTION"
+msgid "Requires Long Arms"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_ATTRIBUTE
+msgctxt "NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_ATTRIBUTE"
+msgid "Digging attribute: +{0}% (max. {1}%)"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_BASE
+msgctxt "NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_BASE"
+msgid "Base yield: {0}%"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_PERKS
+msgctxt "NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_PERKS"
+msgid "Excavation perks: +{0}%"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_TOTAL
+msgctxt "NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.LINE_TOTAL"
+msgid "Digging efficiency: {0}%"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.POPUP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.ATTRIBUTES.DIGGING_EFFICIENCY.POPUP"
+msgid "Mass:{0}%"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.DESCRIPTION"
+msgid "Big increases a Duplicant's strength and carrying capacity for even swifter deliveries"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.NAME"
+msgid "<link=\"HAULING3\">Improved Carrying III</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.DESCRIPTION"
+msgid "Add -5% the stress per cicle to this duplicant."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.NAME"
+msgid "<link=\"STAYCALMSKILL\">Stay Calm</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.DESCRIPTION"
+msgid "Up the chance to duplicants overjoyed."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.NAME"
+msgid "<link=\"JOYPEAKSSKILL\">Joy Peaks</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.DESCRIPTION"
+msgid "Doubles the Overjoyed chance. Peaks of Happy!"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.NAME"
+msgid "<link=\"JOYPEAKSSKILL\">Joy Peaks</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.DESCRIPTION"
+msgid "+25% Radiation Resistance: absorbs 25% less ambient radiation."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.NAME"
+msgid "<link=\"LEADSKIN\">Lead Skin</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.DESCRIPTION"
+msgid "+ 1 of cell of range."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.NAME"
+msgid "Long Arms"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.NOSUITSWIMPENALTY.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.NOSUITSWIMPENALTY.DESCRIPTION"
+msgid "Remove all Atmo Suit Swim Penalty"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.OIL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.OIL.DESCRIPTION"
+msgid "Remove 5% of stress per cicle."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.OIL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.OIL.NAME"
+msgid "<link=\"STIMULUSBIONICSKILL\">Oil Stymulus</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.OPTIMIZEDDIGGINGSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.OPTIMIZEDDIGGINGSKILL.DESCRIPTION"
+msgid "This duplicant digs slightly more efficiently thanks to an optimized technique, recovering +5% more materials."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.DESCRIPTION"
+msgid "Flushes accumulated radiation at +0.5 rads per second."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.NAME"
+msgid "<link=\"RADMETABOLISM\">Atomic Metabolism</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.DESCRIPTION"
+msgid "Remove 5% of stress per cicle."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.NAME"
+msgid "<link=\"STAYCALMSKILL\">Stay Calm</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.DESCRIPTION"
+msgid "This duplicate has more stimulus than normal in its brain."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.NAME"
+msgid "<link=\"STIMULUSSKILL\">Stimulus</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.DESCRIPTION"
+msgid "Remove 5% of stress per cicle."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.NAME"
+msgid "<link=\"STYLISHSKILL\">Very Stylish</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.SUPEROPTIMIZEDDIGGINGSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.SUPEROPTIMIZEDDIGGINGSKILL.DESCRIPTION"
+msgid "Digging performance is further improved thanks to advanced methods, recovering an additional +10% materials."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.ULTRAOPTIMIZEDDIGGINGSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.ULTRAOPTIMIZEDDIGGINGSKILL.DESCRIPTION"
+msgid "Highly efficient digging thanks to state-of-the-art optimization, recovering up to +20% more materials."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.DESCRIPTION"
+msgid "Big increases a Duplicant's carrying capacity for even swifter deliveries."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.NAME"
+msgid "<link=\"HAULING3\">Improved Carrying III</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.DESCRIPTION"
+msgid "Up the chance to duplicants overjoyed."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.NAME"
+msgid "<link=\"JOYPEAKSSKILL\">Joy Peaks</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.DESCRIPTION"
+msgid "Prolonged exposure to radioactive zones hardened this duplicant's skin. They absorb 25% less ambient radiation — the first step toward working near uranium, reactors and irradiated ruins without relying on suits."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.NAME"
+msgid "<link=\"LEADSKIN\">Lead Skin</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.DESCRIPTION"
+msgid "Prolonged exposure to radioactive zones hardened this duplicant's skin. They absorb 25% less ambient radiation — the first step toward working near uranium, reactors and irradiated ruins without relying on suits."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.NAME"
+msgid "<link=\"LEADSKIN\">Lead Skin</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.DESCRIPTION"
+msgid "Allows for excavating, building, deconstructing, and supplying one cell beyond the normal range."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.NAME"
+msgid "<link=\"LONGREACHDIGGINGSKILL\">Long Arms</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.DESCRIPTION"
+msgid "Allows for excavating, building, deconstructing, and supplying one cell beyond the normal range."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.NAME"
+msgid "<link=\"LONGREACHDIGGINGSKILL\">Long Arms</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.DESCRIPTION"
+msgid "This duplicant learned to read the impossible lattice of neutronium and tear it apart, one chunk at a time. Allows excavating neutronium — the indestructible material sealing map borders and geyser casings."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.NAME"
+msgid "Demolish Neutronium"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.DESCRIPTION"
+msgid "Suits equipped by this Duplicant not applie Swimmer Penalty"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.NAME"
+msgid "<link=\"NOSUITSWIMPENALTYSKILL\">Suit Swimmer Training</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.OPTIMIZEDDIGGINGSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.OPTIMIZEDDIGGINGSKILL.DESCRIPTION"
+msgid "Increases the amount of material recovered by 5%."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.OPTIMIZEDDIGGINGSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.OPTIMIZEDDIGGINGSKILL.NAME"
+msgid "Optimized Digging"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.DESCRIPTION"
+msgid "This duplicant's body has learned to process accumulated radiation, flushing it out constantly before it causes sickness. The absorbed dose drops even during exposure — and recovery after leaving the zone is much faster."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.NAME"
+msgid "<link=\"RADMETABOLISM\">Atomic Metabolism</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.DESCRIPTION"
+msgid "This duplicant's body has learned to process accumulated radiation, flushing it out constantly before it causes sickness. The absorbed dose drops even during exposure — and recovery after leaving the zone is much faster."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.NAME"
+msgid "<link=\"RADMETABOLISM\">Atomic Metabolism</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.DESCRIPTION"
+msgid "Add -5% the stress per cicle to this duplicant."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.NAME"
+msgid "<link=\"STAYCALMSKILL\">Stay Calm</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.DESCRIPTION"
+msgid "This duplicate has more stimulus than normal in its brain."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.NAME"
+msgid "<link=\"STIMULUSKILL\">Stimulus</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.DESCRIPTION"
+msgid "This duplicate thinks he's very stylish."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.NAME"
+msgid "<link=\"STYLISHSKILL\">Very Stylish</link>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.SUPEROPTIMIZEDDIGGINGSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.SUPEROPTIMIZEDDIGGINGSKILL.DESCRIPTION"
+msgid "Increases the amount of material recovered by 10%."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.SUPEROPTIMIZEDDIGGINGSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.SUPEROPTIMIZEDDIGGINGSKILL.NAME"
+msgid "Super Optimized Digging"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.ULTRAOPTIMIZEDDIGGINGSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.ULTRAOPTIMIZEDDIGGINGSKILL.DESCRIPTION"
+msgid "Increases the amount of material recovered by 20%."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.ULTRAOPTIMIZEDDIGGINGSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.ULTRAOPTIMIZEDDIGGINGSKILL.NAME"
+msgid "Ultra Optimized Digging"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.DESC"
+msgid "Big increases a Duplicant's carrying capacity for even swifter deliveries."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.NAME"
+msgid "Skilled: Improved Carrying III"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC"
+msgid "Starts with a Tier 3 <b>Skill</b>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC_TOOLTIP"
+msgid "Este Duplicante recebe uma <style=\"KKeyword\">Habilidade</style> sem ter que pagar o custo dos <style=\"KKeyword\">Requisitos de Moral</style> aumentados"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.DESC"
+msgid "Double the chance to duplicants overjoyed."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.NAME"
+msgid "Skilled: Joy Peaks"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC"
+msgid "Starts with a Tier 2 <b>Skill</b>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC_TOOLTIP"
+msgid "Este Duplicante recebe uma <style=\"KKeyword\">Habilidade</style> sem ter que pagar o custo dos <style=\"KKeyword\">Requisitos de Moral</style> aumentados"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.DESC"
+msgid "Allows for excavating, building, deconstructing, and supplying one cell beyond the normal range."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.NAME"
+msgid "Skilled: Long Arms"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC"
+msgid "Starts with a Tier 2 <b>Skill</b>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC_TOOLTIP"
+msgid "Este Duplicante recebe uma <style=\"KKeyword\">Habilidade</style> sem ter que pagar o custo dos <style=\"KKeyword\">Requisitos de Moral</style> aumentados"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.DESC"
+msgid "This duplicant arrived already knowing how to demolish neutronium."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.NAME"
+msgid "Skilled: Neutronium Demolish"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC"
+msgid "Starts with a Tier 4 <b>Skill</b>"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC_TOOLTIP"
+msgid "Este Duplicante recebe uma <style=\"KKeyword\">Habilidade</style> sem ter que pagar o custo dos <style=\"KKeyword\">Requisitos de Moral</style> aumentados"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.DESC"
+msgid "This duplicant's mind drifts away from anything that isn't hands-on work. Cannot learn Mindset skills."
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.NAME"
+msgid "Mindless"
+msgstr ""
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.SHORT_DESC"
+msgid "Cannot learn Mindset skills"
+msgstr ""
+
+#. NewSkills.ModStrings.SKILLGROUP.DESC
+msgctxt "NewSkills.ModStrings.SKILLGROUP.DESC"
+msgid " Mental discipline — skills of joy, calm and extended reach."
+msgstr ""
+
+#. NewSkills.ModStrings.SKILLGROUP.NAME
+msgctxt "NewSkills.ModStrings.SKILLGROUP.NAME"
+msgid "Mindset"
+msgstr ""
+

@@ -1,0 +1,360 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: NewSkills\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Application: Oxygen Not Included"
+"POT Version: 2.0"
+
+#. NewSkills.ModStrings.CHORE.DESCRIPTION
+msgctxt "NewSkills.ModStrings.CHORE.DESCRIPTION"
+msgid "Requires Long Arms"
+msgstr "需要长臂猿技能"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.DESCRIPTION"
+msgid "Big increases a Duplicant's strength and carrying capacity for even swifter deliveries"
+msgstr "大幅增加复制人的力量和负重能力，以便更迅速地运送物品。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASECARRYAMOUNTBIG.NAME"
+msgid "<link=\"HAULING3\">Improved Carrying III</link>"
+msgstr "<link=\"HAULING3\">精细整理 III</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.DESCRIPTION"
+msgid "Add -5% the stress per cicle to this duplicant."
+msgstr "使这名复制人每周期减少 5% 压力。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGMEDIUM2.NAME"
+msgid "<link=\"STAYCALMSKILL\">Stay Calm</link>"
+msgstr "<link=\"STAYCALMSKILL\">处变不惊</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.DESCRIPTION"
+msgid "Up the chance to duplicants overjoyed."
+msgstr "提高复制人喜悦反应的发作几率。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.INCREASELEARNINGSMALL2.NAME"
+msgid "<link=\"JOYPEAKSSKILL\">Joy Peaks</link>"
+msgstr "<link=\"JOYPEAKSSKILL\">欢欣巅峰</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.DESCRIPTION"
+msgid "Doubles the Overjoyed chance. Peaks of Happy!"
+msgstr "将喜悦反应几率翻倍。快乐爆棚！"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.JOYPEAKS.NAME"
+msgid "<link=\"JOYPEAKSSKILL\">Joy Peaks</link>"
+msgstr "<link=\"JOYPEAKSSKILL\">欢欣巅峰</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.DESCRIPTION"
+msgid "+25% Radiation Resistance: absorbs 25% less ambient radiation."
+msgstr "+25% 辐射抗性：吸收的环境辐射减少 25%。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LEADSKIN.NAME"
+msgid "<link=\"LEADSKIN\">Lead Skin</link>"
+msgstr "<link=\"LEADSKIN\">铅质皮肤</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.DESCRIPTION"
+msgid "+ 1 of cell of range."
+msgstr "+1 格作业范围。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.LONGREACHDIGGING.NAME"
+msgid "Long Arms"
+msgstr "长臂猿"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.NOSUITSWIMPENALTY.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.NOSUITSWIMPENALTY.DESCRIPTION"
+msgid "Remove all Atmo Suit Swim Penalty"
+msgstr "完全消除穿戴防护服时的游泳减速惩罚。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.DESCRIPTION"
+msgid "Flushes accumulated radiation at +0.5 rads per second."
+msgstr "以每秒 +0.5 放射性常量的速率排出累积辐射。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.RADMETABOLISM.NAME"
+msgid "<link=\"RADMETABOLISM\">Atomic Metabolism</link>"
+msgstr "<link=\"RADMETABOLISM\">原子新陈代谢</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.DESCRIPTION"
+msgid "Remove 5% of stress per cicle."
+msgstr "每周期消除 5% 压力。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STAYCALM.NAME"
+msgid "<link=\"STAYCALMSKILL\">Stay Calm</link>"
+msgstr "<link=\"STAYCALMSKILL\">处变不惊</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.DESCRIPTION"
+msgid "This duplicate has more stimulus than normal in its brain."
+msgstr "这名复制人的大脑比常人拥有更多的灵感刺激。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STIMULUS.NAME"
+msgid "<link=\"STIMULUSKILL\">Stimulus</link>"
+msgstr "<link=\"STIMULUSKILL\">灵感刺激</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.DESCRIPTION"
+msgid "Remove 5% of stress per cicle."
+msgstr "每周期消除 5% 压力。"
+
+#. NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.PERKS.STYLES.NAME"
+msgid "<link=\"STYLISHSKILL\">Very Stylish</link>"
+msgstr "<link=\"STYLISHSKILL\">风尚达人</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.DESCRIPTION"
+msgid "Big increases a Duplicant's carrying capacity for even swifter deliveries."
+msgstr "大幅增加复制人的负重能力，以便更迅速地运送物品。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.HAULING3.NAME"
+msgid "<link=\"HAULING3\">Improved Carrying III</link>"
+msgstr "<link=\"HAULING3\">精细整理 III</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.DESCRIPTION"
+msgid "Up the chance to duplicants overjoyed."
+msgstr "提高复制人喜悦反应的发作几率。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.JOYPEAKS.NAME"
+msgid "<link=\"JOYPEAKSSKILL\">Joy Peaks</link>"
+msgstr "<link=\"JOYPEAKSSKILL\">欢欣巅峰</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.DESCRIPTION"
+msgid "Prolonged exposure to radioactive zones hardened this duplicant's skin. They absorb 25% less ambient radiation — the first step toward working near uranium, reactors and irradiated ruins without relying on suits."
+msgstr "长期暴露在辐射环境中使这名复制人的皮肤硬化。他们吸收的环境辐射减少 25%——这是不依赖防护服在铀矿、反应堆和受辐射遗迹附近工作的第一步。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKIN.NAME"
+msgid "<link=\"LEADSKIN\">Lead Skin</link>"
+msgstr "<link=\"LEADSKIN\">铅质皮肤</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.DESCRIPTION"
+msgid "Prolonged exposure to radioactive zones hardened this duplicant's skin. They absorb 25% less ambient radiation — the first step toward working near uranium, reactors and irradiated ruins without relying on suits."
+msgstr "长期暴露在辐射环境中使这名复制人的皮肤硬化。他们吸收的环境辐射减少 25%——这是不依赖防护服在铀矿、反应堆和受辐射遗迹附近工作的第一步。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LEADSKINBIONICSKILL.NAME"
+msgid "<link=\"LEADSKIN\">Lead Skin</link>"
+msgstr "<link=\"LEADSKIN\">铅质皮肤</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.DESCRIPTION"
+msgid "Allows for excavating, building, deconstructing, and supplying one cell beyond the normal range."
+msgstr "挖掘、建造、拆除和供给的作业距离增加 1 格。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGING.NAME"
+msgid "<link=\"LONGREACHDIGGINGSKILL\">Long Arms</link>"
+msgstr "<link=\"LONGREACHDIGGINGSKILL\">长臂猿</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.DESCRIPTION"
+msgid "Allows for excavating, building, deconstructing, and supplying one cell beyond the normal range."
+msgstr "挖掘、建造、拆除和供给的作业距离增加 1 格。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.LONGREACHDIGGINGBIONIC.NAME"
+msgid "<link=\"LONGREACHDIGGINGSKILL\">Long Arms</link>"
+msgstr "<link=\"LONGREACHDIGGINGSKILL\">长臂猿</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.DESCRIPTION"
+msgid "This duplicant learned to read the impossible lattice of neutronium and tear it apart, one chunk at a time. Allows excavating neutronium — the indestructible material sealing map borders and geyser casings."
+msgstr "这名复制人学会了解读中子质那不可思议的晶格结构，并能将其逐块剥离。允许挖掘中子质——封锁地图边界和泉壳的不可摧毁材料。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NEUTRONIUM.NAME"
+msgid "Demolish Neutronium"
+msgstr "拆除中子质"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.DESCRIPTION"
+msgid "Suits equipped by this Duplicant not applie Swimmer Penalty"
+msgstr "这名复制人穿戴防护服时不再受到游泳减速惩罚。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.NOSUITSWIMPENALTY.NAME"
+msgid "<link=\"NOSUITSWIMPENALTYSKILL\">Suit Swimmer Training</link>"
+msgstr "<link=\"NOSUITSWIMPENALTYSKILL\">防护服游泳训练</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.DESCRIPTION"
+msgid "This duplicant's body has learned to process accumulated radiation, flushing it out constantly before it causes sickness. The absorbed dose drops even during exposure — and recovery after leaving the zone is much faster."
+msgstr "这名复制人的身体学会了处理体内积聚的辐射，在引发疾病前持续将其排出。即使在暴露期间也能降低累积剂量，脱离辐射区后的恢复速度也会大幅加快。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISM.NAME"
+msgid "<link=\"RADMETABOLISM\">Atomic Metabolism</link>"
+msgstr "<link=\"RADMETABOLISM\">原子新陈代谢</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.DESCRIPTION"
+msgid "This duplicant's body has learned to process accumulated radiation, flushing it out constantly before it causes sickness. The absorbed dose drops even during exposure — and recovery after leaving the zone is much faster."
+msgstr "这名复制人的身体学会了处理体内积聚的辐射，在引发疾病前持续将其排出。即使在暴露期间也能降低累积剂量，脱离辐射区后的恢复速度也会大幅加快。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.RADMETABOLISMBIONICSKILL.NAME"
+msgid "<link=\"RADMETABOLISM\">Atomic Metabolism</link>"
+msgstr "<link=\"RADMETABOLISM\">原子新陈代谢</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.DESCRIPTION"
+msgid "Add -5% the stress per cicle to this duplicant."
+msgstr "使这名复制人每周期减少 5% 压力。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STAYCALM.NAME"
+msgid "<link=\"STAYCALMSKILL\">Stay Calm</link>"
+msgstr "<link=\"STAYCALMSKILL\">处变不惊</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.DESCRIPTION"
+msgid "This duplicate has more stimulus than normal in its brain."
+msgstr "这名复制人的大脑比常人拥有更多的灵感刺激。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STIMULUS.NAME"
+msgid "<link=\"STIMULUSKILL\">Stimulus</link>"
+msgstr "<link=\"STIMULUSKILL\">灵感刺激</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.DESCRIPTION
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.DESCRIPTION"
+msgid "This duplicate thinks he's very stylish."
+msgstr "这名复制人自认极具个人风尚。"
+
+#. NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.SKILLS.STYLES.NAME"
+msgid "<link=\"STYLISHSKILL\">Very Stylish</link>"
+msgstr "<link=\"STYLISHSKILL\">风尚达人</link>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.DESC"
+msgid "Big increases a Duplicant's carrying capacity for even swifter deliveries."
+msgstr "大幅增加复制人的负重能力，以便更迅速地运送物品。"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.NAME"
+msgid "Skilled: Improved Carrying III"
+msgstr "熟练度：精细整理 III"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC"
+msgid "Starts with a Tier 3 <b>Skill</b>"
+msgstr "初始自带 3 阶<b>技能</b>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_HAULING3.SHORT_DESC_TOOLTIP"
+msgid "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+msgstr "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.DESC"
+msgid "Double the chance to duplicants overjoyed."
+msgstr "复制人喜悦反应几率翻倍。"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.NAME"
+msgid "Skilled: Joy Peaks"
+msgstr "熟练度：欢欣巅峰"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC"
+msgid "Starts with a Tier 2 <b>Skill</b>"
+msgstr "初始自带 2 阶<b>技能</b>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_JOYPEAKS.SHORT_DESC_TOOLTIP"
+msgid "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+msgstr "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.DESC"
+msgid "Allows for excavating, building, deconstructing, and supplying one cell beyond the normal range."
+msgstr "挖掘、建造、拆除和供给的作业距离增加 1 格。"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.NAME"
+msgid "Skilled: Long Arms"
+msgstr "熟练度：长臂猿"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC"
+msgid "Starts with a Tier 2 <b>Skill</b>"
+msgstr "初始自带 2 阶<b>技能</b>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_LONGREACHDIGGINGSKILL.SHORT_DESC_TOOLTIP"
+msgid "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+msgstr "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.DESC"
+msgid "This duplicant arrived already knowing how to demolish neutronium."
+msgstr "这名复制人抵达时就已经掌握了拆除中子质的方法。"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.NAME"
+msgid "Skilled: Neutronium Demolish"
+msgstr "熟练度：拆除中子质"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC"
+msgid "Starts with a Tier 4 <b>Skill</b>"
+msgstr "初始自带 4 阶<b>技能</b>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC_TOOLTIP
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.GRANTSKILL_NEUTRONIUM.SHORT_DESC_TOOLTIP"
+msgid "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+msgstr "这名复制人会获得一个免费<style=\"KKeyword\">技能</style>而不增加<style=\"KKeyword\">士气需求</style>"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.DESC"
+msgid "This duplicant's mind drifts away from anything that isn't hands-on work. Cannot learn Mindset skills."
+msgstr "这名复制人的心思无法集中在动手实操以外的任何事情上。无法学习心态技能。"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.NAME
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.NAME"
+msgid "Mindless"
+msgstr "不谙心术"
+
+#. NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.SHORT_DESC
+msgctxt "NewSkills.ModStrings.DUPLICANTS.TRAITS.MINDLESS.SHORT_DESC"
+msgid "Cannot learn Mindset skills"
+msgstr "无法学习心态技能"
+
+#. NewSkills.ModStrings.SKILLGROUP.DESC
+msgctxt "NewSkills.ModStrings.SKILLGROUP.DESC"
+msgid " Mental discipline — skills of joy, calm and extended reach."
+msgstr "心智锻炼——包含喜悦、冷静和长臂作业的心态技能。"
+
+#. NewSkills.ModStrings.SKILLGROUP.NAME
+msgctxt "NewSkills.ModStrings.SKILLGROUP.NAME"
+msgid "Mindset"
+msgstr "心态"
+

@@ -7,6 +7,17 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>12</LangVersion>
 
+    <!-- Metadados do mod: fonte única da verdade -->
+    <ModTitle>New Skills</ModTitle>
+    <ModDescription>Add 13 New Skills to duplicants.</ModDescription>
+    <ModStaticId>NewSkills</ModStaticId>
+    <ModSupportedContent>ALL</ModSupportedContent>
+    <ModMinBuild>763796</ModMinBuild>
+    <Version>2.0.0</Version>
+
+    <!-- Onde os lançamentos são montados -->
+    <ReleasesRoot>$(MSBuildProjectDirectory)\..\Releases</ReleasesRoot>
+
     <!-- Caminho central: mude aqui uma vez se o jogo mudar de lugar -->
     <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed</GameManaged>
 
@@ -80,5 +91,69 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
+
+      <!-- Gera mod.yaml e mod_info.yaml a partir das propriedades acima -->
+  <Target Name="WriteModYaml" BeforeTargets="PreBuildEvent" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <ModYamlFile>$(IntermediateOutputPath)mod.yaml</ModYamlFile>
+      <ModInfoYamlFile>$(IntermediateOutputPath)mod_info.yaml</ModInfoYamlFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ModYamlLines Include="title: &quot;$(ModTitle)&quot;" />
+      <ModYamlLines Include="description: &quot;$(ModDescription)&quot;" />
+      <ModYamlLines Include="staticID: &quot;$(ModStaticId)&quot;" />
+
+      <ModInfoLines Include="supportedContent: $(ModSupportedContent)" />
+      <ModInfoLines Include="minimumSupportedBuild: $(ModMinBuild)" />
+      <ModInfoLines Include="version: $(Version)" />
+      <ModInfoLines Include="APIVersion: 2" />
+    </ItemGroup>
+
+    <WriteLinesToFile File="$(ModYamlFile)" Lines="@(ModYamlLines)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(ModInfoYamlFile)" Lines="@(ModInfoLines)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+    <!-- Monta a pasta de lançamento depois do ILRepack -->
+  <Target Name="StageRelease" AfterTargets="ILRepackPLib" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <StageDir>$(ReleasesRoot)\$(AssemblyName)</StageDir>
+    </PropertyGroup>
+
+    <!-- Recria a pasta do zero: elimina arquivos que você apagou da origem -->
+    <RemoveDir Directories="$(StageDir)" />
+    <MakeDir Directories="$(StageDir)" />
+
+    <ItemGroup>
+      <StageFiles Include="$(TargetPath)" />
+      <StageFiles Include="$(ModYamlFile)" />
+      <StageFiles Include="$(ModInfoYamlFile)" />
+      <StageFiles Include="$(MSBuildProjectDirectory)\preview.png"
+                  Condition="Exists('$(MSBuildProjectDirectory)\preview.png')" />
+      <StageFiles Include="$(MSBuildProjectDirectory)\README.md"
+                  Condition="Exists('$(MSBuildProjectDirectory)\README.md')" />
+
+      <StageAnim Include="$(MSBuildProjectDirectory)\anim\**\*.*" />
+      <StageTrans Include="$(MSBuildProjectDirectory)\translations\**\*.*" />
+      <StageAssets Include="$(MSBuildProjectDirectory)\assets\**\*.*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(StageFiles)" DestinationFolder="$(StageDir)" />
+
+    <!-- %(RecursiveDir) preserva as subpastas: anim\... , translations\pt_BR\... -->
+    <Copy SourceFiles="@(StageAnim)"
+          DestinationFiles="@(StageAnim->'$(StageDir)\anim\%(RecursiveDir)%(Filename)%(Extension)')"
+          Condition="'@(StageAnim)' != ''" />
+
+    <Copy SourceFiles="@(StageTrans)"
+          DestinationFiles="@(StageTrans->'$(StageDir)\translations\%(RecursiveDir)%(Filename)%(Extension)')"
+          Condition="'@(StageTrans)' != ''" />
+
+    <Copy SourceFiles="@(StageAssets)"
+          DestinationFiles="@(StageAssets->'$(StageDir)\assets\%(RecursiveDir)%(Filename)%(Extension)')"
+          Condition="'@(StageAssets)' != ''" />
+  </Target>
 
 </Project>
